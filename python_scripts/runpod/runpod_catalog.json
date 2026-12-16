@@ -1,0 +1,1402 @@
+[
+  {
+    "cid": "farm_animals",
+    "iid": "rabbit",
+    "name": "Rabbit",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a soft fluffy white-and-tan bunny rabbit sitting upright, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "farm_animals",
+    "iid": "goat",
+    "name": "Goat",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a friendly white-and-brown farm goat standing in full side-three-quarter view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "farm_animals",
+    "iid": "donkey",
+    "name": "Donkey",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a gentle gray farm donkey standing in full side-three-quarter view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "farm_animals",
+    "iid": "turkey",
+    "name": "Turkey",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a colorful farm turkey standing with fanned tail feathers, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "farm_animals",
+    "iid": "rooster",
+    "name": "Rooster",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a colorful farm rooster with red comb standing in side view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "farm_animals",
+    "iid": "goose",
+    "name": "Goose",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a clean white farm goose standing in full side view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "farm_animals",
+    "iid": "calf",
+    "name": "Calf",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a cute spotted baby cow calf standing facing slightly forward, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "wild_animals",
+    "iid": "monkey",
+    "name": "Monkey",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a cute brown monkey sitting upright with a friendly face, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "wild_animals",
+    "iid": "panda",
+    "name": "Panda",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a cute giant panda bear sitting upright facing forward, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "wild_animals",
+    "iid": "kangaroo",
+    "name": "Kangaroo",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a friendly brown kangaroo standing upright in three-quarter view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "wild_animals",
+    "iid": "hippo",
+    "name": "Hippo",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a friendly hippopotamus standing in full side-three-quarter view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "wild_animals",
+    "iid": "rhino",
+    "name": "Rhino",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a gray rhinoceros standing in full side-three-quarter view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "wild_animals",
+    "iid": "fox",
+    "name": "Fox",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a cute orange red fox sitting upright with a fluffy tail, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "wild_animals",
+    "iid": "wolf",
+    "name": "Wolf",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a friendly gray wolf standing in full side-three-quarter view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "wild_animals",
+    "iid": "deer",
+    "name": "Deer",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a gentle brown deer fawn standing in full view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "wild_animals",
+    "iid": "koala",
+    "name": "Koala",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a cute fluffy gray koala bear sitting facing forward, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "wild_animals",
+    "iid": "cheetah",
+    "name": "Cheetah",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a spotted cheetah sitting upright in three-quarter view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "wild_animals",
+    "iid": "camel",
+    "name": "Camel",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a brown camel standing in full side view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "wild_animals",
+    "iid": "gorilla",
+    "name": "Gorilla",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a friendly black-and-silver gorilla sitting upright, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "wild_animals",
+    "iid": "owl",
+    "name": "Owl",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a cute brown-and-white barn owl perched upright facing forward, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vehicles",
+    "iid": "helicopter",
+    "name": "Helicopter",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a bright red-and-white rescue helicopter in three-quarter side view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vehicles",
+    "iid": "tractor",
+    "name": "Tractor",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a bright green farm tractor with big wheels in three-quarter side view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vehicles",
+    "iid": "ambulance",
+    "name": "Ambulance",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a clean white-and-red ambulance van in three-quarter front-side view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vehicles",
+    "iid": "police_car",
+    "name": "Police Car",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a clean black-and-white police car in three-quarter front-side view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vehicles",
+    "iid": "motorcycle",
+    "name": "Motorcycle",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a bright blue sport motorcycle in clean side view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vehicles",
+    "iid": "scooter",
+    "name": "Scooter",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a bright red kids kick scooter in clean three-quarter view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vehicles",
+    "iid": "submarine",
+    "name": "Submarine",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a bright yellow toy-clean realistic submarine in clean side view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vehicles",
+    "iid": "rocket",
+    "name": "Rocket",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a bright red-and-white space rocket standing upright, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vehicles",
+    "iid": "dump_truck",
+    "name": "Dump Truck",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a bright yellow dump truck in three-quarter front-side view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vehicles",
+    "iid": "excavator",
+    "name": "Excavator",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a bright yellow construction excavator in three-quarter side view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vehicles",
+    "iid": "taxi",
+    "name": "Taxi",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a bright yellow city taxi cab in three-quarter front-side view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vehicles",
+    "iid": "canoe",
+    "name": "Canoe",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a smooth wooden canoe in clean three-quarter side view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vehicles",
+    "iid": "hot_air_balloon",
+    "name": "Hot Air Balloon",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a colorful striped hot air balloon floating upright, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "everyday_objects",
+    "iid": "book",
+    "name": "Book",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a colorful hardcover children picture book slightly angled, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "everyday_objects",
+    "iid": "toothbrush",
+    "name": "Toothbrush",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a bright blue-and-white kids toothbrush, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "everyday_objects",
+    "iid": "cup",
+    "name": "Cup",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a bright yellow ceramic mug cup, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "everyday_objects",
+    "iid": "plate",
+    "name": "Plate",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a clean round white-and-blue ceramic dinner plate, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "everyday_objects",
+    "iid": "bowl",
+    "name": "Bowl",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a clean round pastel ceramic cereal bowl, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "everyday_objects",
+    "iid": "key",
+    "name": "Key",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single shiny brass house key, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "everyday_objects",
+    "iid": "umbrella",
+    "name": "Umbrella",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a bright rainbow-colored open umbrella, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "everyday_objects",
+    "iid": "glasses",
+    "name": "Glasses",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a pair of clean blue-framed eyeglasses, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "everyday_objects",
+    "iid": "backpack",
+    "name": "Backpack",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a cute bright red-and-blue kids school backpack, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "everyday_objects",
+    "iid": "scissors",
+    "name": "Scissors",
+    "min_age": 3,
+    "prompt": "A single friendly, realistic studio photograph of a pair of rounded-tip yellow kids craft scissors, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "everyday_objects",
+    "iid": "pencil",
+    "name": "Pencil",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single sharpened yellow wooden pencil with pink eraser, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "everyday_objects",
+    "iid": "crayon",
+    "name": "Crayon",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single bright red wax crayon, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "everyday_objects",
+    "iid": "hat",
+    "name": "Hat",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a cute woven straw sun hat with a blue ribbon, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "everyday_objects",
+    "iid": "watch",
+    "name": "Watch",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a simple colorful kids analog wristwatch, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "everyday_objects",
+    "iid": "phone",
+    "name": "Phone",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a classic bright red toy-clean landline telephone, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "everyday_objects",
+    "iid": "lamp",
+    "name": "Lamp",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a cozy pastel bedside table lamp, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "nature",
+    "iid": "sun",
+    "name": "Sun",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a bright golden-yellow glowing sun sphere, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "nature",
+    "iid": "moon",
+    "name": "Moon",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a bright glowing full moon sphere, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "nature",
+    "iid": "cloud",
+    "name": "Cloud",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single fluffy white cumulus cloud, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "nature",
+    "iid": "rainbow",
+    "name": "Rainbow",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a vibrant curved seven-color rainbow arc, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "nature",
+    "iid": "leaf",
+    "name": "Leaf",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single fresh bright green tree leaf, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "nature",
+    "iid": "rock",
+    "name": "Rock",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a smooth rounded gray river stone pebble, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "nature",
+    "iid": "seashell",
+    "name": "Seashell",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single spiral pink-and-cream seashell, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "nature",
+    "iid": "mushroom",
+    "name": "Mushroom",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a cute red-and-white spotted toadstool mushroom, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "nature",
+    "iid": "cactus",
+    "name": "Cactus",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a small green potted desert cactus, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "nature",
+    "iid": "sunflower",
+    "name": "Sunflower",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single bright yellow blooming sunflower with green stem, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "nature",
+    "iid": "pinecone",
+    "name": "Pinecone",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single natural brown pinecone, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "nature",
+    "iid": "feather",
+    "name": "Feather",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single soft colorful bird feather, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "nature",
+    "iid": "acorn",
+    "name": "Acorn",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single brown oak acorn nut, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "nature",
+    "iid": "snowflake",
+    "name": "Snowflake",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single intricate crystal white-and-ice-blue snowflake, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "nature",
+    "iid": "palm_tree",
+    "name": "Palm Tree",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single green tropical palm tree, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "nature",
+    "iid": "waterfall",
+    "name": "Waterfall",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a clean miniature rock-and-water cascade cutout, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "fruits",
+    "iid": "orange",
+    "name": "Orange",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single fresh round bright orange citrus fruit, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "fruits",
+    "iid": "pineapple",
+    "name": "Pineapple",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single fresh golden pineapple with green leafy crown, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "fruits",
+    "iid": "cherry",
+    "name": "Cherry",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a pair of glossy red cherries joined by green stems, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "fruits",
+    "iid": "peach",
+    "name": "Peach",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single ripe fuzzy orange-pink peach, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "fruits",
+    "iid": "pear",
+    "name": "Pear",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single fresh green-yellow ripe pear, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "fruits",
+    "iid": "lemon",
+    "name": "Lemon",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single bright yellow fresh lemon, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "fruits",
+    "iid": "coconut",
+    "name": "Coconut",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single brown whole coconut, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "fruits",
+    "iid": "papaya",
+    "name": "Papaya",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single ripe yellow-orange papaya fruit, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "fruits",
+    "iid": "pomegranate",
+    "name": "Pomegranate",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single glossy ruby-red pomegranate, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "fruits",
+    "iid": "blueberry",
+    "name": "Blueberry",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a small cluster of fresh plump blueberries, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "fruits",
+    "iid": "fig",
+    "name": "Fig",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single fresh purple fig fruit, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vegetables",
+    "iid": "corn",
+    "name": "Corn",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single fresh yellow corn on the cob with peeled green husk leaves, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vegetables",
+    "iid": "tomato",
+    "name": "Tomato",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single ripe glossy red tomato with a small green stem, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vegetables",
+    "iid": "potato",
+    "name": "Potato",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single clean golden-brown raw potato, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vegetables",
+    "iid": "onion",
+    "name": "Onion",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single whole golden-brown onion bulb, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vegetables",
+    "iid": "eggplant",
+    "name": "Eggplant",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single glossy purple eggplant with green cap, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vegetables",
+    "iid": "cucumber",
+    "name": "Cucumber",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single fresh green cucumber, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vegetables",
+    "iid": "cabbage",
+    "name": "Cabbage",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single fresh round green cabbage head, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vegetables",
+    "iid": "cauliflower",
+    "name": "Cauliflower",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single fresh white cauliflower head with green leaves, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vegetables",
+    "iid": "radish",
+    "name": "Radish",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single bright red radish with green leafy top, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vegetables",
+    "iid": "garlic",
+    "name": "Garlic",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single whole white garlic bulb, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vegetables",
+    "iid": "avocado",
+    "name": "Avocado",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single whole ripe dark-green avocado, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vegetables",
+    "iid": "mushroom_veg",
+    "name": "Mushroom",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single fresh white button mushroom, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "vegetables",
+    "iid": "spinach",
+    "name": "Spinach",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a small neat bunch of fresh green spinach leaves, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "food_snacks",
+    "iid": "cheese",
+    "name": "Cheese",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single yellow swiss cheese wedge with holes, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "food_snacks",
+    "iid": "milk",
+    "name": "Milk",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single clear glass of fresh white milk, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "food_snacks",
+    "iid": "cookie",
+    "name": "Cookie",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single round golden chocolate chip cookie, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "food_snacks",
+    "iid": "cake",
+    "name": "Cake",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a cute frosted birthday cake with colorful sprinkles, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "food_snacks",
+    "iid": "donut",
+    "name": "Donut",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single pink-frosted glazed donut with colorful sprinkles, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "food_snacks",
+    "iid": "pizza",
+    "name": "Pizza",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single triangular slice of melted cheese pepperoni pizza, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "food_snacks",
+    "iid": "sandwich",
+    "name": "Sandwich",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a neat triangle-cut club sandwich, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "food_snacks",
+    "iid": "pancake",
+    "name": "Pancakes",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a neat stack of three golden pancakes with butter pat, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "food_snacks",
+    "iid": "waffle",
+    "name": "Waffle",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single golden square belgian waffle, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "food_snacks",
+    "iid": "muffin",
+    "name": "Muffin",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single golden-brown blueberry muffin in paper liner, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "food_snacks",
+    "iid": "croissant",
+    "name": "Croissant",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single flaky golden-brown butter croissant, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "food_snacks",
+    "iid": "popcorn",
+    "name": "Popcorn",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a red-and-white striped cup of fluffy white popcorn, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "food_snacks",
+    "iid": "pretzel",
+    "name": "Pretzel",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a single golden baked soft pretzel, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "food_snacks",
+    "iid": "yogurt",
+    "name": "Yogurt",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a small white bowl of creamy yogurt topped with berries, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "food_snacks",
+    "iid": "honey",
+    "name": "Honey",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a clear glass jar of golden honey with wooden dipper, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "sea_creatures",
+    "iid": "dolphin",
+    "name": "Dolphin",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a friendly gray-blue dolphin leaping gracefully, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "sea_creatures",
+    "iid": "crab",
+    "name": "Crab",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a bright red ocean crab with two claws facing forward, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "sea_creatures",
+    "iid": "seahorse",
+    "name": "Seahorse",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a golden-orange seahorse in clean side view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "sea_creatures",
+    "iid": "penguin",
+    "name": "Penguin",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a cute black-and-white penguin standing upright, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "sea_creatures",
+    "iid": "pufferfish",
+    "name": "Pufferfish",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a cute round spiky tan pufferfish, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "sea_creatures",
+    "iid": "orca",
+    "name": "Orca",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a black-and-white killer whale orca in three-quarter view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "piano",
+    "name": "Piano",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a glossy black grand piano in three-quarter view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "guitar",
+    "name": "Guitar",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a classic wooden acoustic guitar standing upright, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "drum",
+    "name": "Drum",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a bright red-and-silver toy-clean snare drum with drumsticks, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "trumpet",
+    "name": "Trumpet",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a shiny golden brass trumpet, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "violin",
+    "name": "Violin",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a polished wooden violin with bow, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "flute",
+    "name": "Flute",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a shiny silver concert flute, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "xylophone",
+    "name": "Xylophone",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a colorful rainbow wooden kids xylophone with mallets, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "tambourine",
+    "name": "Tambourine",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a round wooden tambourine with metal jingles, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "harp",
+    "name": "Harp",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of an elegant golden wooden classical harp, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "saxophone",
+    "name": "Saxophone",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a shiny golden brass saxophone, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "triangle",
+    "name": "Triangle",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a silver metal musical triangle with striker, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "maracas",
+    "name": "Maracas",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a pair of colorful painted wooden maracas, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "accordion",
+    "name": "Accordion",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a bright red-and-black folk accordion, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "clarinet",
+    "name": "Clarinet",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a black-and-silver woodwind clarinet, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "ukulele",
+    "name": "Ukulele",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a small warm-brown wooden ukulele, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "bongo_drums",
+    "name": "Bongos",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a pair of wooden bongo drums, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "banjo",
+    "name": "Banjo",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a round-bodied wooden banjo, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "cello",
+    "name": "Cello",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a polished wooden cello upright, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "harmonica",
+    "name": "Harmonica",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a shiny silver metal harmonica, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "musical_instruments",
+    "iid": "bell",
+    "name": "Handbell",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a shiny brass handbell with wooden handle, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "shirt",
+    "name": "T-Shirt",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a neat bright blue cotton kids t-shirt laid flat, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "pants",
+    "name": "Jeans",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a neat pair of blue denim jeans laid flat, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "dress",
+    "name": "Dress",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a cute pastel pink summer dress, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "socks",
+    "name": "Socks",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a pair of colorful striped cotton socks, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "hat_sun",
+    "name": "Sun Hat",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a wide-brim woven straw sun hat, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "jacket",
+    "name": "Jacket",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a bright red kids zip-up puffer jacket, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "rain_boots",
+    "name": "Boots",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a pair of bright yellow rubber rain boots, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "scarf",
+    "name": "Scarf",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a cozy knitted red-and-white winter scarf, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "gloves",
+    "name": "Gloves",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a pair of cozy blue knitted winter gloves, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "cap",
+    "name": "Baseball Cap",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a bright red-and-white kids baseball cap, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "skirt",
+    "name": "Skirt",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a cute pleated navy-blue skirt, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "sweater",
+    "name": "Sweater",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a cozy knitted yellow wool sweater, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "raincoat",
+    "name": "Raincoat",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a bright yellow hooded raincoat, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "mittens",
+    "name": "Mittens",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a pair of cozy red knitted wool mittens, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "shorts",
+    "name": "Shorts",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a neat pair of bright blue cotton summer shorts, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "sandals",
+    "name": "Sandals",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a pair of colorful kids summer sandals, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "pajamas",
+    "name": "Pajamas",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a cute star-patterned kids pajama set, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "overalls",
+    "name": "Overalls",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a pair of classic blue denim bib overalls, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "beanie",
+    "name": "Beanie",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a cozy knitted orange winter beanie hat with pom-pom, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "clothes_wearables",
+    "iid": "sunglasses",
+    "name": "Sunglasses",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a pair of cute blue-framed kids sunglasses, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "bed",
+    "name": "Bed",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a cozy wooden kids bed with neat blue-and-white bedding, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "chair",
+    "name": "Chair",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a simple warm-oak wooden dining chair, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "table",
+    "name": "Dining Table",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a simple clean wooden dining table, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "sofa",
+    "name": "Sofa",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a cozy pastel blue living room sofa, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "door",
+    "name": "Door",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a clean painted wooden house door with brass handle, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "window",
+    "name": "Window",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a clean white-framed wooden house window, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "pillow",
+    "name": "Pillow",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single fluffy white cotton bed pillow, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "blanket",
+    "name": "Blanket",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a neatly folded soft pastel-blue knit blanket, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "towel",
+    "name": "Bath Towel",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a neatly folded fluffy white-and-mint bath towel, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "pot",
+    "name": "Cooking Pot",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a shiny stainless-steel cooking pot with lid, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "trash_can",
+    "name": "Trash Can",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a clean silver stainless-steel pedal trash bin, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "rug",
+    "name": "Carpet Rug",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a clean round woven pastel floor rug, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "desk",
+    "name": "Study Desk",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a clean light-wood kids study desk, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "wardrobe",
+    "name": "Wardrobe",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a clean white wooden bedroom wardrobe closet, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "comb",
+    "name": "Hair Comb",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a clean pastel-blue plastic hair comb, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "box",
+    "name": "Box",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a clean closed brown cardboard box, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "fan",
+    "name": "Electric Fan",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a clean white desk electric fan, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "mirror",
+    "name": "Mirror",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a clean round wooden-framed wall mirror, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "kettle",
+    "name": "Kettle",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a clean stainless-steel whistling tea kettle, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "around_the_house",
+    "iid": "toaster",
+    "name": "Toaster",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a clean retro pastel-blue two-slice toaster, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "toys_play",
+    "iid": "blocks",
+    "name": "Toy Blocks",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a neat stack of colorful wooden alphabet building blocks, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "toys_play",
+    "iid": "train_toy",
+    "name": "Toy Train",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a colorful wooden toy train locomotive, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "toys_play",
+    "iid": "doll",
+    "name": "Baby Doll",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a cute smiling soft plush baby doll, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "toys_play",
+    "iid": "kite",
+    "name": "Kite",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a bright colorful diamond kite with ribbon tail, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "toys_play",
+    "iid": "puzzle",
+    "name": "Jigsaw Puzzle",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of four colorful interlocking wooden jigsaw puzzle pieces, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "toys_play",
+    "iid": "rocking_horse",
+    "name": "Rocking Horse",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a classic painted wooden rocking horse toy, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "toys_play",
+    "iid": "pinwheel",
+    "name": "Pinwheel",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a bright rainbow-colored spinning pinwheel toy, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "toys_play",
+    "iid": "teddy_bear",
+    "name": "Teddy Bear",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a cute soft brown plush teddy bear sitting upright, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "toys_play",
+    "iid": "yoyo",
+    "name": "Yo-Yo",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a classic red wooden yo-yo toy, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "toys_play",
+    "iid": "balloon",
+    "name": "Balloon",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a glossy bright red party balloon with white string, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "toys_play",
+    "iid": "robot_toy",
+    "name": "Toy Robot",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a cute retro blue-and-red tin toy robot, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "toys_play",
+    "iid": "rubber_duck",
+    "name": "Rubber Duck",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a classic bright yellow rubber bath duck, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "toys_play",
+    "iid": "spinning_top",
+    "name": "Spinning Top",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a colorful striped wooden spinning top toy, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "toys_play",
+    "iid": "stacking_rings",
+    "name": "Stacking Rings",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a rainbow wooden baby stacking rings tower, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "toys_play",
+    "iid": "playdough",
+    "name": "Playdough",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of three colorful tubs of modeling playdough, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "bugs_insects",
+    "iid": "butterfly",
+    "name": "Butterfly",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a vibrant orange-and-black monarch butterfly with open wings, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "bugs_insects",
+    "iid": "ladybug",
+    "name": "Ladybug",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a cute glossy red ladybug with black spots, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "bugs_insects",
+    "iid": "bee",
+    "name": "Honeybee",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a fuzzy yellow-and-black honeybee, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "bugs_insects",
+    "iid": "ant",
+    "name": "Ant",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a single clean brown worker ant in side view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "bugs_insects",
+    "iid": "caterpillar",
+    "name": "Caterpillar",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a cute bright green fuzzy caterpillar, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "bugs_insects",
+    "iid": "dragonfly",
+    "name": "Dragonfly",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of an iridescent blue dragonfly with spread wings, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "bugs_insects",
+    "iid": "snail",
+    "name": "Garden Snail",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a cute brown garden snail with spiral shell, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "bugs_insects",
+    "iid": "grasshopper",
+    "name": "Grasshopper",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a bright green grasshopper in clean side view, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "bugs_insects",
+    "iid": "spider",
+    "name": "Garden Spider",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a clean brown-and-tan garden spider, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "bugs_insects",
+    "iid": "beetle",
+    "name": "Beetle",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a shiny iridescent green scarab beetle, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "bugs_insects",
+    "iid": "firefly",
+    "name": "Firefly",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a cute firefly beetle with glowing yellow tail, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "bugs_insects",
+    "iid": "moth",
+    "name": "Moth",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a soft cream-and-brown luna moth with open wings, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "bugs_insects",
+    "iid": "praying_mantis",
+    "name": "Praying Mantis",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a bright green praying mantis standing upright, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "bugs_insects",
+    "iid": "bumblebee",
+    "name": "Bumblebee",
+    "min_age": 1,
+    "prompt": "A single friendly, realistic studio photograph of a round fluffy yellow-and-black bumblebee, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  },
+  {
+    "cid": "bugs_insects",
+    "iid": "millipede",
+    "name": "Millipede",
+    "min_age": 2,
+    "prompt": "A single friendly, realistic studio photograph of a smooth brown-and-orange millipede, centered in frame, isolated on a pure seamless solid white (#FFFFFF) background with a soft subtle contact shadow underneath, bright even studio lighting, sharp focus, clean edges, toddler-friendly, no text, no watermarks, no props, no background scenery"
+  }
+]

@@ -48,3 +48,9 @@ app.*.map.json
 .playwright-mcp/
 single_page_screenshot.png
 assets/modules/board_book/images_staging/
+python_scripts/runpod/api.key
+python_scripts/runpod/generated_board_book.zip
+python_scripts/runpod/partial_out/
+python_scripts/runpod/farm_animals/
+
+.codegraph/

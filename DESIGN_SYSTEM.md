@@ -86,7 +86,7 @@ Mandatory for all text. Located in `lib/shared/widgets/premium_animated_text.dar
 -   **`Dancing Drift`**: Combined `bobbing` + `hasDrift` for maximum engagement.
 
 ### 2. Tactile DNA (Haptics)
--   **Card Tap**: `heavyImpact`.
+-   **Card Tap (`ContentCard`)**: `vibrate()` (`HapticFeedback.vibrate()`) on `onTapDown`, plus `heavyImpact` for general card taps.
 -   **Success**: `mediumImpact`.
 -   **Parental Gate**: 100ms `selectionClick` pulse.
 
@@ -121,7 +121,7 @@ All interactive items (Content Cards, Activity Cards, Game Tiles) must adhere to
 ## 🛠️ Engineering & Production
 
 -   **Splash Immersive**: Assets must use "Safe Margin" designs to accommodate diverse screen aspect ratios without cropping text.
--   **Android Manifest**: `INTERNET` permission is granted to ensure plugin stability in release builds.
+-   **Android Manifest**: Release manifest declares only `VIBRATE` (no `INTERNET` permission) to keep the app strictly offline for Google Play Families compliance; debug builds retain `INTERNET` via `src/debug/AndroidManifest.xml`.
 -   **Kotlin Stack**: Project uses Kotlin DSL (`.kts`) and targeting Java 17 for modern standard compatibility.
 
 ---
@@ -172,14 +172,14 @@ We follow a strict sequence to build sensory understanding:
 ### **HomeScreen (Home Hub)**
 -   Displays the "Module Grill" (Board Book, Sound Match, etc.).
 -   Features the Premium Greeting (`PremiumAnimatedText` with Shimmer).
+-   Displays a Golden Sunbeam (`#FFCC4D`) badge on the Board Book `ActivityCard` showing the total Board Book image count.
 
 ### **Board Book**
 -   Interactive "Flashcard" style learning.
--   Supports category-based swiping and per-item star progress.
--   **Expanded Catalog (15 Categories, 312 Total Items)**:
-    -   *Baseline Categories (20 items)*: Farm Animals (4), Wild Animals (4), Vehicles (4), Everyday Objects (4), Nature (4).
-    -   *Expanded Nursery Categories (292 items)*: Sea & Ocean (28), Fruits & Berries (29), Vegetables (30), Food & Treats (29), Music & Instruments (30), Clothes & Shoes (28), Around the House (29), Toys & Play (30), Nature & Sky (30), Bugs & Insects (29).
-    -   *Asset Standard*: Every photo is center-cropped to $1:1$ aspect ratio ($640 \times 640$), encoded as WebP (`quality=85`, method=6), ensuring crisp display with ultra-fast decoding (<80KB per asset). Focuses purely on authentic, kid-friendly realistic subjects without distracting human models or stock clutter.
+-   Supports category-based swiping, per-item star progress, and a `Total Images` `StatChip` in `BoardBookSettingsScreen`.
+-   **Curated White-Background Catalog (14 Categories, 265 Total Items)**:
+    -   `farm_animals` (15), `wild_animals` (20), `vehicles` (20), `everyday_objects` (20), `nature` (20), `sea_creatures` (20), `fruits` (20), `vegetables` (20), `food_snacks` (20), `musical_instruments` (20), `clothes_wearables` (20), `around_the_house` (20), `toys_play` (15), `bugs_insects` (15).
+    -   *Asset Standard*: Every object is isolated on a pure white studio background, centered within 4% tolerance, filling ≥75% of the frame, encoded as WebP.
 -   **Toddler Swipe Guard**: Uses `_HeavyPageScrollPhysics` (custom `PageScrollPhysics`) with `dragStartDistanceMotionThreshold: 150.0` to prevent accidental page turns when the child taps a card. Default Flutter threshold is ~18px — we use **150px**.
 
 ### **Age-Adaptive Content Architecture**
@@ -238,5 +238,5 @@ We follow a strict sequence to build sensory understanding:
 
 ---
 
-*Updated: November 10, 2026 - Parent Content Moderation (Approve/Reject/Edit Age) & Object Randomization.*
+*Updated: December 17, 2026 - Curated 265-item Board Book catalog, image count UI, tactile vibration on tap, and offline release manifest.*
 

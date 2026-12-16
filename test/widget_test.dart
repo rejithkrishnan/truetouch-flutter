@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,7 +18,14 @@ void main() {
         child: const TrueTouchApp(),
       ),
     );
-    // Router takes a frame to resolve
+    // Router takes a frame to resolve, then advance past SplashScreen's 3s timer.
     await tester.pump();
+    expect(find.byType(TrueTouchApp), findsOneWidget);
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pump();
+
+    // Unmount widget tree and flush any short timers (flutter_animate, AudioService fade).
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 5));
   });
 }

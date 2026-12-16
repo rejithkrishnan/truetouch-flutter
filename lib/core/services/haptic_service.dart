@@ -23,4 +23,11 @@ class HapticService {
       await HapticFeedback.heavyImpact();
     }
   }
+
+  /// Triggers a noticeable tactile vibration (uses android.permission.VIBRATE).
+  Future<void> vibrate() async {
+    if (_settings.isVibrationEnabled) {
+      await HapticFeedback.vibrate();
+    }
+  }
 }

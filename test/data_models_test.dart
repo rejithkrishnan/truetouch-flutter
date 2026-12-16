@@ -26,20 +26,25 @@ void main() {
       expect(module.enabled, isTrue);
     });
 
-    test('ContentItem.fromJson strips Godot paths and adjusts .ogv to .mp4', () {
+    test('ContentItem.fromJson strips Godot paths and parses optional fields', () {
       final json = {
+        "id": "cat",
         "name": "Cat",
-        "image": "res://assets/modules/board_book/images/cat.webp",
-        "voice": "res://assets/modules/board_book/audio/voice/cat.mp3",
+        "image": "res://assets/modules/board_book/images/farm_animals/cat.webp",
         "sound": "res://assets/modules/board_book/audio/sounds/cat.mp3",
-        "sound_delay": 0.5,
-        "video": "res://assets/modules/board_book/images/cat.ogv"
+        "video": "res://assets/modules/board_book/images/cat.mp4",
+        "is_video": true,
+        "min_age": 2,
       };
 
       final item = ContentItem.fromJson(json);
+      expect(item.id, 'cat');
       expect(item.name, 'Cat');
-      expect(item.imagePath, 'assets/modules/board_book/images/cat.webp');
-      expect(item.videoPath, 'assets/modules/board_book/images/cat.mp4'); 
+      expect(item.imagePath, 'assets/modules/board_book/images/farm_animals/cat.webp');
+      expect(item.soundPath, 'assets/modules/board_book/audio/sounds/cat.mp3');
+      expect(item.videoPath, 'assets/modules/board_book/images/cat.mp4');
+      expect(item.isVideo, isTrue);
+      expect(item.minAge, 2);
     });
   });
 }

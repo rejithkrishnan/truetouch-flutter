@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:confetti/confetti.dart';
@@ -30,14 +29,11 @@ class _SoundMatchCardState extends State<SoundMatchCard>
     with SingleTickerProviderStateMixin {
   late ConfettiController _confettiController;
   late AnimationController _shakeController;
-  late Color _accentColor;
   bool _isPressing = false;
 
   @override
   void initState() {
     super.initState();
-    _accentColor = AppColors.nurseryPalette[
-        Random().nextInt(AppColors.nurseryPalette.length)];
     _confettiController =
         ConfettiController(duration: const Duration(seconds: 15));
     _shakeController = AnimationController(

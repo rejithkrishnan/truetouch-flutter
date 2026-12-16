@@ -1,176 +1,176 @@
 {
-    "categories": [
+  "categories": [
+    {
+      "id": "farm_animals",
+      "name": "Farm Animals",
+      "items": [
         {
-            "id": "farm_animals",
-            "name": "Farm Animals",
-            "items": [
-                {
-                    "id": "dog",
-                    "name": "Dog",
-                    "image": "assets/modules/board_book/images/dog.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/dog.mp3",
-                    "min_age": 1
-                },
-                {
-                    "id": "cat",
-                    "name": "Cat",
-                    "image": "assets/modules/board_book/images/cat.webp",
-                    "video": "assets/modules/board_book/images/cat.ogv",
-                    "sound": "assets/modules/board_book/audio/sounds/cat.mp3",
-                    "is_video": true,
-                    "min_age": 1
-                },
-                {
-                    "id": "cow",
-                    "name": "Cow",
-                    "image": "assets/modules/board_book/images/cow.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/cow.mp3",
-                    "min_age": 1
-                },
-                {
-                    "id": "chicken",
-                    "name": "Chicken",
-                    "image": "assets/modules/board_book/images/chicken.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/chicken.mp3",
-                    "min_age": 2
-                }
-            ]
+          "id": "dog",
+          "name": "Dog",
+          "image": "assets/modules/board_book/images/farm_animals/dog.webp",
+          "sound": "assets/modules/board_book/audio/sounds/dog.mp3",
+          "min_age": 1
         },
         {
-            "id": "wild_animals",
-            "name": "Wild Animals",
-            "items": [
-                {
-                    "id": "lion",
-                    "name": "Lion",
-                    "image": "assets/modules/board_book/images/lion.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/lion.mp3",
-                    "min_age": 2
-                },
-                {
-                    "id": "elephant",
-                    "name": "Elephant",
-                    "image": "assets/modules/board_book/images/elephant.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/elephant.mp3",
-                    "min_age": 2
-                },
-                {
-                    "id": "bird",
-                    "name": "Bird",
-                    "image": "assets/modules/board_book/images/bird.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/bird.mp3",
-                    "min_age": 1
-                },
-                {
-                    "id": "bear",
-                    "name": "Bear",
-                    "image": "assets/modules/board_book/images/bear.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/bear.mp3",
-                    "min_age": 2
-                }
-            ]
+          "id": "cat",
+          "name": "Cat",
+          "image": "assets/modules/board_book/images/farm_animals/cat.webp",
+          "video": "assets/modules/board_book/images/cat.ogv",
+          "sound": "assets/modules/board_book/audio/sounds/cat.mp3",
+          "is_video": true,
+          "min_age": 1
         },
         {
-            "id": "vehicles",
-            "name": "Vehicles",
-            "items": [
-                {
-                    "id": "car",
-                    "name": "Car",
-                    "image": "assets/modules/board_book/images/car.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/car.mp3",
-                    "min_age": 1
-                },
-                {
-                    "id": "bus",
-                    "name": "Bus",
-                    "image": "assets/modules/board_book/images/bus.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/bus.mp3",
-                    "min_age": 1
-                },
-                {
-                    "id": "train",
-                    "name": "Train",
-                    "image": "assets/modules/board_book/images/train.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/train.mp3",
-                    "min_age": 2
-                },
-                {
-                    "id": "airplane",
-                    "name": "Airplane",
-                    "image": "assets/modules/board_book/images/airplane.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/airplane.mp3",
-                    "min_age": 2
-                }
-            ]
+          "id": "cow",
+          "name": "Cow",
+          "image": "assets/modules/board_book/images/farm_animals/cow.webp",
+          "sound": "assets/modules/board_book/audio/sounds/cow.mp3",
+          "min_age": 1
         },
         {
-            "id": "everyday_objects",
-            "name": "Everyday Objects",
-            "items": [
-                {
-                    "id": "ball",
-                    "name": "Ball",
-                    "image": "assets/modules/board_book/images/ball.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/ball.mp3",
-                    "min_age": 1
-                },
-                {
-                    "id": "spoon",
-                    "name": "Spoon",
-                    "image": "assets/modules/board_book/images/spoon.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/spoon.mp3",
-                    "min_age": 1
-                },
-                {
-                    "id": "shoe",
-                    "name": "Shoe",
-                    "image": "assets/modules/board_book/images/shoe.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/shoe.mp3",
-                    "min_age": 1
-                },
-                {
-                    "id": "clock",
-                    "name": "Clock",
-                    "image": "assets/modules/board_book/images/clock.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/clock.mp3",
-                    "min_age": 2
-                }
-            ]
-        },
-        {
-            "id": "nature",
-            "name": "Nature",
-            "items": [
-                {
-                    "id": "apple",
-                    "name": "Apple",
-                    "image": "assets/modules/board_book/images/apple.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/apple.mp3",
-                    "min_age": 1
-                },
-                {
-                    "id": "banana",
-                    "name": "Banana",
-                    "image": "assets/modules/board_book/images/banana.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/banana.mp3",
-                    "min_age": 1
-                },
-                {
-                    "id": "flower",
-                    "name": "Flower",
-                    "image": "assets/modules/board_book/images/flower.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/flower.mp3",
-                    "min_age": 1
-                },
-                {
-                    "id": "tree",
-                    "name": "Tree",
-                    "image": "assets/modules/board_book/images/tree.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/tree.mp3",
-                    "min_age": 1
-                }
-            ]
+          "id": "chicken",
+          "name": "Chicken",
+          "image": "assets/modules/board_book/images/farm_animals/chicken.webp",
+          "sound": "assets/modules/board_book/audio/sounds/chicken.mp3",
+          "min_age": 2
         }
-    ]
+      ]
+    },
+    {
+      "id": "wild_animals",
+      "name": "Wild Animals",
+      "items": [
+        {
+          "id": "lion",
+          "name": "Lion",
+          "image": "assets/modules/board_book/images/wild_animals/lion.webp",
+          "sound": "assets/modules/board_book/audio/sounds/lion.mp3",
+          "min_age": 2
+        },
+        {
+          "id": "elephant",
+          "name": "Elephant",
+          "image": "assets/modules/board_book/images/wild_animals/elephant.webp",
+          "sound": "assets/modules/board_book/audio/sounds/elephant.mp3",
+          "min_age": 2
+        },
+        {
+          "id": "bird",
+          "name": "Bird",
+          "image": "assets/modules/board_book/images/wild_animals/bird.webp",
+          "sound": "assets/modules/board_book/audio/sounds/bird.mp3",
+          "min_age": 1
+        },
+        {
+          "id": "bear",
+          "name": "Bear",
+          "image": "assets/modules/board_book/images/wild_animals/bear.webp",
+          "sound": "assets/modules/board_book/audio/sounds/bear.mp3",
+          "min_age": 2
+        }
+      ]
+    },
+    {
+      "id": "vehicles",
+      "name": "Vehicles",
+      "items": [
+        {
+          "id": "car",
+          "name": "Car",
+          "image": "assets/modules/board_book/images/vehicles/car.webp",
+          "sound": "assets/modules/board_book/audio/sounds/car.mp3",
+          "min_age": 1
+        },
+        {
+          "id": "bus",
+          "name": "Bus",
+          "image": "assets/modules/board_book/images/vehicles/bus.webp",
+          "sound": "assets/modules/board_book/audio/sounds/bus.mp3",
+          "min_age": 1
+        },
+        {
+          "id": "train",
+          "name": "Train",
+          "image": "assets/modules/board_book/images/vehicles/train.webp",
+          "sound": "assets/modules/board_book/audio/sounds/train.mp3",
+          "min_age": 2
+        },
+        {
+          "id": "airplane",
+          "name": "Airplane",
+          "image": "assets/modules/board_book/images/vehicles/airplane.webp",
+          "sound": "assets/modules/board_book/audio/sounds/airplane.mp3",
+          "min_age": 2
+        }
+      ]
+    },
+    {
+      "id": "everyday_objects",
+      "name": "Everyday Objects",
+      "items": [
+        {
+          "id": "ball",
+          "name": "Ball",
+          "image": "assets/modules/board_book/images/everyday_objects/ball.webp",
+          "sound": "assets/modules/board_book/audio/sounds/ball.mp3",
+          "min_age": 1
+        },
+        {
+          "id": "spoon",
+          "name": "Spoon",
+          "image": "assets/modules/board_book/images/everyday_objects/spoon.webp",
+          "sound": "assets/modules/board_book/audio/sounds/spoon.mp3",
+          "min_age": 1
+        },
+        {
+          "id": "shoe",
+          "name": "Shoe",
+          "image": "assets/modules/board_book/images/everyday_objects/shoe.webp",
+          "sound": "assets/modules/board_book/audio/sounds/shoe.mp3",
+          "min_age": 1
+        },
+        {
+          "id": "clock",
+          "name": "Clock",
+          "image": "assets/modules/board_book/images/everyday_objects/clock.webp",
+          "sound": "assets/modules/board_book/audio/sounds/clock.mp3",
+          "min_age": 2
+        }
+      ]
+    },
+    {
+      "id": "nature",
+      "name": "Nature",
+      "items": [
+        {
+          "id": "apple",
+          "name": "Apple",
+          "image": "assets/modules/board_book/images/nature/apple.webp",
+          "sound": "assets/modules/board_book/audio/sounds/apple.mp3",
+          "min_age": 1
+        },
+        {
+          "id": "banana",
+          "name": "Banana",
+          "image": "assets/modules/board_book/images/nature/banana.webp",
+          "sound": "assets/modules/board_book/audio/sounds/banana.mp3",
+          "min_age": 1
+        },
+        {
+          "id": "flower",
+          "name": "Flower",
+          "image": "assets/modules/board_book/images/nature/flower.webp",
+          "sound": "assets/modules/board_book/audio/sounds/flower.mp3",
+          "min_age": 1
+        },
+        {
+          "id": "tree",
+          "name": "Tree",
+          "image": "assets/modules/board_book/images/nature/tree.webp",
+          "sound": "assets/modules/board_book/audio/sounds/tree.mp3",
+          "min_age": 1
+        }
+      ]
+    }
+  ]
 }

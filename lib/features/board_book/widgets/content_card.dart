@@ -73,7 +73,7 @@ class _ContentCardState extends ConsumerState<ContentCard> {
     final audioService = ref.read(audioServiceProvider);
     if (audioService.isInteractionLocked) return;
 
-    ref.read(hapticServiceProvider).heavyImpact();
+    // Tactile vibration already triggered immediately on onTapDown
     // Confetti play handled by onTapDown for sustain
 
     // Record progress and update star rating
@@ -150,6 +150,7 @@ class _ContentCardState extends ConsumerState<ContentCard> {
         BreathingWidget(
           child: GestureDetector(
             onTapDown: (details) {
+              ref.read(hapticServiceProvider).vibrate();
               final audioService = ref.read(audioServiceProvider);
 
               // Both visual (confetti) and logic (audio) are now gated by the lock

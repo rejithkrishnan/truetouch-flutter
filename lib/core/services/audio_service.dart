@@ -110,9 +110,7 @@ class AudioService {
 
     try {
       // 1. Speak Item Name once via VoiceEngine
-      if (_voiceEngine != null) {
-        await _voiceEngine!.speak(itemName);
-      }
+      await _voiceEngine?.speak(itemName);
 
       // 2. Play Action Sound via Just Audio
       if (soundPath != null && soundPath.isNotEmpty) {

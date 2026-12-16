@@ -12,7 +12,6 @@ import 'providers/board_book_providers.dart';
 import 'widgets/content_card.dart';
 import '../../../shared/widgets/premium_animated_text.dart';
 import '../../../shared/widgets/category_celebration_overlay.dart';
-import '../../../core/services/progress_service.dart';
 
 class _PageData {
   final Category category;

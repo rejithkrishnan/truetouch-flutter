@@ -76,8 +76,10 @@ class _BoardBookSettingsScreenState extends ConsumerState<BoardBookSettingsScree
                         const SizedBox(height: 16),
                         Row(
                           children: [
+                            StatChip(icon: Icons.photo_library_rounded, label: 'Total Images', value: '$totalCount'),
+                            const SizedBox(width: 8),
                             StatChip(icon: Icons.touch_app_rounded, label: 'Discovered', value: '$discoveredCount / $totalCount'),
-                            const SizedBox(width: 10),
+                            const SizedBox(width: 8),
                             StatChip(icon: Icons.star_rounded, label: 'Points', value: '$pts ⭐', highlight: true),
                           ],
                         ),

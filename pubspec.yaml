@@ -1,6 +1,6 @@
 name: trutouch
 description: TrueTouch - A toddler-friendly sensory exploration and early learning app.
-version: 1.0.1+2
+version: 1.0.2+3
 publish_to: none
 
 environment:
@@ -66,6 +66,11 @@ flutter:
     - assets/modules/board_book/images/fruits/
     - assets/modules/board_book/images/vegetables/
     - assets/modules/board_book/images/food_snacks/
+    - assets/modules/board_book/images/musical_instruments/
+    - assets/modules/board_book/images/clothes_wearables/
+    - assets/modules/board_book/images/around_the_house/
+    - assets/modules/board_book/images/toys_play/
+    - assets/modules/board_book/images/bugs_insects/
     - assets/modules/board_book/audio/sounds/
     - assets/modules/sound_match/
     - assets/modules/sound_match/content.json
