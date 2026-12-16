@@ -46,23 +46,40 @@ class _BoardBookScreenState extends ConsumerState<BoardBookScreen> {
   final PageController _pageController = PageController(initialPage: 10000);
   late final AudioService _audio;
 
-  List<_PageData> _buildPages(List<Category> categories, int cardsPerPage) {
+  List<_PageData> _buildPages(List<Category> categories, int cardsPerPage, bool isShuffleObjects) {
     if (categories.isEmpty) return [];
 
     final List<_PageData> pages = [];
-    for (var cat in categories) {
-      if (cat.items.isEmpty) continue;
+    if (isShuffleObjects) {
+      final List<({Category category, ContentItem item})> allEntries = [];
+      for (final cat in categories) {
+        for (final it in cat.items) {
+          allEntries.add((category: cat, item: it));
+        }
+      }
+      allEntries.shuffle();
 
-      for (int i = 0; i < cat.items.length; i += cardsPerPage) {
-        final end =
-            (i + cardsPerPage < cat.items.length)
-                ? i + cardsPerPage
-                : cat.items.length;
-        pages.add(_PageData(cat, cat.items.sublist(i, end)));
+      for (int i = 0; i < allEntries.length; i += cardsPerPage) {
+        final end = (i + cardsPerPage < allEntries.length) ? i + cardsPerPage : allEntries.length;
+        final chunk = allEntries.sublist(i, end);
+        pages.add(_PageData(chunk.first.category, chunk.map((e) => e.item).toList()));
+      }
+    } else {
+      for (var cat in categories) {
+        if (cat.items.isEmpty) continue;
+
+        for (int i = 0; i < cat.items.length; i += cardsPerPage) {
+          final end =
+              (i + cardsPerPage < cat.items.length)
+                  ? i + cardsPerPage
+                  : cat.items.length;
+          pages.add(_PageData(cat, cat.items.sublist(i, end)));
+        }
       }
     }
     return pages;
   }
+
 
   @override
   void initState() {
@@ -107,6 +124,7 @@ class _BoardBookScreenState extends ConsumerState<BoardBookScreen> {
   Widget build(BuildContext context) {
     final categoriesAsync = ref.watch(boardBookCategoriesProvider);
     final cardsPerPage = ref.watch(boardBookCardsPerPageProvider);
+    final isShuffleObjects = ref.watch(boardBookShuffleObjectsProvider);
     final progress = ref.watch(progressServiceProvider);
 
     // Watch for progress updates to trigger celebrations
@@ -151,7 +169,7 @@ class _BoardBookScreenState extends ConsumerState<BoardBookScreen> {
           SafeArea(
             child: categoriesAsync.when(
               data: (categories) {
-                final pages = _buildPages(categories, cardsPerPage);
+                final pages = _buildPages(categories, cardsPerPage, isShuffleObjects);
 
                 if (pages.isEmpty) {
                   return const Center(

@@ -57,6 +57,15 @@ flutter:
     - assets/modules/board_book/content.json
     - assets/modules/board_book/icon.webp
     - assets/modules/board_book/images/
+    - assets/modules/board_book/images/farm_animals/
+    - assets/modules/board_book/images/wild_animals/
+    - assets/modules/board_book/images/vehicles/
+    - assets/modules/board_book/images/everyday_objects/
+    - assets/modules/board_book/images/nature/
+    - assets/modules/board_book/images/sea_creatures/
+    - assets/modules/board_book/images/fruits/
+    - assets/modules/board_book/images/vegetables/
+    - assets/modules/board_book/images/food_snacks/
     - assets/modules/board_book/audio/sounds/
     - assets/modules/sound_match/
     - assets/modules/sound_match/content.json

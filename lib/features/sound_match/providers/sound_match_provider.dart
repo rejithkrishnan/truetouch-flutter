@@ -78,11 +78,29 @@ class SoundMatchNotifier extends AutoDisposeAsyncNotifier<SoundMatchState> {
     String? activeCategoryName;
     _playedCategoryId = null;
 
+    final childAge = ref.read(childAgeProvider);
+    final settingsService = ref.read(settingsServiceProvider);
+    final rejectedIds = settingsService.rejectedItemIds;
+    final ageOverrides = settingsService.itemAgeOverrides;
+
+    bool isItemEligible(ContentItem item) {
+      if (item.soundPath == null) return false;
+      if (rejectedIds.contains(item.id)) return false;
+      final effectiveAge = ageOverrides[item.id] ?? item.minAge;
+      return effectiveAge <= childAge;
+    }
+
     if (_isRandomMode || _selectedCategoryIds.isEmpty) {
       pool = categories
           .expand((c) => c.items)
-          .where((item) => item.soundPath != null)
+          .where(isItemEligible)
           .toList();
+      if (pool.length < cardCount) {
+        pool = categories
+            .expand((c) => c.items)
+            .where((item) => item.soundPath != null && !rejectedIds.contains(item.id))
+            .toList();
+      }
     } else {
       _rotationList = categories
           .map((c) => c.id)
@@ -90,7 +108,16 @@ class SoundMatchNotifier extends AutoDisposeAsyncNotifier<SoundMatchState> {
           .toList();
 
       if (_rotationList.isEmpty) {
-        pool = categories.expand((c) => c.items).where((i) => i.soundPath != null).toList();
+        pool = categories
+            .expand((c) => c.items)
+            .where(isItemEligible)
+            .toList();
+        if (pool.length < cardCount) {
+          pool = categories
+              .expand((c) => c.items)
+              .where((i) => i.soundPath != null && !rejectedIds.contains(i.id))
+              .toList();
+        }
       } else {
         _rotationIndex = _rotationIndex % _rotationList.length;
         final activeCatId = _rotationList[_rotationIndex];
@@ -99,7 +126,14 @@ class SoundMatchNotifier extends AutoDisposeAsyncNotifier<SoundMatchState> {
         final activeCat = categories.firstWhere((c) => c.id == activeCatId);
         activeCategoryName = activeCat.name;
         _playedCategoryId = activeCatId;
-        pool = activeCat.items.where((item) => item.soundPath != null).toList();
+        pool = activeCat.items
+            .where(isItemEligible)
+            .toList();
+        if (pool.length < cardCount) {
+          pool = activeCat.items
+              .where((item) => item.soundPath != null && !rejectedIds.contains(item.id))
+              .toList();
+        }
       }
     }
 

@@ -7,6 +7,7 @@ class ContentItem {
   final String? soundPath;
   final String? videoPath;
   final bool isVideo;
+  final int minAge;
 
   ContentItem({
     required this.id,
@@ -15,6 +16,7 @@ class ContentItem {
     this.soundPath,
     this.videoPath,
     this.isVideo = false,
+    this.minAge = 1,
   });
 
   factory ContentItem.fromJson(Map<String, dynamic> json) {
@@ -27,6 +29,28 @@ class ContentItem {
       videoPath:
           json['video'] != null ? stripResPrefix(json['video'] as String) : null,
       isVideo: json['is_video'] as bool? ?? false,
+      minAge: json['min_age'] as int? ?? 1,
+    );
+  }
+
+  ContentItem copyWith({
+    String? id,
+    String? name,
+    String? imagePath,
+    String? soundPath,
+    String? videoPath,
+    bool? isVideo,
+    int? minAge,
+  }) {
+    return ContentItem(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      imagePath: imagePath ?? this.imagePath,
+      soundPath: soundPath ?? this.soundPath,
+      videoPath: videoPath ?? this.videoPath,
+      isVideo: isVideo ?? this.isVideo,
+      minAge: minAge ?? this.minAge,
     );
   }
 }
+

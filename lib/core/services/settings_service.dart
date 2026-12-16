@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsService {
@@ -10,10 +11,15 @@ class SettingsService {
   static const _keyVibration = 'app_vibration_enabled';
   static const _keyCardsPerPage = 'board_book_cards_per_page';
   static const _keyDisabledCategories = 'board_book_disabled_categories';
+  static const _keyShuffleObjects = 'board_book_shuffle_objects';
+  static const _keyRejectedItemIds = 'content_rejected_item_ids';
+  static const _keyItemAgeOverrides = 'content_item_age_overrides';
 
   static const _keyVoiceVolume = 'app_voice_volume';
   static const _keyMusicVolume = 'app_music_volume';
   static const _keyChildName = 'app_child_name';
+  static const _keyChildAge = 'app_child_age';
+  static const _keyHasCompletedOnboarding = 'app_has_completed_onboarding';
   static const _keyScreenTimeLimit = 'app_screen_time_limit';
   static const _keyMinutesUsedToday = 'app_minutes_used_today';
   static const _keyLastUsageDate = 'app_last_usage_date';
@@ -51,6 +57,12 @@ class SettingsService {
   String get childName => _prefs.getString(_keyChildName) ?? '';
   Future<bool> setChildName(String value) => _prefs.setString(_keyChildName, value);
 
+  int get childAge => _prefs.getInt(_keyChildAge) ?? 2;
+  Future<bool> setChildAge(int value) => _prefs.setInt(_keyChildAge, value);
+
+  bool get hasCompletedOnboarding => _prefs.getBool(_keyHasCompletedOnboarding) ?? false;
+  Future<bool> setHasCompletedOnboarding(bool value) => _prefs.setBool(_keyHasCompletedOnboarding, value);
+
   int get screenTimeLimitMinutes => _prefs.getInt(_keyScreenTimeLimit) ?? 0;
   Future<bool> setScreenTimeLimitMinutes(int value) => _prefs.setInt(_keyScreenTimeLimit, value);
 
@@ -73,4 +85,58 @@ class SettingsService {
 
   double get bubblePopSpeed => _prefs.getDouble(_keyBubblePopSpeed) ?? 1.0;
   Future<bool> setBubblePopSpeed(double value) => _prefs.setDouble(_keyBubblePopSpeed, value);
+
+  // -- Board Book Object Randomization --
+
+  bool get isShuffleObjectsEnabled => _prefs.getBool(_keyShuffleObjects) ?? false;
+  Future<bool> setShuffleObjectsEnabled(bool value) => _prefs.setBool(_keyShuffleObjects, value);
+
+  // -- Content Item Moderation (Parent Mode) --
+
+  List<String> get rejectedItemIds => _prefs.getStringList(_keyRejectedItemIds) ?? [];
+  Future<bool> setRejectedItemIds(List<String> ids) => _prefs.setStringList(_keyRejectedItemIds, ids);
+
+  bool isItemRejected(String itemId) => rejectedItemIds.contains(itemId);
+
+  Future<void> setItemRejected(String itemId, bool isRejected) async {
+    final list = List<String>.from(rejectedItemIds);
+    if (isRejected) {
+      if (!list.contains(itemId)) list.add(itemId);
+    } else {
+      list.remove(itemId);
+    }
+    await setRejectedItemIds(list);
+  }
+
+  Map<String, int> get itemAgeOverrides {
+    final raw = _prefs.getString(_keyItemAgeOverrides);
+    if (raw == null || raw.isEmpty) return {};
+    try {
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      return decoded.map((k, v) => MapEntry(k, v as int));
+    } catch (_) {
+      return {};
+    }
+  }
+
+  Future<bool> setItemAgeOverrides(Map<String, int> map) =>
+      _prefs.setString(_keyItemAgeOverrides, jsonEncode(map));
+
+  Future<void> setItemAge(String itemId, int age) async {
+    final map = Map<String, int>.from(itemAgeOverrides);
+    map[itemId] = age;
+    await setItemAgeOverrides(map);
+  }
+
+  Future<void> resetItemAge(String itemId) async {
+    final map = Map<String, int>.from(itemAgeOverrides);
+    map.remove(itemId);
+    await setItemAgeOverrides(map);
+  }
+
+  Future<void> resetAllItemCustomizations() async {
+    await _prefs.remove(_keyRejectedItemIds);
+    await _prefs.remove(_keyItemAgeOverrides);
+  }
 }
+

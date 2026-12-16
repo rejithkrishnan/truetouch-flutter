@@ -7,28 +7,30 @@
                 {
                     "id": "dog",
                     "name": "Dog",
-                    "image": "assets/modules/board_book/images/dog.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/dog.mp3"
+                    "image": "assets/modules/board_book/images/farm_animals/dog.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/dog.mp3",
+                    "min_age": 1
                 },
                 {
                     "id": "cat",
                     "name": "Cat",
-                    "image": "assets/modules/board_book/images/cat.webp",
-                    "video": "assets/modules/board_book/images/cat.ogv",
+                    "image": "assets/modules/board_book/images/farm_animals/cat.webp",
                     "sound": "assets/modules/board_book/audio/sounds/cat.mp3",
-                    "is_video": true
+                    "min_age": 1
                 },
                 {
                     "id": "cow",
                     "name": "Cow",
-                    "image": "assets/modules/board_book/images/cow.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/cow.mp3"
+                    "image": "assets/modules/board_book/images/farm_animals/cow.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/cow.mp3",
+                    "min_age": 1
                 },
                 {
                     "id": "chicken",
                     "name": "Chicken",
-                    "image": "assets/modules/board_book/images/chicken.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/chicken.mp3"
+                    "image": "assets/modules/board_book/images/farm_animals/chicken.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/chicken.mp3",
+                    "min_age": 2
                 }
             ]
         },
@@ -39,26 +41,30 @@
                 {
                     "id": "lion",
                     "name": "Lion",
-                    "image": "assets/modules/board_book/images/lion.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/lion.mp3"
+                    "image": "assets/modules/board_book/images/wild_animals/lion.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/lion.mp3",
+                    "min_age": 2
                 },
                 {
                     "id": "elephant",
                     "name": "Elephant",
-                    "image": "assets/modules/board_book/images/elephant.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/elephant.mp3"
+                    "image": "assets/modules/board_book/images/wild_animals/elephant.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/elephant.mp3",
+                    "min_age": 2
                 },
                 {
                     "id": "bird",
                     "name": "Bird",
-                    "image": "assets/modules/board_book/images/bird.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/bird.mp3"
+                    "image": "assets/modules/board_book/images/wild_animals/bird.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/bird.mp3",
+                    "min_age": 1
                 },
                 {
                     "id": "bear",
                     "name": "Bear",
-                    "image": "assets/modules/board_book/images/bear.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/bear.mp3"
+                    "image": "assets/modules/board_book/images/wild_animals/bear.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/bear.mp3",
+                    "min_age": 2
                 }
             ]
         },
@@ -69,26 +75,30 @@
                 {
                     "id": "car",
                     "name": "Car",
-                    "image": "assets/modules/board_book/images/car.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/car.mp3"
+                    "image": "assets/modules/board_book/images/vehicles/car.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/car.mp3",
+                    "min_age": 1
                 },
                 {
                     "id": "bus",
                     "name": "Bus",
-                    "image": "assets/modules/board_book/images/bus.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/bus.mp3"
+                    "image": "assets/modules/board_book/images/vehicles/bus.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/bus.mp3",
+                    "min_age": 1
                 },
                 {
                     "id": "train",
                     "name": "Train",
-                    "image": "assets/modules/board_book/images/train.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/train.mp3"
+                    "image": "assets/modules/board_book/images/vehicles/train.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/train.mp3",
+                    "min_age": 2
                 },
                 {
                     "id": "airplane",
                     "name": "Airplane",
-                    "image": "assets/modules/board_book/images/airplane.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/airplane.mp3"
+                    "image": "assets/modules/board_book/images/vehicles/airplane.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/airplane.mp3",
+                    "min_age": 2
                 }
             ]
         },
@@ -99,26 +109,30 @@
                 {
                     "id": "ball",
                     "name": "Ball",
-                    "image": "assets/modules/board_book/images/ball.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/ball.mp3"
+                    "image": "assets/modules/board_book/images/everyday_objects/ball.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/ball.mp3",
+                    "min_age": 1
                 },
                 {
                     "id": "spoon",
                     "name": "Spoon",
-                    "image": "assets/modules/board_book/images/spoon.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/spoon.mp3"
+                    "image": "assets/modules/board_book/images/everyday_objects/spoon.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/spoon.mp3",
+                    "min_age": 1
                 },
                 {
                     "id": "shoe",
                     "name": "Shoe",
-                    "image": "assets/modules/board_book/images/shoe.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/shoe.mp3"
+                    "image": "assets/modules/board_book/images/everyday_objects/shoe.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/shoe.mp3",
+                    "min_age": 1
                 },
                 {
                     "id": "clock",
                     "name": "Clock",
-                    "image": "assets/modules/board_book/images/clock.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/clock.mp3"
+                    "image": "assets/modules/board_book/images/everyday_objects/clock.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/clock.mp3",
+                    "min_age": 2
                 }
             ]
         },
@@ -129,26 +143,246 @@
                 {
                     "id": "apple",
                     "name": "Apple",
-                    "image": "assets/modules/board_book/images/apple.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/apple.mp3"
+                    "image": "assets/modules/board_book/images/nature/apple.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/apple.mp3",
+                    "min_age": 1
                 },
                 {
                     "id": "banana",
                     "name": "Banana",
-                    "image": "assets/modules/board_book/images/banana.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/banana.mp3"
+                    "image": "assets/modules/board_book/images/nature/banana.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/banana.mp3",
+                    "min_age": 1
                 },
                 {
                     "id": "flower",
                     "name": "Flower",
-                    "image": "assets/modules/board_book/images/flower.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/flower.mp3"
+                    "image": "assets/modules/board_book/images/nature/flower.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/flower.mp3",
+                    "min_age": 1
                 },
                 {
                     "id": "tree",
                     "name": "Tree",
-                    "image": "assets/modules/board_book/images/tree.webp",
-                    "sound": "assets/modules/board_book/audio/sounds/tree.mp3"
+                    "image": "assets/modules/board_book/images/nature/tree.webp",
+                    "sound": "assets/modules/board_book/audio/sounds/tree.mp3",
+                    "min_age": 1
+                }
+            ]
+        },
+        {
+            "id": "sea_creatures",
+            "name": "Sea & Ocean",
+            "items": [
+                {
+                    "id": "whale",
+                    "name": "Whale",
+                    "image": "assets/modules/board_book/images/sea_creatures/whale.webp",
+                    "min_age": 2
+                },
+                {
+                    "id": "octopus",
+                    "name": "Octopus",
+                    "image": "assets/modules/board_book/images/sea_creatures/octopus.webp",
+                    "min_age": 3
+                },
+                {
+                    "id": "starfish",
+                    "name": "Starfish",
+                    "image": "assets/modules/board_book/images/sea_creatures/starfish.webp",
+                    "min_age": 2
+                },
+                {
+                    "id": "turtle",
+                    "name": "Sea Turtle",
+                    "image": "assets/modules/board_book/images/sea_creatures/turtle.webp",
+                    "min_age": 2
+                },
+                {
+                    "id": "clownfish",
+                    "name": "Clownfish",
+                    "image": "assets/modules/board_book/images/sea_creatures/clownfish.webp",
+                    "min_age": 2
+                },
+                {
+                    "id": "seal",
+                    "name": "Seal",
+                    "image": "assets/modules/board_book/images/sea_creatures/seal.webp",
+                    "min_age": 3
+                },
+                {
+                    "id": "jellyfish",
+                    "name": "Jellyfish",
+                    "image": "assets/modules/board_book/images/sea_creatures/jellyfish.webp",
+                    "min_age": 3
+                },
+                {
+                    "id": "lobster",
+                    "name": "Lobster",
+                    "image": "assets/modules/board_book/images/sea_creatures/lobster.webp",
+                    "min_age": 3
+                },
+                {
+                    "id": "stingray",
+                    "name": "Stingray",
+                    "image": "assets/modules/board_book/images/sea_creatures/stingray.webp",
+                    "min_age": 4
+                },
+                {
+                    "id": "squid",
+                    "name": "Squid",
+                    "image": "assets/modules/board_book/images/sea_creatures/squid.webp",
+                    "min_age": 4
+                },
+                {
+                    "id": "otter",
+                    "name": "Sea Otter",
+                    "image": "assets/modules/board_book/images/sea_creatures/otter.webp",
+                    "min_age": 3
+                },
+                {
+                    "id": "shrimp",
+                    "name": "Shrimp",
+                    "image": "assets/modules/board_book/images/sea_creatures/shrimp.webp",
+                    "min_age": 4
+                },
+                {
+                    "id": "swordfish",
+                    "name": "Swordfish",
+                    "image": "assets/modules/board_book/images/sea_creatures/swordfish.webp",
+                    "min_age": 4
+                },
+                {
+                    "id": "coral",
+                    "name": "Coral",
+                    "image": "assets/modules/board_book/images/sea_creatures/coral.webp",
+                    "min_age": 4
+                }
+            ]
+        },
+        {
+            "id": "fruits",
+            "name": "Fruits & Berries",
+            "items": [
+                {
+                    "id": "strawberry",
+                    "name": "Strawberry",
+                    "image": "assets/modules/board_book/images/fruits/strawberry.webp",
+                    "min_age": 2
+                },
+                {
+                    "id": "grapes",
+                    "name": "Grapes",
+                    "image": "assets/modules/board_book/images/fruits/grapes.webp",
+                    "min_age": 2
+                },
+                {
+                    "id": "watermelon",
+                    "name": "Watermelon",
+                    "image": "assets/modules/board_book/images/fruits/watermelon.webp",
+                    "min_age": 2
+                },
+                {
+                    "id": "mango",
+                    "name": "Mango",
+                    "image": "assets/modules/board_book/images/fruits/mango.webp",
+                    "min_age": 3
+                },
+                {
+                    "id": "lime",
+                    "name": "Lime",
+                    "image": "assets/modules/board_book/images/fruits/lime.webp",
+                    "min_age": 4
+                },
+                {
+                    "id": "kiwi",
+                    "name": "Kiwi",
+                    "image": "assets/modules/board_book/images/fruits/kiwi.webp",
+                    "min_age": 4
+                },
+                {
+                    "id": "plum",
+                    "name": "Plum",
+                    "image": "assets/modules/board_book/images/fruits/plum.webp",
+                    "min_age": 4
+                },
+                {
+                    "id": "raspberry",
+                    "name": "Raspberry",
+                    "image": "assets/modules/board_book/images/fruits/raspberry.webp",
+                    "min_age": 4
+                },
+                {
+                    "id": "dragonfruit",
+                    "name": "Dragon Fruit",
+                    "image": "assets/modules/board_book/images/fruits/dragonfruit.webp",
+                    "min_age": 4
+                }
+            ]
+        },
+        {
+            "id": "vegetables",
+            "name": "Vegetables",
+            "items": [
+                {
+                    "id": "peas",
+                    "name": "Peas",
+                    "image": "assets/modules/board_book/images/vegetables/peas.webp",
+                    "min_age": 3
+                },
+                {
+                    "id": "bell_pepper",
+                    "name": "Bell Pepper",
+                    "image": "assets/modules/board_book/images/vegetables/bell_pepper.webp",
+                    "min_age": 4
+                },
+                {
+                    "id": "lettuce",
+                    "name": "Lettuce",
+                    "image": "assets/modules/board_book/images/vegetables/lettuce.webp",
+                    "min_age": 4
+                },
+                {
+                    "id": "zucchini",
+                    "name": "Zucchini",
+                    "image": "assets/modules/board_book/images/vegetables/zucchini.webp",
+                    "min_age": 4
+                }
+            ]
+        },
+        {
+            "id": "food_snacks",
+            "name": "Food & Treats",
+            "items": [
+                {
+                    "id": "bread",
+                    "name": "Bread",
+                    "image": "assets/modules/board_book/images/food_snacks/bread.webp",
+                    "min_age": 1
+                },
+                {
+                    "id": "egg",
+                    "name": "Fried Egg",
+                    "image": "assets/modules/board_book/images/food_snacks/egg.webp",
+                    "min_age": 2
+                },
+                {
+                    "id": "ice_cream",
+                    "name": "Ice Cream",
+                    "image": "assets/modules/board_book/images/food_snacks/ice_cream.webp",
+                    "min_age": 2
+                },
+                {
+                    "id": "rice",
+                    "name": "Rice",
+                    "image": "assets/modules/board_book/images/food_snacks/rice.webp",
+                    "min_age": 4
+                },
+                {
+                    "id": "toast",
+                    "name": "Toast",
+                    "image": "assets/modules/board_book/images/food_snacks/toast.webp",
+                    "min_age": 3
                 }
             ]
         }

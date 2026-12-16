@@ -47,4 +47,4 @@ app.*.map.json
 # Tool artifacts
 .playwright-mcp/
 single_page_screenshot.png
-
+assets/modules/board_book/images_staging/

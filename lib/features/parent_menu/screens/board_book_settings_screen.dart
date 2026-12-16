@@ -5,6 +5,8 @@ import '../../../core/theme/app_theme.dart';
 import '../../board_book/providers/board_book_providers.dart';
 import '../widgets/settings_shared_widgets.dart';
 
+import 'content_manager_screen.dart';
+
 class BoardBookSettingsScreen extends ConsumerStatefulWidget {
   const BoardBookSettingsScreen({super.key});
 
@@ -13,6 +15,7 @@ class BoardBookSettingsScreen extends ConsumerStatefulWidget {
 }
 
 class _BoardBookSettingsScreenState extends ConsumerState<BoardBookSettingsScreen> {
+
   @override
   Widget build(BuildContext context) {
     final settings = ref.watch(settingsServiceProvider);
@@ -118,6 +121,21 @@ class _BoardBookSettingsScreenState extends ConsumerState<BoardBookSettingsScree
 
           const SectionHeader(label: 'Configuration'),
           SettingsTile(
+            icon: Icons.shuffle_rounded,
+            iconColor: Colors.deepPurpleAccent,
+            title: 'Randomize Objects',
+            subtitle: 'Mix objects across all categories instead of grouping',
+            trailing: Switch(
+              value: settings.isShuffleObjectsEnabled,
+              activeThumbColor: Colors.deepPurpleAccent,
+              onChanged: (val) async {
+                await settings.setShuffleObjectsEnabled(val);
+                ref.read(boardBookShuffleObjectsProvider.notifier).state = val;
+                if (mounted) setState(() {});
+              },
+            ),
+          ),
+          SettingsTile(
             icon: Icons.library_books_rounded,
             iconColor: AppColors.nurseryPalette[1],
             title: 'Cards Per Page',
@@ -135,6 +153,16 @@ class _BoardBookSettingsScreenState extends ConsumerState<BoardBookSettingsScree
               },
             ),
           ),
+          SettingsTile(
+            icon: Icons.photo_library_rounded,
+            iconColor: AppColors.nurseryPalette[0],
+            title: 'Object & Image Manager',
+            subtitle: 'Approve, reject, or edit the age of individual items',
+            trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16, color: Colors.black38),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const ContentManagerScreen()),
+            ),
+          ),
 
           const SectionHeader(label: 'Content Management'),
           allCategoriesAsync.when(
@@ -144,9 +172,10 @@ class _BoardBookSettingsScreenState extends ConsumerState<BoardBookSettingsScree
               children: categories.map((cat) {
                 final isEnabled = !disabledCategories.contains(cat.id);
                 final canDisable = isEnabled ? (categories.length - disabledCategories.length) > 1 : true;
+                final activeCount = cat.items.where((i) => i.minAge <= settings.childAge).length;
                 return CategoryTile(
                   categoryName: cat.name,
-                  itemCount: cat.items.length,
+                  itemCount: activeCount,
                   isEnabled: isEnabled,
                   canDisable: canDisable,
                   onChanged: (val) async {

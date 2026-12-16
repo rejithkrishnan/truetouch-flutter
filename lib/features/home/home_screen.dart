@@ -5,6 +5,7 @@ import '../../core/providers.dart';
 import '../../core/services/audio_service.dart';
 import '../../shared/widgets/animated_background.dart';
 import '../../shared/widgets/premium_animated_text.dart';
+import '../../shared/widgets/child_onboarding_dialog.dart';
 import 'widgets/activity_card.dart';
 import 'widgets/hold_to_exit_button.dart';
 
@@ -21,6 +22,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(audioServiceProvider).switchTrack(BgmTrack.home);
+      final settings = ref.read(settingsServiceProvider);
+      if (!settings.hasCompletedOnboarding) {
+        showDialog(
+          context: context,
+          barrierDismissible: false,
+          builder: (_) => const ChildOnboardingDialog(),
+        );
+      }
     });
   }
 

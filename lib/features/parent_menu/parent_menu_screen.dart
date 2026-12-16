@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
@@ -6,6 +7,7 @@ import '../../core/theme/app_theme.dart';
 import 'screens/board_book_settings_screen.dart';
 import 'screens/bubble_pop_settings_screen.dart';
 import 'screens/sound_match_settings_screen.dart';
+import 'screens/content_manager_screen.dart';
 import 'widgets/settings_shared_widgets.dart';
 
 class ParentMenuDialog extends ConsumerWidget {
@@ -102,6 +104,113 @@ class _ParentMenuHubState extends ConsumerState<_ParentMenuHub> {
                   ),
                   onChanged: (val) => settings.setChildName(val),
                 ),
+                const Divider(height: 24, thickness: 1, color: Color(0xFFF1F5F9)),
+                Row(
+                  children: [
+                    const Text(
+                      'Learning Age',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black54,
+                      ),
+                    ),
+                    const Spacer(),
+                    Text(
+                      settings.childAge >= 5 ? '5+ Years' : '${settings.childAge} Years',
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.softSky,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                  'Content across all modules adapts to show age-appropriate cards.',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.black45,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [1, 2, 3, 4, 5].map((age) {
+                    final isSelected = settings.childAge == age;
+                    final label = age >= 5 ? '5+' : '$age';
+                    return Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 3),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(10),
+                          onTap: () async {
+                            if (settings.isVibrationEnabled) {
+                              HapticFeedback.selectionClick();
+                            }
+                            await settings.setChildAge(age);
+                            ref.read(childAgeProvider.notifier).state = age;
+                            if (mounted) setState(() {});
+                          },
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 150),
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            decoration: BoxDecoration(
+                              color: isSelected
+                                  ? AppColors.goldenSunbeam
+                                  : Colors.grey.shade100,
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color: isSelected
+                                    ? const Color(0xFFD97706)
+                                    : Colors.grey.shade200,
+                                width: isSelected ? 1.5 : 1,
+                              ),
+                            ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  label,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: isSelected
+                                        ? FontWeight.w800
+                                        : FontWeight.w600,
+                                    color: isSelected
+                                        ? const Color(0xFF5A3A00)
+                                        : Colors.black87,
+                                  ),
+                                ),
+                                Text(
+                                  age == 1
+                                      ? 'Baby'
+                                      : age == 2
+                                          ? 'Toddler'
+                                          : age == 3
+                                              ? 'Pre-K'
+                                              : age == 4
+                                                  ? 'Kinder'
+                                                  : 'All',
+                                  style: TextStyle(
+                                    fontSize: 9,
+                                    fontWeight: isSelected
+                                        ? FontWeight.w700
+                                        : FontWeight.w500,
+                                    color: isSelected
+                                        ? const Color(0xFF5A3A00)
+                                        : Colors.black54,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
               ],
             ),
           ),
@@ -142,6 +251,18 @@ class _ParentMenuHubState extends ConsumerState<_ParentMenuHub> {
                 () => Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (_) => const BubblePopSettingsScreen(),
+                  ),
+                ),
+          ),
+          SettingsTile(
+            icon: Icons.photo_library_rounded,
+            iconColor: AppColors.nurseryPalette[0],
+            title: 'Object & Image Manager',
+            subtitle: 'Approve, reject, or edit age of each image',
+            onTap:
+                () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const ContentManagerScreen(),
                   ),
                 ),
           ),

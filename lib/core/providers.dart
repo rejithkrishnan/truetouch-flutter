@@ -71,6 +71,12 @@ final modulesProvider = FutureProvider<List<Module>>((ref) async {
   return repo.loadModules();
 });
 
+/// The child's configured age (1, 2, 3, 4, 5+). Used to filter age-appropriate content.
+final childAgeProvider = StateProvider<int>((ref) {
+  final settings = ref.watch(settingsServiceProvider);
+  return settings.childAge;
+});
+
 /// A simple counter that increments whenever progress is recorded.
 /// Used to trigger UI checks (like category completion celebrations).
 final progressUpdateProvider = StateProvider<int>((ref) => 0);

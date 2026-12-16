@@ -176,7 +176,44 @@ We follow a strict sequence to build sensory understanding:
 ### **Board Book**
 -   Interactive "Flashcard" style learning.
 -   Supports category-based swiping and per-item star progress.
+-   **Expanded Catalog (15 Categories, 312 Total Items)**:
+    -   *Baseline Categories (20 items)*: Farm Animals (4), Wild Animals (4), Vehicles (4), Everyday Objects (4), Nature (4).
+    -   *Expanded Nursery Categories (292 items)*: Sea & Ocean (28), Fruits & Berries (29), Vegetables (30), Food & Treats (29), Music & Instruments (30), Clothes & Shoes (28), Around the House (29), Toys & Play (30), Nature & Sky (30), Bugs & Insects (29).
+    -   *Asset Standard*: Every photo is center-cropped to $1:1$ aspect ratio ($640 \times 640$), encoded as WebP (`quality=85`, method=6), ensuring crisp display with ultra-fast decoding (<80KB per asset). Focuses purely on authentic, kid-friendly realistic subjects without distracting human models or stock clutter.
 -   **Toddler Swipe Guard**: Uses `_HeavyPageScrollPhysics` (custom `PageScrollPhysics`) with `dragStartDistanceMotionThreshold: 150.0` to prevent accidental page turns when the child taps a card. Default Flutter threshold is ~18px — we use **150px**.
+
+### **Age-Adaptive Content Architecture**
+-   **Granular Age Tagging & Cognitive Archetype Calibration**:
+    Every item in `content.json` is tagged with a developmental `min_age` metadata field (Ages 1 to 4/5+).
+    -   *Toddler Simplification Principle (Age 1 & 2)*: For toddlers (Age 2), concepts must represent visually distinct archetypes with zero synonym/silhouette collisions:
+        -   **Food & Treats**: Only distinct archetypes are shown at Age 1 & 2 (`bread`, `cheese`, `egg`, `milk`, `cookie`, `cake`, `ice_cream`). Confusing visual duplicates such as `sandwich`, `bagel`, `toast`, `waffle`, `croissant`, `pancake`, and `burger` are strictly excluded from Age 2 and deferred to Age 3+.
+        -   **Fruits & Vegetables**: Age 2 only displays distinct color/shape silhouettes (e.g. `red_apple`, `banana`, `orange`, `strawberry`, `grapes`, `watermelon` — excluding `green_apple`, `peach`, `plum`). Vegetables strictly feature 4 iconic staples: `carrot` (orange cone), `corn` (yellow cob), `tomato` (red sphere), `potato` (brown oval).
+        -   **Sea & Ocean**: Only 5 unmistakable forms are introduced at Age 2 (`whale`, `sea turtle`, `clownfish`, `starfish`, `crab`), deferring complex or overlapping species (`dolphin`, `seal`, `squid`, `octopus`, `stingray`) to Age 3+.
+        -   **Music & Instruments**: Limited to 5 distinct shapes/sounds (`drum`, `bell`, `piano`, `guitar`, `whistle`), deferring lookalikes (`violin`, `recorder`, `horn`) to Age 3+.
+    -   *Calibrated Distribution*:
+        -   *Age 1 (33 items)*: Foundational first words, core animals, basic food & toys.
+        -   *Age 2 (80 cumulative items)*: Distinct, non-overlapping sensory archetypes.
+        -   *Age 3 (147 cumulative items)*: Meal items, preschool animals, garden bugs, and instruments.
+        -   *Age 4+ (312 cumulative items)*: Full vocabulary, specialized objects, varieties, and advanced nature.
+-   **First-Time Onboarding (`ChildOnboardingDialog`)**:
+    -   Triggers on first app launch via post-frame callback if `hasCompletedOnboarding` is false.
+    -   Presents nursery-themed interactive age cards (1, 2, 3, 4, 5+) and optional child nickname input.
+    -   Defaults child age to **2 Years** if skipped or unmodified.
+-   **Parental Configuration & Content Moderation (`ContentManagerScreen`)**:
+    -   Parents can adjust the learning age anytime in `ParentMenuScreen` under "Child Profile".
+    -   Exposes `childAgeProvider` (Riverpod `StateProvider<int>`) backed by `SettingsService`.
+    -   Both `boardBookCategoriesProvider` and `soundMatchProvider` automatically filter all active pools by `item.minAge <= childAge`, ensuring the child is never shown content beyond their cognitive stage.
+    -   **Parent Content Moderation Hub (`ContentManagerScreen`)**:
+        -   Accessible from both `ParentMenuScreen` and `BoardBookSettingsScreen` via "Object & Image Manager".
+        -   **Approve / Reject Action**: Parents can toggle individual items on or off with instant visual feedback (Approved green check vs Rejected red block). Rejected items are excluded from both Board Book and Sound Match.
+        -   **Granular Age Customization**: Parents can override the `min_age` (1, 2, 3, 4+) for any individual item with instant re-categorization and an "Edited" badge indicator. Tapping again reverts to default.
+        -   **Multi-Filter & Search**: Allows real-time search by object or category name, along with category dropdown, approval filter, and age filter chips.
+        -   **Audio Preview**: Parents can test item TTS speech directly from the manager row.
+        -   **Persistence**: Backed by `SettingsService.rejectedItemIds` and `SettingsService.itemAgeOverrides`, with a "Reset All" confirmation dialog to restore nursery defaults.
+    -   **Board Book Object Randomization (`boardBookShuffleObjectsProvider`)**:
+        -   Toggle available under `BoardBookSettingsScreen` ("Randomize Objects").
+        -   When enabled, flips cards across all enabled categories randomly (e.g. Dog -> Apple -> Drum -> Moon) rather than grouping cards category-by-category.
+        -   When disabled, preserves traditional categorical progression.
 
 ### **Sound Match**
 -   **Core Gameplay**: A grid matching game where children identify objects based on their sounds.
@@ -201,4 +238,5 @@ We follow a strict sequence to build sensory understanding:
 
 ---
 
-*Updated: May 1, 2026 - Audio Lifecycle, Board Book Swipe Guard & Sound Match Polish Pass.*
+*Updated: November 10, 2026 - Parent Content Moderation (Approve/Reject/Edit Age) & Object Randomization.*
+

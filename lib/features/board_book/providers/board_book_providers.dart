@@ -16,18 +16,35 @@ final boardBookCategoriesProvider = FutureProvider.autoDispose<List<Category>>((
   final allCategories = await contentRepo.loadContent(boardBookModule.dataPath);
 
   final settingsService = ref.watch(settingsServiceProvider);
+  final childAge = ref.watch(childAgeProvider);
   final disabledList = settingsService.disabledCategories;
+  final rejectedIds = settingsService.rejectedItemIds;
+  final ageOverrides = settingsService.itemAgeOverrides;
 
-  // Filter, Deep Copy, and Shuffle
+  // Filter by Disabled categories, Parent Rejection & Child Age
   // We create new Category instances with shuffled item lists to ensure 
   // fresh state every time the provider is re-run (on every visit).
   final randomizedCategories = allCategories
       .where((c) => !disabledList.contains(c.id))
-      .map((cat) => Category(
-            id: cat.id,
-            name: cat.name,
-            items: List<ContentItem>.from(cat.items)..shuffle(),
-          ))
+      .map((cat) {
+        final ageFilteredItems = cat.items
+            .where((it) {
+              if (rejectedIds.contains(it.id)) return false;
+              final effectiveAge = ageOverrides[it.id] ?? it.minAge;
+              return effectiveAge <= childAge;
+            })
+            .map((it) {
+              final effectiveAge = ageOverrides[it.id] ?? it.minAge;
+              return it.copyWith(minAge: effectiveAge);
+            })
+            .toList();
+        return Category(
+          id: cat.id,
+          name: cat.name,
+          items: List<ContentItem>.from(ageFilteredItems)..shuffle(),
+        );
+      })
+      .where((cat) => cat.items.isNotEmpty)
       .toList()
     ..shuffle();
 
@@ -40,7 +57,13 @@ final boardBookCardsPerPageProvider = Provider<int>((ref) {
   return settingsService.cardsPerPage;
 });
 
-// Provides ALL categories (unfiltered) for use in the settings UI
+// Provides the shuffle mode (randomizing objects across categories vs grouping)
+final boardBookShuffleObjectsProvider = StateProvider<bool>((ref) {
+  final settingsService = ref.watch(settingsServiceProvider);
+  return settingsService.isShuffleObjectsEnabled;
+});
+
+// Provides ALL categories (unfiltered) with effective age overrides for management UI
 final allBoardBookCategoriesProvider = FutureProvider<List<Category>>((ref) async {
   final modules = await ref.watch(modulesProvider.future);
   final boardBookModule = modules.firstWhere(
@@ -48,5 +71,20 @@ final allBoardBookCategoriesProvider = FutureProvider<List<Category>>((ref) asyn
     orElse: () => throw Exception('Board Book module not found'),
   );
   final contentRepo = ref.watch(contentRepositoryProvider);
-  return contentRepo.loadContent(boardBookModule.dataPath);
+  final allCategories = await contentRepo.loadContent(boardBookModule.dataPath);
+  final settingsService = ref.watch(settingsServiceProvider);
+  final ageOverrides = settingsService.itemAgeOverrides;
+
+  return allCategories.map((cat) {
+    final updatedItems = cat.items.map((it) {
+      final effectiveAge = ageOverrides[it.id] ?? it.minAge;
+      return it.copyWith(minAge: effectiveAge);
+    }).toList();
+    return Category(
+      id: cat.id,
+      name: cat.name,
+      items: updatedItems,
+    );
+  }).toList();
 });
+
