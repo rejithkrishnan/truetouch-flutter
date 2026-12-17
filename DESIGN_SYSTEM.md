@@ -30,7 +30,7 @@ We follow a **Feature-Sliced** organization:
 Located in `lib/core/services/`, these are accessed via Riverpod providers in `lib/core/providers.dart`:
 -   **`AudioService`**: Manages VO/SFX buffers and volumes.
 -   **`VoiceEngine`**: On-device `flutter_tts` wrapper supporting dynamic runtime language switching (`setLanguage`).
--   **`LocalizationService`**: Offline curated translation lookup (`assets/data/translations.json`) for 6 languages (`en`, `es`, `fr`, `de`, `hi`, `ml`) covering all 265 items, 14 categories, and spoken phrases.
+-   **`LocalizationService`**: Offline curated translation lookup (`assets/data/translations.json`) for 16 languages (English, Hindi, Bengali, Telugu, Marathi, Tamil, Malayalam, Chinese, Spanish, Arabic, French, Portuguese, Russian, Indonesian, German, Japanese) covering all 265 items, 14 categories, and spoken phrases.
 -   **`ProgressService`**: Persists star ratings and engagement stats.
 -   **`HapticService`**: Centralized tactile feedback engine.
 -   **`ScreenTimeService`**: Monitors session duration and triggers lockout.

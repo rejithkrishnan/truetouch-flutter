@@ -53,10 +53,14 @@ void main() {
       final loc = LocalizationService.instance;
       await loc.load();
 
-      expect(loc.languages.length, 6);
+      expect(loc.languages.length, 16);
       expect(loc.itemName('lion', 'Lion', 'es'), 'León');
       expect(loc.itemName('lion', 'Lion', 'hi'), 'शेर');
       expect(loc.itemName('lion', 'Lion', 'ml'), 'സിംഹം');
+      expect(loc.itemName('lion', 'Lion', 'bn'), 'সিংহ');
+      expect(loc.itemName('lion', 'Lion', 'ta'), 'சிங்கம்');
+      expect(loc.itemName('lion', 'Lion', 'zh'), '狮子');
+      expect(loc.itemName('lion', 'Lion', 'ja'), 'ライオン');
       expect(loc.categoryName('wild_animals', 'Wild Animals', 'fr'), 'Animaux Sauvages');
       expect(
         loc.phrase('congrats_learned', 'de', params: {'item': 'Löwe'}),
