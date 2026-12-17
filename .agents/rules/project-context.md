@@ -106,3 +106,17 @@ lib/
 5. **Strictly No Graphify Tooling**:
    - NEVER invoke the Graphify skill, run graphify commands, or generate `graphify-out/` or `.graphify_*` files in this repository.
    - Codebase exploration must be performed exclusively with direct file inspection tools (`view_file`, `grep_search`, `list_dir`).
+
+---
+
+## 📱 6. Wireless Debugging & Device Deployment
+- **Target Device**: `V2309 (wireless)` (`android-arm64`, mDNS ID: `adb-10BE2C0HSH0007X-Weov4d._adb-tls-connect._tcp`).
+- **Network Setup**: PC on wired LAN + phone on Wi-Fi connected to the same router/subnet works normally (avoid Guest Wi-Fi / AP isolation; Windows Ethernet profile should be Private if firewall blocks `adb`).
+- **ADB Binary**: `adb` is not on the default `PATH`; invoke it via `"$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"`.
+- **Workflow**:
+  1. Check connected devices: `flutter devices`
+  2. If not yet paired/connected via mDNS, pair/connect using the phone's **Developer options → Wireless debugging** screen:
+     - `adb pair <ip>:<pairing-port>` (with 6-digit code)
+     - `adb connect <ip>:<port>` (main Wireless debugging port)
+     - If a stale `<ip>:<port>` shows `offline` while the mDNS `._adb-tls-connect._tcp` entry is `device`, disconnect the stale entry (`adb disconnect <ip>:<port>`).
+  3. Deploy & run: `flutter run -d adb-10BE2C0HSH0007X-Weov4d._adb-tls-connect._tcp`
