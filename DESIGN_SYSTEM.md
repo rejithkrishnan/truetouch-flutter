@@ -44,6 +44,7 @@ When a `ConsumerStatefulWidget` hosts a game screen:
 2.  **Stop audio in `dispose()`**: Call `_voice.stop()` and `_audio.cancelSequence()` using the cached refs.
 3.  **Use `_disposed` flag in providers**: Set `_disposed = true` in `ref.onDispose()`. Guard **every** `speak()`, `playSound()`, and `Future.delayed` callback with `if (_disposed) return;`.
 4.  **Call stop in `ref.onDispose()`**: The provider's `ref.onDispose()` also calls `voiceEngine.stop()` and `audioService.cancelSequence()` to cut currently-playing audio immediately.
+5.  **App Background Lifecycle (`TrueTouchApp`)**: `TrueTouchApp` observes `WidgetsBindingObserver` and calls `audioService.pauseForBackground()` on `paused` / `hidden` / `detached` (pausing BGM and stopping active SFX/TTS) and `audioService.resumeFromBackground()` on `resumed` (fading BGM back in if music is enabled).
 
 ### `autoDispose` for Game Providers
 All game providers (Sound Match, future modules) MUST use `AsyncNotifierProvider.autoDispose`. This ensures timers and state are destroyed the instant the child leaves the screen.

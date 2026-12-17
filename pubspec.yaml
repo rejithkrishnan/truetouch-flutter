@@ -1,6 +1,6 @@
 name: trutouch
 description: TrueTouch - A toddler-friendly sensory exploration and early learning app.
-version: 1.0.2+3
+version: 1.0.3+4
 publish_to: none
 
 environment:

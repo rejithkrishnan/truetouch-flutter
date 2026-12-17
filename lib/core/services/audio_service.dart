@@ -20,6 +20,9 @@ class AudioService {
   BgmTrack _currentTrack = BgmTrack.none;
   bool _isCardSequencePlaying = false;
   bool _initialized = false;
+  bool _isInBackground = false;
+  bool _pausedByLifecycle = false;
+  int _fadeToken = 0;
 
   // Fade parameters
   double get _maxBgmVolume => _settings.musicVolume;
@@ -56,14 +59,26 @@ class AudioService {
 
     _currentTrack = track;
 
+    if (_isInBackground) {
+      _fadeToken++;
+      await _bgmPlayer.stop();
+      _pausedByLifecycle = track != BgmTrack.none && _settings.isMusicEnabled;
+      return;
+    }
+
     // Fade out whatever is currently playing, then stop
     await _fadeOut();
+    if (_isInBackground) return;
 
     if (track == BgmTrack.none) return;
 
     final asset = _trackAssets[track]!;
     try {
       await _bgmPlayer.setAsset(asset);
+      if (_isInBackground) {
+        _pausedByLifecycle = _settings.isMusicEnabled;
+        return;
+      }
       await _bgmPlayer.seek(Duration.zero);
       _bgmPlayer.play(); // fire-and-forget loop
       await _fadeIn();
@@ -75,12 +90,59 @@ class AudioService {
   /// Called when parent toggles BGM on/off from settings.
   void updateBgmState(bool enabled) {
     if (enabled) {
+      if (_isInBackground) {
+        _pausedByLifecycle = true;
+        return;
+      }
       final track = _currentTrack;
       _currentTrack = BgmTrack.none; // force re-arm
       switchTrack(track == BgmTrack.none ? BgmTrack.home : track);
     } else {
-      _fadeOut(); // graceful fade out
+      _pausedByLifecycle = false;
+      if (_isInBackground) {
+        _fadeToken++;
+        _bgmPlayer.stop();
+      } else {
+        _fadeOut(); // graceful fade out
+      }
     }
+  }
+
+  /// Pauses background music and stops active SFX/TTS when the app goes to background.
+  Future<void> pauseForBackground() async {
+    if (_isInBackground) return;
+    _isInBackground = true;
+    _fadeToken++;
+
+    cancelSequence();
+    _voiceEngine?.stop();
+
+    if (_currentTrack != BgmTrack.none && _settings.isMusicEnabled) {
+      _pausedByLifecycle = true;
+      await _bgmPlayer.pause();
+    }
+  }
+
+  /// Resumes background music when the app returns to the foreground.
+  Future<void> resumeFromBackground() async {
+    if (!_isInBackground) return;
+    _isInBackground = false;
+
+    if (!_pausedByLifecycle) return;
+    _pausedByLifecycle = false;
+
+    if (!_settings.isMusicEnabled || _currentTrack == BgmTrack.none) return;
+
+    if (_bgmPlayer.processingState == ProcessingState.idle) {
+      final track = _currentTrack;
+      _currentTrack = BgmTrack.none;
+      await switchTrack(track);
+      return;
+    }
+
+    await _bgmPlayer.setVolume(0);
+    _bgmPlayer.play(); // fire-and-forget loop
+    await _fadeIn();
   }
 
   /// Called when parent changes BGM volume slider.
@@ -174,6 +236,7 @@ class AudioService {
   // ── Private helpers ───────────────────────────────────────────────────────
 
   Future<void> _fadeOut() async {
+    final token = ++_fadeToken;
     final startVol = _bgmPlayer.volume;
     if (startVol <= 0) {
       await _bgmPlayer.stop();
@@ -182,16 +245,20 @@ class AudioService {
     final stepMs = _fadeDuration.inMilliseconds ~/ _fadeSteps;
     for (int i = _fadeSteps - 1; i >= 0; i--) {
       await Future.delayed(Duration(milliseconds: stepMs));
+      if (token != _fadeToken) return;
       await _bgmPlayer.setVolume((startVol * i / _fadeSteps).clamp(0, 1.0));
     }
+    if (token != _fadeToken) return;
     await _bgmPlayer.stop();
   }
 
   Future<void> _fadeIn() async {
+    final token = ++_fadeToken;
     final targetVol = _maxBgmVolume;
     final stepMs = _fadeDuration.inMilliseconds ~/ _fadeSteps;
     for (int i = 1; i <= _fadeSteps; i++) {
       await Future.delayed(Duration(milliseconds: stepMs));
+      if (token != _fadeToken) return;
       await _bgmPlayer.setVolume((targetVol * i / _fadeSteps).clamp(0, 1.0));
     }
   }
