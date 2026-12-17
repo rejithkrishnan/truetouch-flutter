@@ -18,6 +18,7 @@ All code and UI changes must adhere to the following design philosophy to mainta
   - **Soft Peach** (`0xFFFF9966`): Secondary background tints.
   - **Splash Background** (`0xFFF1D7C0`): Primary page/scaffold backgrounds.
 - **Calmness First**: UI should feel peaceful. Use soft gradients and rounded corners (minimum 14px, standard 24px).
+- **Night-Time / Bedtime Theme**: For calming night modules (such as **Starry Sky**), pair deep midnight-indigo gradients (`0xFF070B1E`–`0xFF1B1F4A`) with soft, translucent moonlit pastel accents (avoiding harsh neons), a subtle semi-transparent illustrated horizon/nebula backdrop, and live procedural starfield/parallax layers.
 
 ## ✨ 2. Micro-Interactions & Rewards
 - **Interactive Feedback**: Every user tap must provide tactile or visual feedback (confetti, scaling, or haptics).
@@ -29,6 +30,7 @@ All code and UI changes must adhere to the following design philosophy to mainta
 - **Animation Persistence**: All idle animations (Breathing, Drifting, Swaying) MUST be implemented using `StatefulWidgets`.
   - Random values (duration, scale, tilt) must be locked in `initState`.
   - Animations must remain seamless and uninterrupted during parent rebuilds (e.g., when a card is tapped).
+- **2D Interactive Modules (Flutter Flame)**: Free-play interactive modules (e.g. **Bubble Pop**, **Starry Sky**) MUST use **Flutter Flame** (`FlameGame`, `HasCollisionDetection`, `TapCallbacks`, particles/shockwaves) for native 60fps physics and rendering, spawning floating targets from the lower playfield (`76%–98%` height) and supporting both **Random** and **In-Order** modes.
 
 ## 💎 3. Premium Simplicity (Glassmorphism)
 - **Glass Containers**: Use translucent white containers (`alpha: 0.1` to `0.15`) with subtle borders for high-end organization.
@@ -41,6 +43,10 @@ All code and UI changes must adhere to the following design philosophy to mainta
 - **Sequence Pattern**: When a child interacts with an object, always play the **Voice Name** first, followed immediately by the **Action/Animal Sound**.
 - **Timing**: Use a 0ms buffer between clips to ensure tight sensory association between the word and the sound.
 - **Volume Policy**: Respect the global `parentalSettingsProvider` volume levels for all sound effects.
+- **Layered Soundscapes & Calming Voice**:
+  - `AudioService` supports an optional looping ambient layer (`_ambientPlayer` / `_trackAmbientAssets`) that fades, pauses, and scales with the active screen's BGM track.
+  - Night-time modules soften `VoiceEngine.speak(...)` per call (`volume: 0.62`, `pitch: 0.92`, `rate: 0.33`) and restore defaults afterward; announcements default to concise single-concept labels (e.g. shape name only) unless expanded in module settings.
+- **Offline Multi-Language Speech**: All spoken labels and phrases MUST resolve 100% offline via `LocalizationService` (`assets/data/translations.json`) and on-device `VoiceEngine` locale switching.
 
 ## 📳 5. Tactile DNA (Haptics)
 - **Standard Haptics**: 
@@ -50,7 +56,7 @@ All code and UI changes must adhere to the following design philosophy to mainta
 - Always respect the `isVibrationEnabled` setting before triggering haptics.
 
 ## 🛡️ 6. Child Safety & Parental Control
-- **Parental Gate**: Any navigation out of the child zone MUST be protected by the 3-second hold-to-unlock gate.
+- **Parental Gate**: Any navigation out of the child zone MUST be protected by the 3-second hold-to-unlock gate. Pressing Settings from within a module passes `targetRoute` through `ParentalGate` to open that module's dedicated settings screen directly.
 - **Screen Time**: Adhere to the `screenTimeServiceProvider` limits for all module entry points.
 
 ## 🏆 7. Documentation & Continuity
