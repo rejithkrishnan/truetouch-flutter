@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/providers.dart';
+import '../../../core/services/localization_service.dart';
 import '../../../data/models/category.dart';
 import '../models/sound_match_state.dart';
 import '../../../data/models/content_item.dart';
@@ -148,10 +149,15 @@ class SoundMatchNotifier extends AutoDisposeAsyncNotifier<SoundMatchState> {
     final target = choices[_random.nextInt(cardCount)];
 
     if (_playedCategoryId == null) {
+      final langCode = ref.read(appLanguageProvider);
       for (var cat in categories) {
         if (cat.items.any((i) => i.id == target.id)) {
           _playedCategoryId = cat.id;
-          activeCategoryName = cat.name;
+          activeCategoryName = LocalizationService.instance.categoryName(
+            cat.id,
+            cat.name,
+            langCode,
+          );
           break;
         }
       }
@@ -220,7 +226,13 @@ class SoundMatchNotifier extends AutoDisposeAsyncNotifier<SoundMatchState> {
     if (!_introSpoken) {
       _introSpoken = true;
       if (_disposed) return;
-      await ref.read(voiceEngineProvider).speak('Identify this sound');
+      final langCode = ref.read(appLanguageProvider);
+      final prompt = LocalizationService.instance.phrase(
+        'identify_sound',
+        langCode,
+        fallback: 'Identify this sound',
+      );
+      await ref.read(voiceEngineProvider).speak(prompt);
       if (_disposed) return;
       await Future.delayed(const Duration(milliseconds: 400));
     }
@@ -252,15 +264,27 @@ class SoundMatchNotifier extends AutoDisposeAsyncNotifier<SoundMatchState> {
         );
       }
 
+      final langCode = ref.read(appLanguageProvider);
+      final localizedName = LocalizationService.instance.itemName(
+        selectedItem.id,
+        selectedItem.name,
+        langCode,
+      );
+
       if (_disposed) return;
       await ref.read(audioServiceProvider).playTtsCardSequence(
-        itemName: selectedItem.name,
+        itemName: localizedName,
         soundPath: selectedItem.soundPath,
       );
 
       if (_disposed) return;
       state = AsyncData(state.value!.copyWith(showCelebration: true));
-      ref.read(voiceEngineProvider).speak('Great job!');
+      final greatJob = LocalizationService.instance.phrase(
+        'great_job',
+        langCode,
+        fallback: 'Great job!',
+      );
+      ref.read(voiceEngineProvider).speak(greatJob);
 
       await Future.delayed(const Duration(seconds: 3));
       if (_disposed) return;
@@ -275,9 +299,17 @@ class SoundMatchNotifier extends AutoDisposeAsyncNotifier<SoundMatchState> {
 
       ref.read(hapticServiceProvider).heavyImpact();
       final updatedWrong = Set<int>.from(state.value!.wrongIndices)..add(index);
+      final langCode = ref.read(appLanguageProvider);
+      final localizedName = LocalizationService.instance.itemName(
+        selectedItem.id,
+        selectedItem.name,
+        langCode,
+      );
 
       if (_disposed) return;
-      await ref.read(voiceEngineProvider).speak('${selectedItem.name} is wrong answer');
+      await ref.read(voiceEngineProvider).speak(
+        langCode == 'en' ? '$localizedName is wrong answer' : localizedName,
+      );
       if (_disposed) return;
       await Future.delayed(const Duration(milliseconds: 1000));
       if (_disposed) return;

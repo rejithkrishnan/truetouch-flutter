@@ -6,6 +6,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/providers.dart';
 import '../../core/services/audio_service.dart';
 import '../../core/services/voice_engine.dart';
+import '../../core/services/localization_service.dart';
 import '../../shared/widgets/animated_background.dart';
 import '../../shared/widgets/premium_animated_text.dart';
 import '../../shared/widgets/category_celebration_overlay.dart';
@@ -145,9 +146,15 @@ class _SoundMatchScreenState extends ConsumerState<SoundMatchScreen> {
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 10.0),
                         child: PremiumAnimatedText(
-                          text: state.isRandomMode
-                              ? '✨ Random Category'
-                              : state.activeCategoryName ?? 'All Categories',
+                          text: () {
+                            final langCode = ref.watch(appLanguageProvider);
+                            final loc = LocalizationService.instance;
+                            if (state.isRandomMode) {
+                              return '✨ ${loc.phrase('random_category', langCode, fallback: 'Random Category')}';
+                            }
+                            return state.activeCategoryName ??
+                                loc.phrase('all_categories', langCode, fallback: 'All Categories');
+                          }(),
                           style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
@@ -166,8 +173,16 @@ class _SoundMatchScreenState extends ConsumerState<SoundMatchScreen> {
                   // Celebration Overlay
                   if (state.showCelebration)
                     CategoryCelebrationOverlay(
-                      mainText: 'Great Job!',
-                      subText: 'You found the match!',
+                      mainText: LocalizationService.instance.phrase(
+                        'great_job',
+                        ref.watch(appLanguageProvider),
+                        fallback: 'Great Job!',
+                      ),
+                      subText: LocalizationService.instance.phrase(
+                        'found_match',
+                        ref.watch(appLanguageProvider),
+                        fallback: 'You found the match!',
+                      ),
                       trophyColor: AppColors.softMint,
                       onDismiss: () => ref.read(soundMatchProvider.notifier).loadLevel(),
                     ),

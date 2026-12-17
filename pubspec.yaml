@@ -53,6 +53,7 @@ flutter:
     - assets/audio/
     - assets/data/
     - assets/data/modules.json
+    - assets/data/translations.json
     - assets/modules/board_book/
     - assets/modules/board_book/content.json
     - assets/modules/board_book/icon.webp

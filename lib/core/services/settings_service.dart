@@ -23,6 +23,7 @@ class SettingsService {
   static const _keyScreenTimeLimit = 'app_screen_time_limit';
   static const _keyMinutesUsedToday = 'app_minutes_used_today';
   static const _keyLastUsageDate = 'app_last_usage_date';
+  static const _keyAppLanguage = 'app_language_code';
   
   // -- Bubble Pop Settings --
   static const _keyBubblePopShowLetters = 'bubble_pop_show_letters';
@@ -71,6 +72,9 @@ class SettingsService {
 
   String get lastUsageDate => _prefs.getString(_keyLastUsageDate) ?? '';
   Future<bool> setLastUsageDate(String value) => _prefs.setString(_keyLastUsageDate, value);
+
+  String get appLanguageCode => _prefs.getString(_keyAppLanguage) ?? 'en';
+  Future<bool> setAppLanguageCode(String code) => _prefs.setString(_keyAppLanguage, code);
 
   // -- Bubble Pop Features --
 

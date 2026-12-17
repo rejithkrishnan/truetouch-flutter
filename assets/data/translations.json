@@ -1,0 +1,2326 @@
+{
+  "languages": [
+    {
+      "code": "en",
+      "locale": "en-GB",
+      "name": "English",
+      "nativeName": "English"
+    },
+    {
+      "code": "es",
+      "locale": "es-ES",
+      "name": "Spanish",
+      "nativeName": "Español"
+    },
+    {
+      "code": "fr",
+      "locale": "fr-FR",
+      "name": "French",
+      "nativeName": "Français"
+    },
+    {
+      "code": "de",
+      "locale": "de-DE",
+      "name": "German",
+      "nativeName": "Deutsch"
+    },
+    {
+      "code": "hi",
+      "locale": "hi-IN",
+      "name": "Hindi",
+      "nativeName": "हिन्दी"
+    },
+    {
+      "code": "ml",
+      "locale": "ml-IN",
+      "name": "Malayalam",
+      "nativeName": "മലയാളം"
+    }
+  ],
+  "phrases": {
+    "congrats_learned": {
+      "en": "Congratulations! You have learned {item}!",
+      "es": "¡Felicidades! ¡Has aprendido {item}!",
+      "fr": "Félicitations ! Tu as appris {item} !",
+      "de": "Herzlichen Glückwunsch! Du hast {item} gelernt!",
+      "hi": "बधाई हो! आपने {item} सीख लिया!",
+      "ml": "അഭിനന്ദനങ്ങൾ! നിങ്ങൾ {item} പഠിച്ചു!"
+    },
+    "identify_sound": {
+      "en": "Identify this sound",
+      "es": "Identifica este sonido",
+      "fr": "Identifie ce son",
+      "de": "Erkenne dieses Geräusch",
+      "hi": "इस आवाज़ को पहचानो",
+      "ml": "ഈ ശബ്ദം തിരിച്ചറിയൂ"
+    },
+    "great_job": {
+      "en": "Great Job!",
+      "es": "¡Buen trabajo!",
+      "fr": "Bravo !",
+      "de": "Gut gemacht!",
+      "hi": "बहुत बढ़िया!",
+      "ml": "കൊള്ളാം!"
+    },
+    "found_match": {
+      "en": "You found the match!",
+      "es": "¡Encontraste la pareja!",
+      "fr": "Tu as trouvé !",
+      "de": "Du hast es gefunden!",
+      "hi": "आपने सही जोड़ी ढूंढी!",
+      "ml": "നിങ്ങൾ ശരിയായത് കണ്ടെത്തി!"
+    },
+    "random_category": {
+      "en": "Random Category",
+      "es": "Categoría aleatoria",
+      "fr": "Catégorie aléatoire",
+      "de": "Zufällige Kategorie",
+      "hi": "रैंडम श्रेणी",
+      "ml": "റാൻഡം വിഭാഗം"
+    },
+    "all_categories": {
+      "en": "All Categories",
+      "es": "Todas las categorías",
+      "fr": "Toutes les catégories",
+      "de": "Alle Kategorien",
+      "hi": "सभी श्रेणियाँ",
+      "ml": "എല്ലാ വിഭാഗങ്ങളും"
+    }
+  },
+  "categories": {
+    "farm_animals": {
+      "en": "Farm Animals",
+      "es": "Animales de Granja",
+      "fr": "Animaux de la Ferme",
+      "de": "Bauernhoftiere",
+      "hi": "खेत के जानवर",
+      "ml": "വളർത്തുമൃഗങ്ങൾ"
+    },
+    "wild_animals": {
+      "en": "Wild Animals",
+      "es": "Animales Salvajes",
+      "fr": "Animaux Sauvages",
+      "de": "Wilde Tiere",
+      "hi": "जंगली जानवर",
+      "ml": "വന്യമൃഗങ്ങൾ"
+    },
+    "vehicles": {
+      "en": "Vehicles",
+      "es": "Vehículos",
+      "fr": "Véhicules",
+      "de": "Fahrzeuge",
+      "hi": "वाहन",
+      "ml": "വാഹനങ്ങൾ"
+    },
+    "everyday_objects": {
+      "en": "Everyday Objects",
+      "es": "Objetos Cotidianos",
+      "fr": "Objets du Quotidien",
+      "de": "Alltagsgegenstände",
+      "hi": "रोज़मर्रा की चीज़ें",
+      "ml": "നിത്യോപയോഗ സാധനങ്ങൾ"
+    },
+    "nature": {
+      "en": "Nature",
+      "es": "Naturaleza",
+      "fr": "Nature",
+      "de": "Natur",
+      "hi": "प्रकृति",
+      "ml": "പ്രകൃതി"
+    },
+    "sea_creatures": {
+      "en": "Sea & Ocean",
+      "es": "Mar y Océano",
+      "fr": "Mer et Océan",
+      "de": "Meer und Ozean",
+      "hi": "समुद्र और जीव",
+      "ml": "കടലും ജീവികളും"
+    },
+    "fruits": {
+      "en": "Fruits & Berries",
+      "es": "Frutas y Bayas",
+      "fr": "Fruits et Baies",
+      "de": "Obst und Beeren",
+      "hi": "फल",
+      "ml": "പഴങ്ങൾ"
+    },
+    "vegetables": {
+      "en": "Vegetables",
+      "es": "Verduras",
+      "fr": "Légumes",
+      "de": "Gemüse",
+      "hi": "सब्ज़ियाँ",
+      "ml": "പച്ചക്കറികൾ"
+    },
+    "food_snacks": {
+      "en": "Food & Treats",
+      "es": "Comida y Dulces",
+      "fr": "Nourriture et Douceurs",
+      "de": "Essen und Snacks",
+      "hi": "खाना और नाश्ता",
+      "ml": "ഭക്ഷണവും പലഹാരങ്ങളും"
+    },
+    "musical_instruments": {
+      "en": "Music & Instruments",
+      "es": "Música e Instrumentos",
+      "fr": "Musique et Instruments",
+      "de": "Musik und Instrumente",
+      "hi": "संगीत और वाद्ययंत्र",
+      "ml": "സംഗീതോപകരണങ്ങൾ"
+    },
+    "clothes_wearables": {
+      "en": "Clothes & Shoes",
+      "es": "Ropa y Zapatos",
+      "fr": "Vêtements et Chaussures",
+      "de": "Kleidung und Schuhe",
+      "hi": "कपड़े और जूते",
+      "ml": "വസ്ത്രങ്ങളും ചെരിപ്പും"
+    },
+    "around_the_house": {
+      "en": "Around the House",
+      "es": "En la Casa",
+      "fr": "À la Maison",
+      "de": "Im Haus",
+      "hi": "घर के सामान",
+      "ml": "വീട്ടിലെ സാധനങ്ങൾ"
+    },
+    "toys_play": {
+      "en": "Toys & Play",
+      "es": "Juguetes y Juegos",
+      "fr": "Jouets et Jeux",
+      "de": "Spielzeug",
+      "hi": "खिलौने",
+      "ml": "കളിപ്പാട്ടങ്ങൾ"
+    },
+    "bugs_insects": {
+      "en": "Bugs & Insects",
+      "es": "Bichos e Insectos",
+      "fr": "Insectes",
+      "de": "Käfer und Insekten",
+      "hi": "कीड़े-मकोड़े",
+      "ml": "പ്രാണികൾ"
+    }
+  },
+  "items": {
+    "accordion": {
+      "en": "Accordion",
+      "es": "Acordeón",
+      "fr": "Accordéon",
+      "de": "Akkordeon",
+      "hi": "अकॉर्डियन",
+      "ml": "അക്കോർഡിയൻ"
+    },
+    "acorn": {
+      "en": "Acorn",
+      "es": "Bellota",
+      "fr": "Gland",
+      "de": "Eichel",
+      "hi": "बलूत का फल",
+      "ml": "ഓക്ക് കായ"
+    },
+    "airplane": {
+      "en": "Airplane",
+      "es": "Avión",
+      "fr": "Avion",
+      "de": "Flugzeug",
+      "hi": "हवाई जहाज़",
+      "ml": "വിമാനം"
+    },
+    "ambulance": {
+      "en": "Ambulance",
+      "es": "Ambulancia",
+      "fr": "Ambulance",
+      "de": "Krankenwagen",
+      "hi": "एम्बुलेंस",
+      "ml": "ആംബുലൻസ്"
+    },
+    "ant": {
+      "en": "Ant",
+      "es": "Hormiga",
+      "fr": "Fourmi",
+      "de": "Ameise",
+      "hi": "चींटी",
+      "ml": "ഉറുമ്പ്"
+    },
+    "apple": {
+      "en": "Apple",
+      "es": "Manzana",
+      "fr": "Pomme",
+      "de": "Apfel",
+      "hi": "सेब",
+      "ml": "ആപ്പിൾ"
+    },
+    "avocado": {
+      "en": "Avocado",
+      "es": "Aguacate",
+      "fr": "Avocat",
+      "de": "Avocado",
+      "hi": "एवोकाडो",
+      "ml": "അവക്കാഡോ"
+    },
+    "backpack": {
+      "en": "Backpack",
+      "es": "Mochila",
+      "fr": "Sac à dos",
+      "de": "Rucksack",
+      "hi": "बैग",
+      "ml": "ബാഗ്"
+    },
+    "ball": {
+      "en": "Ball",
+      "es": "Pelota",
+      "fr": "Ballon",
+      "de": "Ball",
+      "hi": "गेंद",
+      "ml": "പന്ത്"
+    },
+    "balloon": {
+      "en": "Balloon",
+      "es": "Globo",
+      "fr": "Ballon",
+      "de": "Luftballon",
+      "hi": "गुब्बारा",
+      "ml": "ബലൂൺ"
+    },
+    "banana": {
+      "en": "Banana",
+      "es": "Plátano",
+      "fr": "Banane",
+      "de": "Banane",
+      "hi": "केला",
+      "ml": "പഴം"
+    },
+    "banjo": {
+      "en": "Banjo",
+      "es": "Banjo",
+      "fr": "Banjo",
+      "de": "Banjo",
+      "hi": "बैंजो",
+      "ml": "ബാൻജോ"
+    },
+    "beanie": {
+      "en": "Beanie",
+      "es": "Gorro",
+      "fr": "Bonnet",
+      "de": "Mütze",
+      "hi": "ऊनी टोपी",
+      "ml": "തൊപ്പി"
+    },
+    "bear": {
+      "en": "Bear",
+      "es": "Oso",
+      "fr": "Ours",
+      "de": "Bär",
+      "hi": "भालू",
+      "ml": "കരടി"
+    },
+    "bed": {
+      "en": "Bed",
+      "es": "Cama",
+      "fr": "Lit",
+      "de": "Bett",
+      "hi": "बिस्तर",
+      "ml": "കട്ടിൽ"
+    },
+    "bee": {
+      "en": "Honeybee",
+      "es": "Abeja",
+      "fr": "Abeille",
+      "de": "Biene",
+      "hi": "मधुमक्खी",
+      "ml": "തേനീച്ച"
+    },
+    "beetle": {
+      "en": "Beetle",
+      "es": "Escarabajo",
+      "fr": "Scarabée",
+      "de": "Käfer",
+      "hi": "भृंग",
+      "ml": "വണ്ട്"
+    },
+    "bell": {
+      "en": "Handbell",
+      "es": "Campana",
+      "fr": "Cloche",
+      "de": "Glocke",
+      "hi": "घंटी",
+      "ml": "മണി"
+    },
+    "bell_pepper": {
+      "en": "Bell Pepper",
+      "es": "Pimiento",
+      "fr": "Poivron",
+      "de": "Paprika",
+      "hi": "शिमला मिर्च",
+      "ml": "കാപ്സിക്കം"
+    },
+    "bicycle": {
+      "en": "Bicycle",
+      "es": "Bicicleta",
+      "fr": "Vélo",
+      "de": "Fahrrad",
+      "hi": "साइकिल",
+      "ml": "സൈക്കിൾ"
+    },
+    "bird": {
+      "en": "Bird",
+      "es": "Pájaro",
+      "fr": "Oiseau",
+      "de": "Vogel",
+      "hi": "चिड़िया",
+      "ml": "കിളി"
+    },
+    "blanket": {
+      "en": "Blanket",
+      "es": "Manta",
+      "fr": "Couverture",
+      "de": "Decke",
+      "hi": "कंबल",
+      "ml": "പുതപ്പ്"
+    },
+    "blocks": {
+      "en": "Toy Blocks",
+      "es": "Bloques",
+      "fr": "Cubes",
+      "de": "Bauklötze",
+      "hi": "ब्लॉक्स",
+      "ml": "ബ്ലോക്കുകൾ"
+    },
+    "blueberry": {
+      "en": "Blueberry",
+      "es": "Arándano",
+      "fr": "Myrtille",
+      "de": "Blaubeere",
+      "hi": "ब्लूबेरी",
+      "ml": "ബ്ലൂബെറി"
+    },
+    "bongo_drums": {
+      "en": "Bongos",
+      "es": "Bongós",
+      "fr": "Bongos",
+      "de": "Bongos",
+      "hi": "बोंगो",
+      "ml": "ബോംഗോ"
+    },
+    "book": {
+      "en": "Book",
+      "es": "Libro",
+      "fr": "Livre",
+      "de": "Buch",
+      "hi": "किताब",
+      "ml": "പുസ്തകം"
+    },
+    "bowl": {
+      "en": "Bowl",
+      "es": "Cuenco",
+      "fr": "Bol",
+      "de": "Schüssel",
+      "hi": "कटोरा",
+      "ml": "ബൗൾ"
+    },
+    "box": {
+      "en": "Box",
+      "es": "Caja",
+      "fr": "Boîte",
+      "de": "Kiste",
+      "hi": "डिब्बा",
+      "ml": "പെട്ടി"
+    },
+    "bread": {
+      "en": "Bread",
+      "es": "Pan",
+      "fr": "Pain",
+      "de": "Brot",
+      "hi": "ब्रेड",
+      "ml": "റൊട്ടി"
+    },
+    "broccoli": {
+      "en": "Broccoli",
+      "es": "Brócoli",
+      "fr": "Brocoli",
+      "de": "Brokkoli",
+      "hi": "ब्रोकली",
+      "ml": "ബ്രോക്കോളി"
+    },
+    "bumblebee": {
+      "en": "Bumblebee",
+      "es": "Abejorro",
+      "fr": "Bourdon",
+      "de": "Hummel",
+      "hi": "भौंरा",
+      "ml": "വലിയ തേനീച്ച"
+    },
+    "bus": {
+      "en": "Bus",
+      "es": "Autobús",
+      "fr": "Bus",
+      "de": "Bus",
+      "hi": "बस",
+      "ml": "ബസ്"
+    },
+    "butterfly": {
+      "en": "Butterfly",
+      "es": "Mariposa",
+      "fr": "Papillon",
+      "de": "Schmetterling",
+      "hi": "तितली",
+      "ml": "ചിത്രശലഭം"
+    },
+    "cabbage": {
+      "en": "Cabbage",
+      "es": "Repollo",
+      "fr": "Chou",
+      "de": "Kohl",
+      "hi": "पत्ता गोभी",
+      "ml": "കാബേജ്"
+    },
+    "cactus": {
+      "en": "Cactus",
+      "es": "Cactus",
+      "fr": "Cactus",
+      "de": "Kaktus",
+      "hi": "कैक्टस",
+      "ml": "കള്ളിച്ചെടി"
+    },
+    "cake": {
+      "en": "Cake",
+      "es": "Pastel",
+      "fr": "Gâteau",
+      "de": "Kuchen",
+      "hi": "केक",
+      "ml": "കേക്ക്"
+    },
+    "calf": {
+      "en": "Calf",
+      "es": "Ternero",
+      "fr": "Veau",
+      "de": "Kalb",
+      "hi": "बछड़ा",
+      "ml": "പശുക്കുട്ടി"
+    },
+    "camel": {
+      "en": "Camel",
+      "es": "Camello",
+      "fr": "Chameau",
+      "de": "Kamel",
+      "hi": "ऊँट",
+      "ml": "ഒട്ടകം"
+    },
+    "canoe": {
+      "en": "Canoe",
+      "es": "Canoa",
+      "fr": "Canoë",
+      "de": "Kanu",
+      "hi": "डोंगी",
+      "ml": "തോണി"
+    },
+    "cap": {
+      "en": "Baseball Cap",
+      "es": "Gorra",
+      "fr": "Casquette",
+      "de": "Kappe",
+      "hi": "टोपी",
+      "ml": "തൊപ്പി"
+    },
+    "car": {
+      "en": "Car",
+      "es": "Coche",
+      "fr": "Voiture",
+      "de": "Auto",
+      "hi": "कार",
+      "ml": "കാർ"
+    },
+    "carrot": {
+      "en": "Carrot",
+      "es": "Zanahoria",
+      "fr": "Carotte",
+      "de": "Karotte",
+      "hi": "गाजर",
+      "ml": "കാരറ്റ്"
+    },
+    "cat": {
+      "en": "Cat",
+      "es": "Gato",
+      "fr": "Chat",
+      "de": "Katze",
+      "hi": "बिल्ली",
+      "ml": "പൂച്ച"
+    },
+    "caterpillar": {
+      "en": "Caterpillar",
+      "es": "Oruga",
+      "fr": "Chenille",
+      "de": "Raupe",
+      "hi": "इल्ली",
+      "ml": "ശലഭപ്പുഴു"
+    },
+    "cauliflower": {
+      "en": "Cauliflower",
+      "es": "Coliflor",
+      "fr": "Chou-fleur",
+      "de": "Blumenkohl",
+      "hi": "फूलगोभी",
+      "ml": "കോളിഫ്ലവർ"
+    },
+    "cello": {
+      "en": "Cello",
+      "es": "Violonchelo",
+      "fr": "Violoncelle",
+      "de": "Cello",
+      "hi": "चेलो",
+      "ml": "സെല്ലോ"
+    },
+    "chair": {
+      "en": "Chair",
+      "es": "Silla",
+      "fr": "Chaise",
+      "de": "Stuhl",
+      "hi": "कुर्सी",
+      "ml": "കസേര"
+    },
+    "cheese": {
+      "en": "Cheese",
+      "es": "Queso",
+      "fr": "Fromage",
+      "de": "Käse",
+      "hi": "पनीर",
+      "ml": "ചീസ്"
+    },
+    "cheetah": {
+      "en": "Cheetah",
+      "es": "Guepardo",
+      "fr": "Guépard",
+      "de": "Gepard",
+      "hi": "चीता",
+      "ml": "ചീറ്റ"
+    },
+    "cherry": {
+      "en": "Cherry",
+      "es": "Cereza",
+      "fr": "Cerise",
+      "de": "Kirsche",
+      "hi": "चेरी",
+      "ml": "ചെറി"
+    },
+    "chicken": {
+      "en": "Chicken",
+      "es": "Pollo",
+      "fr": "Poule",
+      "de": "Huhn",
+      "hi": "मुर्गी",
+      "ml": "കോഴി"
+    },
+    "clarinet": {
+      "en": "Clarinet",
+      "es": "Clarinete",
+      "fr": "Clarinette",
+      "de": "Klarinette",
+      "hi": "क्लैरिनेट",
+      "ml": "ക്ലാരിനെറ്റ്"
+    },
+    "clock": {
+      "en": "Clock",
+      "es": "Reloj",
+      "fr": "Horloge",
+      "de": "Uhr",
+      "hi": "घड़ी",
+      "ml": "ക്ലോക്ക്"
+    },
+    "cloud": {
+      "en": "Cloud",
+      "es": "Nube",
+      "fr": "Nuage",
+      "de": "Wolke",
+      "hi": "बादल",
+      "ml": "മേഘം"
+    },
+    "clownfish": {
+      "en": "Clownfish",
+      "es": "Pez payaso",
+      "fr": "Poisson-clown",
+      "de": "Clownfisch",
+      "hi": "क्लाउनफ़िश",
+      "ml": "ക്ലൗൺ ഫിഷ്"
+    },
+    "coconut": {
+      "en": "Coconut",
+      "es": "Coco",
+      "fr": "Noix de coco",
+      "de": "Kokosnuss",
+      "hi": "नारियल",
+      "ml": "തേങ്ങ"
+    },
+    "comb": {
+      "en": "Hair Comb",
+      "es": "Peine",
+      "fr": "Peigne",
+      "de": "Kamm",
+      "hi": "कंघी",
+      "ml": "ചീപ്പ്"
+    },
+    "cookie": {
+      "en": "Cookie",
+      "es": "Galleta",
+      "fr": "Biscuit",
+      "de": "Keks",
+      "hi": "कुकी",
+      "ml": "ബിസ്ക്കറ്റ്"
+    },
+    "coral": {
+      "en": "Coral",
+      "es": "Coral",
+      "fr": "Corail",
+      "de": "Koralle",
+      "hi": "मूंगा",
+      "ml": "പവിഴപ്പുറ്റ്"
+    },
+    "corn": {
+      "en": "Corn",
+      "es": "Maíz",
+      "fr": "Maïs",
+      "de": "Mais",
+      "hi": "मक्का",
+      "ml": "ചോളം"
+    },
+    "cow": {
+      "en": "Cow",
+      "es": "Vaca",
+      "fr": "Vache",
+      "de": "Kuh",
+      "hi": "गाय",
+      "ml": "പശു"
+    },
+    "crab": {
+      "en": "Crab",
+      "es": "Cangrejo",
+      "fr": "Crabe",
+      "de": "Krabbe",
+      "hi": "केकड़ा",
+      "ml": "ഞണ്ട്"
+    },
+    "crayon": {
+      "en": "Crayon",
+      "es": "Crayón",
+      "fr": "Crayon",
+      "de": "Wachsmalstift",
+      "hi": "क्रेयॉन",
+      "ml": "ക്രയോൺ"
+    },
+    "croissant": {
+      "en": "Croissant",
+      "es": "Cruasán",
+      "fr": "Croissant",
+      "de": "Croissant",
+      "hi": "क्रॉसां",
+      "ml": "ക്രോസന്റ്"
+    },
+    "cucumber": {
+      "en": "Cucumber",
+      "es": "Pepino",
+      "fr": "Concombre",
+      "de": "Gurke",
+      "hi": "खीरा",
+      "ml": "വെള്ളരിക്ക"
+    },
+    "cup": {
+      "en": "Cup",
+      "es": "Taza",
+      "fr": "Tasse",
+      "de": "Tasse",
+      "hi": "कप",
+      "ml": "കപ്പ്"
+    },
+    "deer": {
+      "en": "Deer",
+      "es": "Ciervo",
+      "fr": "Cerf",
+      "de": "Hirsch",
+      "hi": "हिरण",
+      "ml": "മാൻ"
+    },
+    "desk": {
+      "en": "Study Desk",
+      "es": "Escritorio",
+      "fr": "Bureau",
+      "de": "Schreibtisch",
+      "hi": "मेज़",
+      "ml": "മേശ"
+    },
+    "dog": {
+      "en": "Dog",
+      "es": "Perro",
+      "fr": "Chien",
+      "de": "Hund",
+      "hi": "कुत्ता",
+      "ml": "നായ"
+    },
+    "doll": {
+      "en": "Baby Doll",
+      "es": "Muñeca",
+      "fr": "Poupée",
+      "de": "Puppe",
+      "hi": "गुड़िया",
+      "ml": "പാവ"
+    },
+    "dolphin": {
+      "en": "Dolphin",
+      "es": "Delfín",
+      "fr": "Dauphin",
+      "de": "Delfin",
+      "hi": "डॉल्फ़िन",
+      "ml": "ഡോൾഫിൻ"
+    },
+    "donkey": {
+      "en": "Donkey",
+      "es": "Burro",
+      "fr": "Âne",
+      "de": "Esel",
+      "hi": "गधा",
+      "ml": "കഴുത"
+    },
+    "donut": {
+      "en": "Donut",
+      "es": "Dona",
+      "fr": "Beignet",
+      "de": "Donut",
+      "hi": "डोनट",
+      "ml": "ഡോണട്ട്"
+    },
+    "door": {
+      "en": "Door",
+      "es": "Puerta",
+      "fr": "Porte",
+      "de": "Tür",
+      "hi": "दरवाज़ा",
+      "ml": "വാതിൽ"
+    },
+    "dragonfly": {
+      "en": "Dragonfly",
+      "es": "Libélula",
+      "fr": "Libellule",
+      "de": "Libelle",
+      "hi": "व्याध पतंग",
+      "ml": "തുമ്പി"
+    },
+    "dragonfruit": {
+      "en": "Dragon Fruit",
+      "es": "Pitaya",
+      "fr": "Fruit du dragon",
+      "de": "Drachenfrucht",
+      "hi": "ड्रैगन फ्रूट",
+      "ml": "ഡ്രാഗൺ ഫ്രൂട്ട്"
+    },
+    "dress": {
+      "en": "Dress",
+      "es": "Vestido",
+      "fr": "Robe",
+      "de": "Kleid",
+      "hi": "फ्रॉक",
+      "ml": "ഉടുപ്പ്"
+    },
+    "drum": {
+      "en": "Drum",
+      "es": "Tambor",
+      "fr": "Tambour",
+      "de": "Trommel",
+      "hi": "ढोल",
+      "ml": "ചെണ്ട"
+    },
+    "duck": {
+      "en": "Duck",
+      "es": "Pato",
+      "fr": "Canard",
+      "de": "Ente",
+      "hi": "बत्तख",
+      "ml": "താറാവ്"
+    },
+    "dump_truck": {
+      "en": "Dump Truck",
+      "es": "Camión",
+      "fr": "Camion-benne",
+      "de": "Muldenkipper",
+      "hi": "डंपर ट्रक",
+      "ml": "ടിപ്പർ ലോറി"
+    },
+    "egg": {
+      "en": "Fried Egg",
+      "es": "Huevo",
+      "fr": "Œuf",
+      "de": "Ei",
+      "hi": "अंडा",
+      "ml": "മുട്ട"
+    },
+    "eggplant": {
+      "en": "Eggplant",
+      "es": "Berenjena",
+      "fr": "Aubergine",
+      "de": "Aubergine",
+      "hi": "बैंगन",
+      "ml": "വഴുതനങ്ങ"
+    },
+    "elephant": {
+      "en": "Elephant",
+      "es": "Elefante",
+      "fr": "Éléphant",
+      "de": "Elefant",
+      "hi": "हाथी",
+      "ml": "ആന"
+    },
+    "excavator": {
+      "en": "Excavator",
+      "es": "Excavadora",
+      "fr": "Pelleteuse",
+      "de": "Bagger",
+      "hi": "जेसीबी",
+      "ml": "മണ്ണുമാന്തി"
+    },
+    "fan": {
+      "en": "Electric Fan",
+      "es": "Ventilador",
+      "fr": "Ventilateur",
+      "de": "Ventilator",
+      "hi": "पंखा",
+      "ml": "ഫാൻ"
+    },
+    "feather": {
+      "en": "Feather",
+      "es": "Pluma",
+      "fr": "Plume",
+      "de": "Feder",
+      "hi": "पंख",
+      "ml": "തൂവൽ"
+    },
+    "fig": {
+      "en": "Fig",
+      "es": "Higo",
+      "fr": "Figue",
+      "de": "Feige",
+      "hi": "अंजीर",
+      "ml": "അത്തിപ്പഴം"
+    },
+    "fire_truck": {
+      "en": "Fire Truck",
+      "es": "Camión de bomberos",
+      "fr": "Camion de pompiers",
+      "de": "Feuerwehrauto",
+      "hi": "दमकल",
+      "ml": "ഫയർ എഞ്ചിൻ"
+    },
+    "firefly": {
+      "en": "Firefly",
+      "es": "Luciérnaga",
+      "fr": "Luciole",
+      "de": "Glühwürmchen",
+      "hi": "जुगनू",
+      "ml": "മിന്നാമിനുങ്ങ്"
+    },
+    "flower": {
+      "en": "Flower",
+      "es": "Flor",
+      "fr": "Fleur",
+      "de": "Blume",
+      "hi": "फूल",
+      "ml": "പൂവ്"
+    },
+    "flute": {
+      "en": "Flute",
+      "es": "Flauta",
+      "fr": "Flûte",
+      "de": "Flöte",
+      "hi": "बांसुरी",
+      "ml": "ഓടക്കുഴൽ"
+    },
+    "fox": {
+      "en": "Fox",
+      "es": "Zorro",
+      "fr": "Renard",
+      "de": "Fuchs",
+      "hi": "लोमड़ी",
+      "ml": "കുറുക്കൻ"
+    },
+    "garlic": {
+      "en": "Garlic",
+      "es": "Ajo",
+      "fr": "Ail",
+      "de": "Knoblauch",
+      "hi": "लहसुन",
+      "ml": "വെളുത്തുള്ളി"
+    },
+    "giraffe": {
+      "en": "Giraffe",
+      "es": "Jirafa",
+      "fr": "Girafe",
+      "de": "Giraffe",
+      "hi": "जिराफ़",
+      "ml": "ജിറാഫ്"
+    },
+    "glasses": {
+      "en": "Glasses",
+      "es": "Gafas",
+      "fr": "Lunettes",
+      "de": "Brille",
+      "hi": "चश्मा",
+      "ml": "കണ്ണട"
+    },
+    "gloves": {
+      "en": "Gloves",
+      "es": "Guantes",
+      "fr": "Gants",
+      "de": "Handschuhe",
+      "hi": "दस्ताने",
+      "ml": "കയ്യുറ"
+    },
+    "goat": {
+      "en": "Goat",
+      "es": "Cabra",
+      "fr": "Chèvre",
+      "de": "Ziege",
+      "hi": "बकरी",
+      "ml": "ആട്"
+    },
+    "goose": {
+      "en": "Goose",
+      "es": "Ganso",
+      "fr": "Oie",
+      "de": "Gans",
+      "hi": "हंस",
+      "ml": "വാത്ത"
+    },
+    "gorilla": {
+      "en": "Gorilla",
+      "es": "Gorila",
+      "fr": "Gorille",
+      "de": "Gorilla",
+      "hi": "गोरिल्ला",
+      "ml": "ഗൊറില്ല"
+    },
+    "grapes": {
+      "en": "Grapes",
+      "es": "Uvas",
+      "fr": "Raisins",
+      "de": "Trauben",
+      "hi": "अंगूर",
+      "ml": "മുന്തിരി"
+    },
+    "grasshopper": {
+      "en": "Grasshopper",
+      "es": "Saltamontes",
+      "fr": "Sauterelle",
+      "de": "Grashüpfer",
+      "hi": "टिड्डा",
+      "ml": "പുൽച്ചാടി"
+    },
+    "guitar": {
+      "en": "Guitar",
+      "es": "Guitarra",
+      "fr": "Guitare",
+      "de": "Gitarre",
+      "hi": "गिटार",
+      "ml": "ഗിറ്റാർ"
+    },
+    "harmonica": {
+      "en": "Harmonica",
+      "es": "Armónica",
+      "fr": "Harmonica",
+      "de": "Mundharmonika",
+      "hi": "हार्मोनिका",
+      "ml": "ഹാർമോണിക്ക"
+    },
+    "harp": {
+      "en": "Harp",
+      "es": "Arpa",
+      "fr": "Harpe",
+      "de": "Harfe",
+      "hi": "वीणा",
+      "ml": "വീണ"
+    },
+    "hat": {
+      "en": "Hat",
+      "es": "Sombrero",
+      "fr": "Chapeau",
+      "de": "Hut",
+      "hi": "टोपी",
+      "ml": "തൊപ്പി"
+    },
+    "hat_sun": {
+      "en": "Sun Hat",
+      "es": "Sombrero de sol",
+      "fr": "Chapeau de soleil",
+      "de": "Sonnenhut",
+      "hi": "धूप की टोपी",
+      "ml": "തൊപ്പി"
+    },
+    "helicopter": {
+      "en": "Helicopter",
+      "es": "Helicóptero",
+      "fr": "Hélicoptère",
+      "de": "Hubschrauber",
+      "hi": "हेलीकॉप्टर",
+      "ml": "ഹെലികോപ്റ്റർ"
+    },
+    "hippo": {
+      "en": "Hippo",
+      "es": "Hipopótamo",
+      "fr": "Hippopotame",
+      "de": "Nilpferd",
+      "hi": "दरियाई घोड़ा",
+      "ml": "നീർക്കുതിര"
+    },
+    "honey": {
+      "en": "Honey",
+      "es": "Miel",
+      "fr": "Miel",
+      "de": "Honig",
+      "hi": "शहद",
+      "ml": "തേൻ"
+    },
+    "horse": {
+      "en": "Horse",
+      "es": "Caballo",
+      "fr": "Cheval",
+      "de": "Pferd",
+      "hi": "घोड़ा",
+      "ml": "കുതിര"
+    },
+    "hot_air_balloon": {
+      "en": "Hot Air Balloon",
+      "es": "Globo aerostático",
+      "fr": "Montgolfière",
+      "de": "Heißluftballon",
+      "hi": "हॉट एयर बैलून",
+      "ml": "ഹോട്ട് എയർ ബലൂൺ"
+    },
+    "ice_cream": {
+      "en": "Ice Cream",
+      "es": "Helado",
+      "fr": "Glace",
+      "de": "Eis",
+      "hi": "आइसक्रीम",
+      "ml": "ഐസ്ക്രീം"
+    },
+    "jacket": {
+      "en": "Jacket",
+      "es": "Chaqueta",
+      "fr": "Veste",
+      "de": "Jacke",
+      "hi": "जैकेट",
+      "ml": "ജാക്കറ്റ്"
+    },
+    "jellyfish": {
+      "en": "Jellyfish",
+      "es": "Medusa",
+      "fr": "Méduse",
+      "de": "Qualle",
+      "hi": "जेलीफ़िश",
+      "ml": "ജെല്ലിഫിഷ്"
+    },
+    "kangaroo": {
+      "en": "Kangaroo",
+      "es": "Canguro",
+      "fr": "Kangourou",
+      "de": "Känguru",
+      "hi": "कंगारू",
+      "ml": "കംഗാരു"
+    },
+    "kettle": {
+      "en": "Kettle",
+      "es": "Tetera",
+      "fr": "Bouilloire",
+      "de": "Wasserkocher",
+      "hi": "केतली",
+      "ml": "കെറ്റിൽ"
+    },
+    "key": {
+      "en": "Key",
+      "es": "Llave",
+      "fr": "Clé",
+      "de": "Schlüssel",
+      "hi": "चाबी",
+      "ml": "താക്കോൽ"
+    },
+    "kite": {
+      "en": "Kite",
+      "es": "Cometa",
+      "fr": "Cerf-volant",
+      "de": "Drachen",
+      "hi": "पतंग",
+      "ml": "പട്ടം"
+    },
+    "kiwi": {
+      "en": "Kiwi",
+      "es": "Kiwi",
+      "fr": "Kiwi",
+      "de": "Kiwi",
+      "hi": "कीवी",
+      "ml": "കിവി"
+    },
+    "koala": {
+      "en": "Koala",
+      "es": "Koala",
+      "fr": "Koala",
+      "de": "Koala",
+      "hi": "कोआला",
+      "ml": "കോല"
+    },
+    "ladybug": {
+      "en": "Ladybug",
+      "es": "Mariquita",
+      "fr": "Coccinelle",
+      "de": "Marienkäfer",
+      "hi": "लेडीबग",
+      "ml": "ലേഡിബഗ്"
+    },
+    "lamp": {
+      "en": "Lamp",
+      "es": "Lámpara",
+      "fr": "Lampe",
+      "de": "Lampe",
+      "hi": "लैंप",
+      "ml": "വിളക്ക്"
+    },
+    "leaf": {
+      "en": "Leaf",
+      "es": "Hoja",
+      "fr": "Feuille",
+      "de": "Blatt",
+      "hi": "पत्ता",
+      "ml": "ഇല"
+    },
+    "lemon": {
+      "en": "Lemon",
+      "es": "Limón",
+      "fr": "Citron",
+      "de": "Zitrone",
+      "hi": "नींबू",
+      "ml": "നാരങ്ങ"
+    },
+    "lettuce": {
+      "en": "Lettuce",
+      "es": "Lechuga",
+      "fr": "Laitue",
+      "de": "Salat",
+      "hi": "सलाद पत्ता",
+      "ml": "ലെറ്റൂസ്"
+    },
+    "lime": {
+      "en": "Lime",
+      "es": "Lima",
+      "fr": "Citron vert",
+      "de": "Limette",
+      "hi": "मौसंबी",
+      "ml": "ചെറുനാരങ്ങ"
+    },
+    "lion": {
+      "en": "Lion",
+      "es": "León",
+      "fr": "Lion",
+      "de": "Löwe",
+      "hi": "शेर",
+      "ml": "സിംഹം"
+    },
+    "lobster": {
+      "en": "Lobster",
+      "es": "Langosta",
+      "fr": "Homard",
+      "de": "Hummer",
+      "hi": "झींगा",
+      "ml": "കൊഞ്ച്"
+    },
+    "mango": {
+      "en": "Mango",
+      "es": "Mango",
+      "fr": "Mangue",
+      "de": "Mango",
+      "hi": "आम",
+      "ml": "മാങ്ങ"
+    },
+    "maracas": {
+      "en": "Maracas",
+      "es": "Maracas",
+      "fr": "Maracas",
+      "de": "Rasseln",
+      "hi": "मराकास",
+      "ml": "മരാക്കാസ്"
+    },
+    "milk": {
+      "en": "Milk",
+      "es": "Leche",
+      "fr": "Lait",
+      "de": "Milch",
+      "hi": "दूध",
+      "ml": "പാൽ"
+    },
+    "millipede": {
+      "en": "Millipede",
+      "es": "Milpiés",
+      "fr": "Mille-pattes",
+      "de": "Tausendfüßer",
+      "hi": "कनखजूरा",
+      "ml": "തേരട്ട"
+    },
+    "mirror": {
+      "en": "Mirror",
+      "es": "Espejo",
+      "fr": "Miroir",
+      "de": "Spiegel",
+      "hi": "आईना",
+      "ml": "കണ്ണാടി"
+    },
+    "mittens": {
+      "en": "Mittens",
+      "es": "Manoplas",
+      "fr": "Moufles",
+      "de": "Fäustlinge",
+      "hi": "दस्ताने",
+      "ml": "കയ്യുറ"
+    },
+    "monkey": {
+      "en": "Monkey",
+      "es": "Mono",
+      "fr": "Singe",
+      "de": "Affe",
+      "hi": "बंदर",
+      "ml": "കുരങ്ങൻ"
+    },
+    "moon": {
+      "en": "Moon",
+      "es": "Luna",
+      "fr": "Lune",
+      "de": "Mond",
+      "hi": "चाँद",
+      "ml": "ചന്ദ്രൻ"
+    },
+    "moth": {
+      "en": "Moth",
+      "es": "Polilla",
+      "fr": "Papillon de nuit",
+      "de": "Motte",
+      "hi": "पतंगा",
+      "ml": "ശലഭം"
+    },
+    "motorcycle": {
+      "en": "Motorcycle",
+      "es": "Motocicleta",
+      "fr": "Moto",
+      "de": "Motorrad",
+      "hi": "मोटरसाइकिल",
+      "ml": "ബൈക്ക്"
+    },
+    "muffin": {
+      "en": "Muffin",
+      "es": "Magdalena",
+      "fr": "Muffin",
+      "de": "Muffin",
+      "hi": "मफ़िन",
+      "ml": "മഫിൻ"
+    },
+    "mushroom": {
+      "en": "Mushroom",
+      "es": "Champiñón",
+      "fr": "Champignon",
+      "de": "Pilz",
+      "hi": "मशरूम",
+      "ml": "കൂൺ"
+    },
+    "mushroom_veg": {
+      "en": "Mushroom",
+      "es": "Champiñón",
+      "fr": "Champignon",
+      "de": "Pilz",
+      "hi": "मशरूम",
+      "ml": "കൂൺ"
+    },
+    "octopus": {
+      "en": "Octopus",
+      "es": "Pulpo",
+      "fr": "Poulpe",
+      "de": "Oktopus",
+      "hi": "ऑक्टोपस",
+      "ml": "നീരാളി"
+    },
+    "onion": {
+      "en": "Onion",
+      "es": "Cebolla",
+      "fr": "Oignon",
+      "de": "Zwiebel",
+      "hi": "प्याज़",
+      "ml": "ഉള്ളി"
+    },
+    "orange": {
+      "en": "Orange",
+      "es": "Naranja",
+      "fr": "Orange",
+      "de": "Orange",
+      "hi": "संतरा",
+      "ml": "ഓറഞ്ച്"
+    },
+    "orca": {
+      "en": "Orca",
+      "es": "Orca",
+      "fr": "Orque",
+      "de": "Orca",
+      "hi": "ओर्का व्हेल",
+      "ml": "ഓർക്ക തിമിംഗലം"
+    },
+    "otter": {
+      "en": "Sea Otter",
+      "es": "Nutria",
+      "fr": "Loutre",
+      "de": "Seeotter",
+      "hi": "ऊदबिलाव",
+      "ml": "നീർനായ"
+    },
+    "overalls": {
+      "en": "Overalls",
+      "es": "Peto",
+      "fr": "Salopette",
+      "de": "Latzhose",
+      "hi": "डंगरी",
+      "ml": "ഓവറോൾസ്"
+    },
+    "owl": {
+      "en": "Owl",
+      "es": "Búho",
+      "fr": "Hibou",
+      "de": "Eule",
+      "hi": "उल्लू",
+      "ml": "മൂങ്ങ"
+    },
+    "pajamas": {
+      "en": "Pajamas",
+      "es": "Pijama",
+      "fr": "Pyjama",
+      "de": "Schlafanzug",
+      "hi": "पाजामा",
+      "ml": "പൈജാമ"
+    },
+    "palm_tree": {
+      "en": "Palm Tree",
+      "es": "Palmera",
+      "fr": "Palmier",
+      "de": "Palme",
+      "hi": "नारियल का पेड़",
+      "ml": "തെങ്ങ്"
+    },
+    "pancake": {
+      "en": "Pancakes",
+      "es": "Panqueques",
+      "fr": "Crêpes",
+      "de": "Pfannkuchen",
+      "hi": "पैनकेक",
+      "ml": "പാൻകേക്ക്"
+    },
+    "panda": {
+      "en": "Panda",
+      "es": "Panda",
+      "fr": "Panda",
+      "de": "Panda",
+      "hi": "पांडा",
+      "ml": "പാണ്ട"
+    },
+    "pants": {
+      "en": "Jeans",
+      "es": "Pantalones",
+      "fr": "Jean",
+      "de": "Jeans",
+      "hi": "जींस",
+      "ml": "പാന്റ്സ്"
+    },
+    "papaya": {
+      "en": "Papaya",
+      "es": "Papaya",
+      "fr": "Papaye",
+      "de": "Papaya",
+      "hi": "पपीता",
+      "ml": "പപ്പായ"
+    },
+    "peach": {
+      "en": "Peach",
+      "es": "Durazno",
+      "fr": "Pêche",
+      "de": "Pfirsich",
+      "hi": "आड़ू",
+      "ml": "പീച്ച്"
+    },
+    "pear": {
+      "en": "Pear",
+      "es": "Pera",
+      "fr": "Poire",
+      "de": "Birne",
+      "hi": "नाशपाती",
+      "ml": "സബർജില്ലി"
+    },
+    "peas": {
+      "en": "Peas",
+      "es": "Guisantes",
+      "fr": "Petits pois",
+      "de": "Erbsen",
+      "hi": "मटर",
+      "ml": "പയർ"
+    },
+    "pencil": {
+      "en": "Pencil",
+      "es": "Lápiz",
+      "fr": "Crayon",
+      "de": "Bleistift",
+      "hi": "पेंसिल",
+      "ml": "പെൻസിൽ"
+    },
+    "penguin": {
+      "en": "Penguin",
+      "es": "Pingüino",
+      "fr": "Pingouin",
+      "de": "Pinguin",
+      "hi": "पेंगुइन",
+      "ml": "പെൻഗ്വിൻ"
+    },
+    "phone": {
+      "en": "Phone",
+      "es": "Teléfono",
+      "fr": "Téléphone",
+      "de": "Telefon",
+      "hi": "फ़ोन",
+      "ml": "ഫോൺ"
+    },
+    "piano": {
+      "en": "Piano",
+      "es": "Piano",
+      "fr": "Piano",
+      "de": "Klavier",
+      "hi": "पियानो",
+      "ml": "പിയാനോ"
+    },
+    "pig": {
+      "en": "Pig",
+      "es": "Cerdo",
+      "fr": "Cochon",
+      "de": "Schwein",
+      "hi": "सूअर",
+      "ml": "പന്നി"
+    },
+    "pillow": {
+      "en": "Pillow",
+      "es": "Almohada",
+      "fr": "Oreiller",
+      "de": "Kissen",
+      "hi": "तकिया",
+      "ml": "തലയിണ"
+    },
+    "pineapple": {
+      "en": "Pineapple",
+      "es": "Piña",
+      "fr": "Ananas",
+      "de": "Ananas",
+      "hi": "अनानास",
+      "ml": "കൈതച്ചക്ക"
+    },
+    "pinecone": {
+      "en": "Pinecone",
+      "es": "Piña de pino",
+      "fr": "Pomme de pin",
+      "de": "Tannenzapfen",
+      "hi": "चीड़ का शंकु",
+      "ml": "പൈൻ കോൺ"
+    },
+    "pinwheel": {
+      "en": "Pinwheel",
+      "es": "Molinillo",
+      "fr": "Moulin à vent",
+      "de": "Windrad",
+      "hi": "फिरकी",
+      "ml": "കാറ്റാടി"
+    },
+    "pizza": {
+      "en": "Pizza",
+      "es": "Pizza",
+      "fr": "Pizza",
+      "de": "Pizza",
+      "hi": "पिज़्ज़ा",
+      "ml": "പിസ്സ"
+    },
+    "plate": {
+      "en": "Plate",
+      "es": "Plato",
+      "fr": "Assiette",
+      "de": "Teller",
+      "hi": "थाली",
+      "ml": "പ്ലേറ്റ്"
+    },
+    "playdough": {
+      "en": "Playdough",
+      "es": "Plastilina",
+      "fr": "Pâte à modeler",
+      "de": "Knete",
+      "hi": "क्ले",
+      "ml": "കളിമണ്ണ്"
+    },
+    "plum": {
+      "en": "Plum",
+      "es": "Ciruela",
+      "fr": "Prune",
+      "de": "Pflaume",
+      "hi": "आलूबुखारा",
+      "ml": "പ്ലം"
+    },
+    "police_car": {
+      "en": "Police Car",
+      "es": "Coche de policía",
+      "fr": "Voiture de police",
+      "de": "Polizeiauto",
+      "hi": "पुलिस कार",
+      "ml": "പോലീസ് കാർ"
+    },
+    "pomegranate": {
+      "en": "Pomegranate",
+      "es": "Granada",
+      "fr": "Grenade",
+      "de": "Granatapfel",
+      "hi": "अनार",
+      "ml": "മാതളനാരങ്ങ"
+    },
+    "popcorn": {
+      "en": "Popcorn",
+      "es": "Palomitas",
+      "fr": "Pop-corn",
+      "de": "Popcorn",
+      "hi": "पॉपकॉर्न",
+      "ml": "പോപ്കോൺ"
+    },
+    "pot": {
+      "en": "Cooking Pot",
+      "es": "Olla",
+      "fr": "Marmite",
+      "de": "Kochtopf",
+      "hi": "पतीला",
+      "ml": "പാത്രം"
+    },
+    "potato": {
+      "en": "Potato",
+      "es": "Patata",
+      "fr": "Pomme de terre",
+      "de": "Kartoffel",
+      "hi": "आलू",
+      "ml": "ഉരുളക്കിഴങ്ങ്"
+    },
+    "praying_mantis": {
+      "en": "Praying Mantis",
+      "es": "Mantis",
+      "fr": "Mante religieuse",
+      "de": "Gottesanbeterin",
+      "hi": "मैंटिस",
+      "ml": "തൊഴുകൈയ്യൻ പ്രാണി"
+    },
+    "pretzel": {
+      "en": "Pretzel",
+      "es": "Pretzel",
+      "fr": "Bretzel",
+      "de": "Brezel",
+      "hi": "प्रिट्ज़ेल",
+      "ml": "പ്രെറ്റ്സൽ"
+    },
+    "pufferfish": {
+      "en": "Pufferfish",
+      "es": "Pez globo",
+      "fr": "Poisson-globe",
+      "de": "Kugelfisch",
+      "hi": "पफ़रफ़िश",
+      "ml": "പഫർ ഫിഷ്"
+    },
+    "pumpkin": {
+      "en": "Pumpkin",
+      "es": "Calabaza",
+      "fr": "Citrouille",
+      "de": "Kürbis",
+      "hi": "कद्दू",
+      "ml": "മത്തങ്ങ"
+    },
+    "puzzle": {
+      "en": "Jigsaw Puzzle",
+      "es": "Rompecabezas",
+      "fr": "Puzzle",
+      "de": "Puzzle",
+      "hi": "पज़ल",
+      "ml": "പസിൽ"
+    },
+    "rabbit": {
+      "en": "Rabbit",
+      "es": "Conejo",
+      "fr": "Lapin",
+      "de": "Kaninchen",
+      "hi": "खरगोश",
+      "ml": "മുയൽ"
+    },
+    "radish": {
+      "en": "Radish",
+      "es": "Rábano",
+      "fr": "Radis",
+      "de": "Radieschen",
+      "hi": "मूली",
+      "ml": "മുള്ളങ്കി"
+    },
+    "rain_boots": {
+      "en": "Boots",
+      "es": "Botas",
+      "fr": "Bottes",
+      "de": "Gummistiefel",
+      "hi": "जूते",
+      "ml": "ബൂട്ട്സ്"
+    },
+    "rainbow": {
+      "en": "Rainbow",
+      "es": "Arcoíris",
+      "fr": "Arc-en-ciel",
+      "de": "Regenbogen",
+      "hi": "इंद्रधनुष",
+      "ml": "മഴവില്ല്"
+    },
+    "raincoat": {
+      "en": "Raincoat",
+      "es": "Impermeable",
+      "fr": "Imperméable",
+      "de": "Regenmantel",
+      "hi": "रेनकोट",
+      "ml": "റെയിൻകോട്ട്"
+    },
+    "raspberry": {
+      "en": "Raspberry",
+      "es": "Frambuesa",
+      "fr": "Framboise",
+      "de": "Himbeere",
+      "hi": "रास्पबेरी",
+      "ml": "റാസ്ബെറി"
+    },
+    "rhino": {
+      "en": "Rhino",
+      "es": "Rinoceronte",
+      "fr": "Rhinocéros",
+      "de": "Nashorn",
+      "hi": "गैंडा",
+      "ml": "കാണ്ടാമൃഗം"
+    },
+    "rice": {
+      "en": "Rice",
+      "es": "Arroz",
+      "fr": "Riz",
+      "de": "Reis",
+      "hi": "चावल",
+      "ml": "ചോറ്"
+    },
+    "robot_toy": {
+      "en": "Toy Robot",
+      "es": "Robot",
+      "fr": "Robot",
+      "de": "Spielzeugroboter",
+      "hi": "रोबोट",
+      "ml": "റോബോട്ട്"
+    },
+    "rock": {
+      "en": "Rock",
+      "es": "Piedra",
+      "fr": "Pierre",
+      "de": "Stein",
+      "hi": "पत्थर",
+      "ml": "കല്ല്"
+    },
+    "rocket": {
+      "en": "Rocket",
+      "es": "Cohete",
+      "fr": "Fusée",
+      "de": "Rakete",
+      "hi": "रॉकेट",
+      "ml": "റോക്കറ്റ്"
+    },
+    "rocking_horse": {
+      "en": "Rocking Horse",
+      "es": "Caballito",
+      "fr": "Cheval à bascule",
+      "de": "Schaukelpferd",
+      "hi": "लकड़ी का घोड़ा",
+      "ml": "ആടുന്ന കുതിര"
+    },
+    "rooster": {
+      "en": "Rooster",
+      "es": "Gallo",
+      "fr": "Coq",
+      "de": "Hahn",
+      "hi": "मुर्गा",
+      "ml": "പൂവൻകോഴി"
+    },
+    "rubber_duck": {
+      "en": "Rubber Duck",
+      "es": "Patito de goma",
+      "fr": "Canard en plastique",
+      "de": "Quietscheente",
+      "hi": "रबर बत्तख",
+      "ml": "റബ്ബർ താറാവ്"
+    },
+    "rug": {
+      "en": "Carpet Rug",
+      "es": "Alfombra",
+      "fr": "Tapis",
+      "de": "Teppich",
+      "hi": "कालीन",
+      "ml": "പരവതാനി"
+    },
+    "sailboat": {
+      "en": "Sailboat",
+      "es": "Velero",
+      "fr": "Voilier",
+      "de": "Segelboot",
+      "hi": "नाव",
+      "ml": "പായ്ക്കപ്പൽ"
+    },
+    "sandals": {
+      "en": "Sandals",
+      "es": "Sandalias",
+      "fr": "Sandales",
+      "de": "Sandalen",
+      "hi": "चप्पल",
+      "ml": "ചെരിപ്പ്"
+    },
+    "sandwich": {
+      "en": "Sandwich",
+      "es": "Sándwich",
+      "fr": "Sandwich",
+      "de": "Sandwich",
+      "hi": "सैंडविच",
+      "ml": "സാൻഡ്വിച്ച്"
+    },
+    "saxophone": {
+      "en": "Saxophone",
+      "es": "Saxofón",
+      "fr": "Saxophone",
+      "de": "Saxophon",
+      "hi": "सैक्सोफ़ोन",
+      "ml": "സാക്സഫോൺ"
+    },
+    "scarf": {
+      "en": "Scarf",
+      "es": "Bufanda",
+      "fr": "Écharpe",
+      "de": "Schal",
+      "hi": "मफ़लर",
+      "ml": "ഷാൾ"
+    },
+    "scissors": {
+      "en": "Scissors",
+      "es": "Tijeras",
+      "fr": "Ciseaux",
+      "de": "Schere",
+      "hi": "कैंची",
+      "ml": "കത്രിക"
+    },
+    "scooter": {
+      "en": "Scooter",
+      "es": "Patinete",
+      "fr": "Trottinette",
+      "de": "Roller",
+      "hi": "स्कूटर",
+      "ml": "സ്കൂട്ടർ"
+    },
+    "seahorse": {
+      "en": "Seahorse",
+      "es": "Caballito de mar",
+      "fr": "Hippocampe",
+      "de": "Seepferdchen",
+      "hi": "समुद्री घोड़ा",
+      "ml": "കടൽക്കുതിര"
+    },
+    "seal": {
+      "en": "Seal",
+      "es": "Foca",
+      "fr": "Phoque",
+      "de": "Seehund",
+      "hi": "सील",
+      "ml": "സീൽ"
+    },
+    "seashell": {
+      "en": "Seashell",
+      "es": "Concha",
+      "fr": "Coquillage",
+      "de": "Muschel",
+      "hi": "शंख",
+      "ml": "കക്ക"
+    },
+    "sheep": {
+      "en": "Sheep",
+      "es": "Oveja",
+      "fr": "Mouton",
+      "de": "Schaf",
+      "hi": "भेड़",
+      "ml": "ചെമ്മരിയാട്"
+    },
+    "shirt": {
+      "en": "T-Shirt",
+      "es": "Camiseta",
+      "fr": "T-shirt",
+      "de": "T-Shirt",
+      "hi": "टी-शर्ट",
+      "ml": "ടി-ഷർട്ട്"
+    },
+    "shoe": {
+      "en": "Shoe",
+      "es": "Zapato",
+      "fr": "Chaussure",
+      "de": "Schuh",
+      "hi": "जूता",
+      "ml": "ഷൂ"
+    },
+    "shorts": {
+      "en": "Shorts",
+      "es": "Pantalones cortos",
+      "fr": "Short",
+      "de": "Kurze Hose",
+      "hi": "निकर",
+      "ml": "നിക്കർ"
+    },
+    "shrimp": {
+      "en": "Shrimp",
+      "es": "Camarón",
+      "fr": "Crevette",
+      "de": "Garnele",
+      "hi": "झींगा",
+      "ml": "ചെമ്മീൻ"
+    },
+    "skirt": {
+      "en": "Skirt",
+      "es": "Falda",
+      "fr": "Jupe",
+      "de": "Rock",
+      "hi": "स्कर्ट",
+      "ml": "പാവാട"
+    },
+    "snail": {
+      "en": "Garden Snail",
+      "es": "Caracol",
+      "fr": "Escargot",
+      "de": "Schnecke",
+      "hi": "घोंघा",
+      "ml": "ഒച്ച്"
+    },
+    "snowflake": {
+      "en": "Snowflake",
+      "es": "Copo de nieve",
+      "fr": "Flocon de neige",
+      "de": "Schneeflocke",
+      "hi": "बर्फ़ का कण",
+      "ml": "മഞ്ഞുതുള്ളി"
+    },
+    "socks": {
+      "en": "Socks",
+      "es": "Calcetines",
+      "fr": "Chaussettes",
+      "de": "Socken",
+      "hi": "मोज़े",
+      "ml": "സോക്സ്"
+    },
+    "sofa": {
+      "en": "Sofa",
+      "es": "Sofá",
+      "fr": "Canapé",
+      "de": "Sofa",
+      "hi": "सोफ़ा",
+      "ml": "സോഫ"
+    },
+    "spider": {
+      "en": "Garden Spider",
+      "es": "Araña",
+      "fr": "Araignée",
+      "de": "Spinne",
+      "hi": "मकड़ी",
+      "ml": "ചിലന്തി"
+    },
+    "spinach": {
+      "en": "Spinach",
+      "es": "Espinaca",
+      "fr": "Épinards",
+      "de": "Spinat",
+      "hi": "पालक",
+      "ml": "ചീര"
+    },
+    "spinning_top": {
+      "en": "Spinning Top",
+      "es": "Peonza",
+      "fr": "Toupie",
+      "de": "Kreisel",
+      "hi": "लट्टू",
+      "ml": "പമ്പരം"
+    },
+    "spoon": {
+      "en": "Spoon",
+      "es": "Cuchara",
+      "fr": "Cuillère",
+      "de": "Löffel",
+      "hi": "चम्मच",
+      "ml": "സ്പൂൺ"
+    },
+    "squid": {
+      "en": "Squid",
+      "es": "Calamar",
+      "fr": "Calmar",
+      "de": "Tintenfisch",
+      "hi": "स्क्विड",
+      "ml": "കൂന്തൽ"
+    },
+    "stacking_rings": {
+      "en": "Stacking Rings",
+      "es": "Aros apilables",
+      "fr": "Anneaux à empiler",
+      "de": "Stapelringe",
+      "hi": "रिंग खिलौना",
+      "ml": "സ്റ്റാക്കിംഗ് റിംഗ്സ്"
+    },
+    "starfish": {
+      "en": "Starfish",
+      "es": "Estrella de mar",
+      "fr": "Étoile de mer",
+      "de": "Seestern",
+      "hi": "स्टारफ़िश",
+      "ml": "നക്ഷത്രമത്സ്യം"
+    },
+    "stingray": {
+      "en": "Stingray",
+      "es": "Mantarraya",
+      "fr": "Raie",
+      "de": "Stachelrochen",
+      "hi": "स्टिंगरे",
+      "ml": "തിരണ്ടി"
+    },
+    "strawberry": {
+      "en": "Strawberry",
+      "es": "Fresa",
+      "fr": "Fraise",
+      "de": "Erdbeere",
+      "hi": "स्ट्रॉबेरी",
+      "ml": "സ്ട്രോബെറി"
+    },
+    "submarine": {
+      "en": "Submarine",
+      "es": "Submarino",
+      "fr": "Sous-marin",
+      "de": "U-Boot",
+      "hi": "पनडुब्बी",
+      "ml": "അന്തർവാഹിനി"
+    },
+    "sun": {
+      "en": "Sun",
+      "es": "Sol",
+      "fr": "Soleil",
+      "de": "Sonne",
+      "hi": "सूरज",
+      "ml": "സൂര്യൻ"
+    },
+    "sunflower": {
+      "en": "Sunflower",
+      "es": "Girasol",
+      "fr": "Tournesol",
+      "de": "Sonnenblume",
+      "hi": "सूरजमुखी",
+      "ml": "സൂര്യകാന്തി"
+    },
+    "sunglasses": {
+      "en": "Sunglasses",
+      "es": "Gafas de sol",
+      "fr": "Lunettes de soleil",
+      "de": "Sonnenbrille",
+      "hi": "धूप का चश्मा",
+      "ml": "കൂളിംഗ് ഗ്ലാസ്"
+    },
+    "sweater": {
+      "en": "Sweater",
+      "es": "Suéter",
+      "fr": "Pull",
+      "de": "Pullover",
+      "hi": "स्वेटर",
+      "ml": "സ്വെറ്റർ"
+    },
+    "swordfish": {
+      "en": "Swordfish",
+      "es": "Pez espada",
+      "fr": "Espadon",
+      "de": "Schwertfisch",
+      "hi": "स्वॉर्डफ़िश",
+      "ml": "വാൾമത്സ്യം"
+    },
+    "table": {
+      "en": "Dining Table",
+      "es": "Mesa",
+      "fr": "Table",
+      "de": "Tisch",
+      "hi": "मेज़",
+      "ml": "മേശ"
+    },
+    "tambourine": {
+      "en": "Tambourine",
+      "es": "Pandereta",
+      "fr": "Tambourin",
+      "de": "Tamburin",
+      "hi": "डफली",
+      "ml": "തമ്പേറ്"
+    },
+    "taxi": {
+      "en": "Taxi",
+      "es": "Taxi",
+      "fr": "Taxi",
+      "de": "Taxi",
+      "hi": "टैक्सी",
+      "ml": "ടാക്സി"
+    },
+    "teddy_bear": {
+      "en": "Teddy Bear",
+      "es": "Osito de peluche",
+      "fr": "Ours en peluche",
+      "de": "Teddybär",
+      "hi": "टेडी बियर",
+      "ml": "ടെഡി ബെയർ"
+    },
+    "tiger": {
+      "en": "Tiger",
+      "es": "Tigre",
+      "fr": "Tigre",
+      "de": "Tiger",
+      "hi": "बाघ",
+      "ml": "കടുവ"
+    },
+    "toast": {
+      "en": "Toast",
+      "es": "Tostada",
+      "fr": "Pain grillé",
+      "de": "Toast",
+      "hi": "टोस्ट",
+      "ml": "ടോസ്റ്റ്"
+    },
+    "toaster": {
+      "en": "Toaster",
+      "es": "Tostadora",
+      "fr": "Grille-pain",
+      "de": "Toaster",
+      "hi": "टोस्टर",
+      "ml": "ടോസ്റ്റർ"
+    },
+    "tomato": {
+      "en": "Tomato",
+      "es": "Tomate",
+      "fr": "Tomate",
+      "de": "Tomate",
+      "hi": "टमाटर",
+      "ml": "തക്കാളി"
+    },
+    "toothbrush": {
+      "en": "Toothbrush",
+      "es": "Cepillo de dientes",
+      "fr": "Brosse à dents",
+      "de": "Zahnbürste",
+      "hi": "टूथब्रश",
+      "ml": "ടൂത്ത്ബ്രഷ്"
+    },
+    "towel": {
+      "en": "Bath Towel",
+      "es": "Toalla",
+      "fr": "Serviette",
+      "de": "Handtuch",
+      "hi": "तौलिया",
+      "ml": "തോർത്ത്"
+    },
+    "tractor": {
+      "en": "Tractor",
+      "es": "Tractor",
+      "fr": "Tracteur",
+      "de": "Traktor",
+      "hi": "ट्रैक्टर",
+      "ml": "ട്രാക്ടർ"
+    },
+    "train": {
+      "en": "Train",
+      "es": "Tren",
+      "fr": "Train",
+      "de": "Zug",
+      "hi": "रेलगाड़ी",
+      "ml": "തീവണ്ടി"
+    },
+    "train_toy": {
+      "en": "Toy Train",
+      "es": "Tren de juguete",
+      "fr": "Petit train",
+      "de": "Spielzeugzug",
+      "hi": "खिलौना रेल",
+      "ml": "കളിത്തീവണ്ടി"
+    },
+    "trash_can": {
+      "en": "Trash Can",
+      "es": "Basurero",
+      "fr": "Poubelle",
+      "de": "Mülleimer",
+      "hi": "कूड़ेदान",
+      "ml": "ചവറ്റുകുട്ട"
+    },
+    "tree": {
+      "en": "Tree",
+      "es": "Árbol",
+      "fr": "Arbre",
+      "de": "Baum",
+      "hi": "पेड़",
+      "ml": "മരം"
+    },
+    "triangle": {
+      "en": "Triangle",
+      "es": "Triángulo",
+      "fr": "Triangle",
+      "de": "Triangel",
+      "hi": "त्रिकोण",
+      "ml": "ട്രയാംഗിൾ"
+    },
+    "trumpet": {
+      "en": "Trumpet",
+      "es": "Trompeta",
+      "fr": "Trompette",
+      "de": "Trompete",
+      "hi": "तुरही",
+      "ml": "ട്രംപറ്റ്"
+    },
+    "turkey": {
+      "en": "Turkey",
+      "es": "Pavo",
+      "fr": "Dinde",
+      "de": "Truthahn",
+      "hi": "टर्की",
+      "ml": "ടർക്കിക്കോഴി"
+    },
+    "turtle": {
+      "en": "Sea Turtle",
+      "es": "Tortuga",
+      "fr": "Tortue",
+      "de": "Schildkröte",
+      "hi": "कछुआ",
+      "ml": "ആമ"
+    },
+    "ukulele": {
+      "en": "Ukulele",
+      "es": "Ukelele",
+      "fr": "Ukulélé",
+      "de": "Ukulele",
+      "hi": "उकुलेले",
+      "ml": "യുകുലേലെ"
+    },
+    "umbrella": {
+      "en": "Umbrella",
+      "es": "Paraguas",
+      "fr": "Parapluie",
+      "de": "Regenschirm",
+      "hi": "छाता",
+      "ml": "കുട"
+    },
+    "violin": {
+      "en": "Violin",
+      "es": "Violín",
+      "fr": "Violon",
+      "de": "Geige",
+      "hi": "वायलिन",
+      "ml": "വയലിൻ"
+    },
+    "waffle": {
+      "en": "Waffle",
+      "es": "Gofre",
+      "fr": "Gaufre",
+      "de": "Waffel",
+      "hi": "वॉफल",
+      "ml": "വാഫിൾ"
+    },
+    "wardrobe": {
+      "en": "Wardrobe",
+      "es": "Armario",
+      "fr": "Armoire",
+      "de": "Kleiderschrank",
+      "hi": "अलमारी",
+      "ml": "അലമാര"
+    },
+    "watch": {
+      "en": "Watch",
+      "es": "Reloj",
+      "fr": "Montre",
+      "de": "Armbanduhr",
+      "hi": "घड़ी",
+      "ml": "വാച്ച്"
+    },
+    "waterfall": {
+      "en": "Waterfall",
+      "es": "Cascada",
+      "fr": "Cascade",
+      "de": "Wasserfall",
+      "hi": "झरना",
+      "ml": "വെള്ളച്ചാട്ടം"
+    },
+    "watermelon": {
+      "en": "Watermelon",
+      "es": "Sandía",
+      "fr": "Pastèque",
+      "de": "Wassermelone",
+      "hi": "तरबूज",
+      "ml": "തണ്ണിമത്തൻ"
+    },
+    "whale": {
+      "en": "Whale",
+      "es": "Ballena",
+      "fr": "Baleine",
+      "de": "Wal",
+      "hi": "व्हेल",
+      "ml": "തിമിംഗലം"
+    },
+    "window": {
+      "en": "Window",
+      "es": "Ventana",
+      "fr": "Fenêtre",
+      "de": "Fenster",
+      "hi": "खिड़की",
+      "ml": "ജനൽ"
+    },
+    "wolf": {
+      "en": "Wolf",
+      "es": "Lobo",
+      "fr": "Loup",
+      "de": "Wolf",
+      "hi": "भेड़िया",
+      "ml": "ചെന്നായ"
+    },
+    "xylophone": {
+      "en": "Xylophone",
+      "es": "Xilófono",
+      "fr": "Xylophone",
+      "de": "Xylophon",
+      "hi": "ज़ाइलोफ़ोन",
+      "ml": "സൈലോഫോൺ"
+    },
+    "yogurt": {
+      "en": "Yogurt",
+      "es": "Yogur",
+      "fr": "Yaourt",
+      "de": "Joghurt",
+      "hi": "दही",
+      "ml": "തൈര്"
+    },
+    "yoyo": {
+      "en": "Yo-Yo",
+      "es": "Yoyó",
+      "fr": "Yo-yo",
+      "de": "Jo-Jo",
+      "hi": "यो-यो",
+      "ml": "യോ-യോ"
+    },
+    "zebra": {
+      "en": "Zebra",
+      "es": "Cebra",
+      "fr": "Zèbre",
+      "de": "Zebra",
+      "hi": "ज़ेबरा",
+      "ml": "സീബ്ര"
+    },
+    "zucchini": {
+      "en": "Zucchini",
+      "es": "Calabacín",
+      "fr": "Courgette",
+      "de": "Zucchini",
+      "hi": "तोरई",
+      "ml": "സുക്കിനി"
+    }
+  }
+}

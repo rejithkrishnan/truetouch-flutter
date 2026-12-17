@@ -5,6 +5,7 @@ import 'package:confetti/confetti.dart';
 import 'package:video_player/video_player.dart';
 
 import '../../../core/providers.dart';
+import '../../../core/services/localization_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../data/models/content_item.dart';
 import '../../../shared/widgets/breathing_widget.dart';
@@ -96,8 +97,15 @@ class _ContentCardState extends ConsumerState<ContentCard> {
       _videoController!.addListener(_videoListener);
     }
 
+    final langCode = ref.read(appLanguageProvider);
+    final localizedName = LocalizationService.instance.itemName(
+      widget.item.id,
+      widget.item.name,
+      langCode,
+    );
+
     await audioService.playTtsCardSequence(
-      itemName: widget.item.name,
+      itemName: localizedName,
       soundPath: widget.item.soundPath,
     );
 
@@ -110,19 +118,19 @@ class _ContentCardState extends ConsumerState<ContentCard> {
         // Trigger voice and visual celebration simultaneously for high-impact feedback
         ref
             .read(voiceEngineProvider)
-            .speakMastery(widget.item.name, childName: settings.childName);
-        _showMasteryCelebration();
+            .speakMastery(localizedName, childName: settings.childName);
+        _showMasteryCelebration(localizedName);
       }
     }
   }
 
-  void _showMasteryCelebration() {
+  void _showMasteryCelebration(String localizedName) {
     late OverlayEntry overlayEntry;
     overlayEntry = OverlayEntry(
       builder:
           (context) => CategoryCelebrationOverlay(
             mainText: 'Mastered!',
-            subText: 'You mastered the ${widget.item.name}!',
+            subText: 'You mastered the $localizedName!',
             trophyColor: widget.backgroundColor,
             onDismiss: () {
               overlayEntry.remove();
@@ -236,7 +244,11 @@ class _ContentCardState extends ConsumerState<ContentCard> {
                       height: MediaQuery.of(context).size.height * 0.1,
                       child: Center(
                         child: PremiumAnimatedText(
-                          text: widget.item.name,
+                          text: LocalizationService.instance.itemName(
+                            widget.item.id,
+                            widget.item.name,
+                            ref.watch(appLanguageProvider),
+                          ),
                           trigger: _spellingKey,
                           style: Theme.of(
                             context,

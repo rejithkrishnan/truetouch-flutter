@@ -1,14 +1,21 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'localization_service.dart';
 
 class VoiceEngine {
+  static const double _defaultSpeechRate = 0.4;
   final FlutterTts _tts = FlutterTts();
   bool _isInitialized = false;
+  String _currentLocale;
 
-  VoiceEngine() {
+  VoiceEngine({String initialLocale = 'en-GB'})
+      : _currentLocale = initialLocale {
     _init();
   }
+
+  String get currentLocale => _currentLocale;
+  String get _currentLangCode => _currentLocale.split('-').first.toLowerCase();
 
   Future<void> _init() async {
     if (_isInitialized) return;
@@ -16,49 +23,11 @@ class VoiceEngine {
       debugPrint('🎨 VoiceEngine: Initializing sensory-friendly voice...');
 
       await _tts.setVolume(1.0);
-      await _tts.setPitch(1.0); // Reset to gTTS default
-      await _tts.setSpeechRate(0.4); // Lowered to match gTTS 'slow=True' pace
+      await _tts.setPitch(1.0);
+      await _tts.setSpeechRate(_defaultSpeechRate);
 
-      if (Platform.isAndroid || Platform.isIOS) {
-        // Check if British English is available
-        final languages = await _tts.getLanguages;
-        if (languages.contains("en-GB")) {
-          await _tts.setLanguage("en-GB");
+      await _applyLocale(_currentLocale);
 
-          // Try to find a female voice specifically in the British locale
-          final voices = await _tts.getVoices;
-          try {
-            final femaleVoice = voices.cast<Map>().firstWhere(
-              (v) =>
-                  v["locale"].toString().contains("en-GB") &&
-                  (v["name"].toString().toLowerCase().contains("female") ||
-                      v["name"].toString().toLowerCase().contains("fis")),
-              orElse:
-                  () => voices.cast<Map>().firstWhere(
-                    (v) => v["locale"].toString().contains("en-GB"),
-                  ),
-            );
-            await _tts.setVoice({
-              "name": femaleVoice["name"],
-              "locale": femaleVoice["locale"],
-            });
-            debugPrint(
-              '🎨 VoiceEngine: Using Female UK Voice (${femaleVoice["name"]})',
-            );
-          } catch (e) {
-            debugPrint(
-              '🎨 VoiceEngine: Could not filter gender, using default British voice',
-            );
-          }
-        } else {
-          await _tts.setLanguage("en-US");
-          debugPrint('🎨 VoiceEngine: en-GB not found, falling back to en-US');
-        }
-      } else {
-        await _tts.setLanguage("en-GB");
-      }
-
-      // iOS specific: enable audio session
       if (Platform.isIOS) {
         await _tts.setIosAudioCategory(IosTextToSpeechAudioCategory.playback, [
           IosTextToSpeechAudioCategoryOptions.allowBluetooth,
@@ -74,9 +43,87 @@ class VoiceEngine {
       });
 
       _isInitialized = true;
-      debugPrint('✅ VoiceEngine: Ready.');
+      debugPrint('✅ VoiceEngine: Ready ($_currentLocale).');
     } catch (e) {
       debugPrint('❌ VoiceEngine Init Error: $e');
+    }
+  }
+
+  Future<void> _applyLocale(String targetLocale) async {
+    if (!(Platform.isAndroid || Platform.isIOS)) {
+      await _tts.setLanguage(targetLocale);
+      return;
+    }
+
+    final rawLanguages = await _tts.getLanguages;
+    final languages = (rawLanguages as List?)?.map((e) => e.toString()).toList() ?? [];
+    final baseLang = targetLocale.split('-').first.toLowerCase();
+
+    String? matchedLocale;
+    if (languages.contains(targetLocale)) {
+      matchedLocale = targetLocale;
+    } else {
+      for (final lang in languages) {
+        if (lang.toLowerCase().startsWith(baseLang)) {
+          matchedLocale = lang;
+          break;
+        }
+      }
+    }
+
+    final resolved = matchedLocale ?? (targetLocale == 'en-GB' ? 'en-US' : targetLocale);
+    await _tts.setLanguage(resolved);
+
+    try {
+      final rawVoices = await _tts.getVoices;
+      final voices = (rawVoices as List?)?.cast<Map>() ?? [];
+      final femaleVoice = voices.firstWhere(
+        (v) =>
+            v['locale'].toString().toLowerCase().startsWith(baseLang) &&
+            (v['name'].toString().toLowerCase().contains('female') ||
+                v['name'].toString().toLowerCase().contains('fis')),
+        orElse: () => voices.firstWhere(
+          (v) => v['locale'].toString().toLowerCase() == resolved.toLowerCase(),
+          orElse: () => voices.firstWhere(
+            (v) => v['locale'].toString().toLowerCase().startsWith(baseLang),
+          ),
+        ),
+      );
+      await _tts.setVoice({
+        'name': femaleVoice['name'],
+        'locale': femaleVoice['locale'],
+      });
+    } catch (_) {
+      debugPrint('🎨 VoiceEngine: Using default voice for $resolved');
+    }
+  }
+
+  /// Switches the active TTS language on the fly.
+  Future<void> setLanguage(String locale) async {
+    _currentLocale = locale;
+    if (!_isInitialized) {
+      await _init();
+      return;
+    }
+    try {
+      await _tts.stop();
+      await _applyLocale(locale);
+      debugPrint('🌐 VoiceEngine: Language switched to $locale');
+    } catch (e) {
+      debugPrint('❌ VoiceEngine setLanguage Error: $e');
+    }
+  }
+
+  /// Returns true if the device TTS engine reports support for [locale] or its base language.
+  Future<bool> isLanguageAvailable(String locale) async {
+    if (!(Platform.isAndroid || Platform.isIOS)) return true;
+    try {
+      final rawLanguages = await _tts.getLanguages;
+      final languages = (rawLanguages as List?)?.map((e) => e.toString().toLowerCase()).toList() ?? [];
+      final base = locale.split('-').first.toLowerCase();
+      return languages.any((l) => l == locale.toLowerCase() || l.startsWith(base));
+    } catch (_) {
+      return true;
     }
   }
 
@@ -85,9 +132,13 @@ class VoiceEngine {
 
     debugPrint('🎤 VoiceEngine: Speaking mastery for $itemName');
     await _tts.stop();
-    
-    // Generic message (Name removed as per request)
-    final message = "Congratulations! You have learned $itemName!";
+
+    final message = LocalizationService.instance.phrase(
+      'congrats_learned',
+      _currentLangCode,
+      params: {'item': itemName},
+      fallback: 'Congratulations! You have learned $itemName!',
+    );
     final result = await _tts.speak(message);
     if (result == 0) {
       debugPrint('⚠️ VoiceEngine: Speak returned 0 (failed or interrupted)');
@@ -104,7 +155,7 @@ class VoiceEngine {
     await _tts.speak(text);
 
     if (pitch != null) await _tts.setPitch(1.0);
-    if (rate != null) await _tts.setSpeechRate(0.25);
+    if (rate != null) await _tts.setSpeechRate(_defaultSpeechRate);
   }
 
   Future<void> stop() async {
