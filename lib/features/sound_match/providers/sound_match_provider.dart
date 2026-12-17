@@ -83,6 +83,8 @@ class SoundMatchNotifier extends AutoDisposeAsyncNotifier<SoundMatchState> {
     final rejectedIds = settingsService.rejectedItemIds;
     final ageOverrides = settingsService.itemAgeOverrides;
 
+    // TODO(TT-1): Add missing Sound Match audio clips (banana.mp3, flower.mp3)
+    // so every item in assets/modules/sound_match/content.json has audio.
     bool isItemEligible(ContentItem item) {
       if (item.soundPath == null) return false;
       if (rejectedIds.contains(item.id)) return false;
