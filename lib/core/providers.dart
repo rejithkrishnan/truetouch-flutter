@@ -10,6 +10,7 @@ import 'services/haptic_service.dart';
 import 'services/progress_service.dart';
 import 'services/screen_time_service.dart';
 import 'services/voice_engine.dart';
+import 'services/localization_service.dart';
 export 'routing/app_router.dart' show appRouterProvider;
 
 // ---------- Repositories ----------
@@ -54,7 +55,10 @@ final screenTimeServiceProvider = ChangeNotifierProvider<ScreenTimeService>((ref
 });
 
 final voiceEngineProvider = Provider<VoiceEngine>((ref) {
-  final service = VoiceEngine();
+  final settings = ref.read(settingsServiceProvider);
+  final initialLocale =
+      LocalizationService.instance.languageByCode(settings.appLanguageCode).locale;
+  final service = VoiceEngine(initialLocale: initialLocale);
   ref.onDispose(() => service.stop());
   return service;
 });
@@ -75,6 +79,12 @@ final modulesProvider = FutureProvider<List<Module>>((ref) async {
 final childAgeProvider = StateProvider<int>((ref) {
   final settings = ref.watch(settingsServiceProvider);
   return settings.childAge;
+});
+
+/// Selected offline language code (e.g. 'en', 'es', 'fr', 'de', 'hi', 'ml').
+final appLanguageProvider = StateProvider<String>((ref) {
+  final settings = ref.watch(settingsServiceProvider);
+  return settings.appLanguageCode;
 });
 
 /// A simple counter that increments whenever progress is recorded.

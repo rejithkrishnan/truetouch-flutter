@@ -24,8 +24,9 @@ class AudioService {
   bool _pausedByLifecycle = false;
   int _fadeToken = 0;
 
-  // Fade parameters
-  double get _maxBgmVolume => _settings.musicVolume;
+  // Fade parameters (Sound Match BGM is scaled to 10% so target sound cues stay clear)
+  double get _trackScale => _currentTrack == BgmTrack.soundMatch ? 0.1 : 1.0;
+  double get _maxBgmVolume => _settings.musicVolume * _trackScale;
   static const Duration _fadeDuration = Duration(milliseconds: 800);
   static const int _fadeSteps = 20;
 
@@ -148,7 +149,7 @@ class AudioService {
   /// Called when parent changes BGM volume slider.
   void updateBgmVolume(double volume) {
     if (_bgmPlayer.playing) {
-      _bgmPlayer.setVolume(volume);
+      _bgmPlayer.setVolume((volume * _trackScale).clamp(0.0, 1.0));
     }
   }
 

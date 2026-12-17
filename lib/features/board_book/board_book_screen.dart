@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/providers.dart';
 import '../../../core/services/audio_service.dart';
+import '../../../core/services/localization_service.dart';
 import '../../../shared/widgets/animated_background.dart';
 import '../../../data/models/category.dart';
 import '../../../data/models/content_item.dart';
@@ -125,6 +126,8 @@ class _BoardBookScreenState extends ConsumerState<BoardBookScreen> {
     final cardsPerPage = ref.watch(boardBookCardsPerPageProvider);
     final isShuffleObjects = ref.watch(boardBookShuffleObjectsProvider);
     final progress = ref.watch(progressServiceProvider);
+    final langCode = ref.watch(appLanguageProvider);
+    final loc = LocalizationService.instance;
 
     // Watch for progress updates to trigger celebrations
     ref.listen(progressUpdateProvider, (previous, next) {
@@ -148,7 +151,8 @@ class _BoardBookScreenState extends ConsumerState<BoardBookScreen> {
             final color =
                 AppColors.nurseryPalette[categoryIndex %
                     AppColors.nurseryPalette.length];
-            _showCelebration(category.name, color);
+            final localizedCat = loc.categoryName(category.id, category.name, langCode);
+            _showCelebration(localizedCat, color);
 
             // Only celebrate one category at a time if multiple finish simultaneously
             break;
@@ -213,9 +217,14 @@ class _BoardBookScreenState extends ConsumerState<BoardBookScreen> {
 
                               final safeIndex = pageIndex % pages.length;
                               final currentCategory = pages[safeIndex].category;
+                              final localizedCategoryName = loc.categoryName(
+                                currentCategory.id,
+                                currentCategory.name,
+                                langCode,
+                              );
 
                               return PremiumAnimatedText(
-                                text: currentCategory.name,
+                                text: localizedCategoryName,
                                 style: Theme.of(context).textTheme.displayLarge
                                     ?.copyWith(fontSize: 40),
                                 animationType: AnimationType.bobbing,

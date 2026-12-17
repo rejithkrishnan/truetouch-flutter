@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
+import '../../core/services/localization_service.dart';
 import '../../core/theme/app_theme.dart';
 import 'screens/board_book_settings_screen.dart';
 import 'screens/bubble_pop_settings_screen.dart';
@@ -269,6 +270,48 @@ class _ParentMenuHubState extends ConsumerState<_ParentMenuHub> {
 
           // ── Section: Global Audio ──
           const SectionHeader(label: 'Global Audio'),
+          SettingsTile(
+            icon: Icons.translate_rounded,
+            iconColor: AppColors.nurseryPalette[3],
+            title: 'Language & Speech',
+            subtitle: 'Offline voice & object names',
+            trailing: DropdownButton<String>(
+              value: LocalizationService.instance
+                  .languageByCode(ref.watch(appLanguageProvider))
+                  .code,
+              underline: const SizedBox.shrink(),
+              items: LocalizationService.instance.languages
+                  .map(
+                    (lang) => DropdownMenuItem<String>(
+                      value: lang.code,
+                      child: Text(lang.nativeName),
+                    ),
+                  )
+                  .toList(),
+              onChanged: (code) async {
+                if (code == null) return;
+                final messenger = ScaffoldMessenger.of(context);
+                final lang = LocalizationService.instance.languageByCode(code);
+                await settings.setAppLanguageCode(lang.code);
+                ref.read(appLanguageProvider.notifier).state = lang.code;
+                final voice = ref.read(voiceEngineProvider);
+                final available = await voice.isLanguageAvailable(lang.locale);
+                await voice.setLanguage(lang.locale);
+                if (available) {
+                  await voice.speak(lang.nativeName);
+                } else {
+                  messenger.showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        '${lang.name} text enabled. Install ${lang.name} TTS voice in device settings if speech is silent.',
+                      ),
+                    ),
+                  );
+                }
+                if (mounted) setState(() {});
+              },
+            ),
+          ),
           SettingsTile(
             icon: Icons.volume_up_rounded,
             iconColor: AppColors.nurseryPalette[2],

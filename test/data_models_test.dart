@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:trutouch/core/services/localization_service.dart';
 import 'package:trutouch/data/models/utils.dart';
 import 'package:trutouch/data/models/module.dart';
 import 'package:trutouch/data/models/content_item.dart';
@@ -45,6 +46,26 @@ void main() {
       expect(item.videoPath, 'assets/modules/board_book/images/cat.mp4');
       expect(item.isVideo, isTrue);
       expect(item.minAge, 2);
+    });
+
+    test('LocalizationService loads offline translations for items, categories, and phrases', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      final loc = LocalizationService.instance;
+      await loc.load();
+
+      expect(loc.languages.length, 16);
+      expect(loc.itemName('lion', 'Lion', 'es'), 'León');
+      expect(loc.itemName('lion', 'Lion', 'hi'), 'शेर');
+      expect(loc.itemName('lion', 'Lion', 'ml'), 'സിംഹം');
+      expect(loc.itemName('lion', 'Lion', 'bn'), 'সিংহ');
+      expect(loc.itemName('lion', 'Lion', 'ta'), 'சிங்கம்');
+      expect(loc.itemName('lion', 'Lion', 'zh'), '狮子');
+      expect(loc.itemName('lion', 'Lion', 'ja'), 'ライオン');
+      expect(loc.categoryName('wild_animals', 'Wild Animals', 'fr'), 'Animaux Sauvages');
+      expect(
+        loc.phrase('congrats_learned', 'de', params: {'item': 'Löwe'}),
+        'Herzlichen Glückwunsch! Du hast Löwe gelernt!',
+      );
     });
   });
 }

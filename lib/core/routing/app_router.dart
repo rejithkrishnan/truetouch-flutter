@@ -7,6 +7,9 @@ import '../../features/home/home_screen.dart';
 import '../../features/board_book/board_book_screen.dart';
 import '../../features/sound_match/sound_match_screen.dart';
 import '../../features/parent_menu/parent_menu_screen.dart';
+import '../../features/parent_menu/screens/board_book_settings_screen.dart';
+import '../../features/parent_menu/screens/sound_match_settings_screen.dart';
+import '../../features/parent_menu/screens/bubble_pop_settings_screen.dart';
 import '../../features/bubble_pop/bubble_pop_screen.dart';
 import '../../shared/widgets/parental_gate.dart';
 
@@ -40,13 +43,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       ShellRoute(
         builder: (context, state, child) {
+          final currentPath = state.uri.path;
           return ParentalGate(
-            isOpaque: state.uri.toString() == AppRoutes.home,
+            isOpaque: currentPath == AppRoutes.home,
             onUnlocked: () {
+              final Widget destination = switch (currentPath) {
+                AppRoutes.boardBook => const BoardBookSettingsScreen(),
+                AppRoutes.soundMatch => const SoundMatchSettingsScreen(),
+                AppRoutes.bubblePop => const BubblePopSettingsScreen(),
+                _ => const ParentMenuDialog(),
+              };
               Navigator.of(context).push(
                 MaterialPageRoute(
                   fullscreenDialog: true,
-                  builder: (_) => const ParentMenuDialog(),
+                  builder: (_) => destination,
                 ),
               );
             },
