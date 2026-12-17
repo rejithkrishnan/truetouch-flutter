@@ -30,6 +30,8 @@ class SettingsService {
   static const _keyBubblePopShowNumbers = 'bubble_pop_show_numbers';
   static const _keyBubblePopMaxBubbles = 'bubble_pop_max_bubbles';
   static const _keyBubblePopSpeed = 'bubble_pop_speed';
+  static const _keyBubblePopInOrder = 'bubble_pop_in_order';
+  static const _keyBubblePopMaxNumber = 'bubble_pop_max_number';
 
   bool get isSoundEnabled => _prefs.getBool(_keySound) ?? true;
   Future<bool> setSoundEnabled(bool value) => _prefs.setBool(_keySound, value);
@@ -89,6 +91,12 @@ class SettingsService {
 
   double get bubblePopSpeed => _prefs.getDouble(_keyBubblePopSpeed) ?? 1.0;
   Future<bool> setBubblePopSpeed(double value) => _prefs.setDouble(_keyBubblePopSpeed, value);
+
+  bool get bubblePopInOrder => _prefs.getBool(_keyBubblePopInOrder) ?? false;
+  Future<bool> setBubblePopInOrder(bool value) => _prefs.setBool(_keyBubblePopInOrder, value);
+
+  int get bubblePopMaxNumber => _prefs.getInt(_keyBubblePopMaxNumber) ?? 10;
+  Future<bool> setBubblePopMaxNumber(int value) => _prefs.setInt(_keyBubblePopMaxNumber, value);
 
   // -- Board Book Object Randomization --
 

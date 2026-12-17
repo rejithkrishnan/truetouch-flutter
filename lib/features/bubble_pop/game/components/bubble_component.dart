@@ -15,6 +15,7 @@ class BubbleComponent extends PositionComponent
   final double screenHeight;
   final void Function(String) onPop;
   final void Function() onJiggle;
+  final void Function(String)? onEscape;
   final double speedMultiplier;
 
   final Random _random = Random();
@@ -38,6 +39,7 @@ class BubbleComponent extends PositionComponent
     required this.screenHeight,
     required this.onPop,
     required this.onJiggle,
+    this.onEscape,
     this.speedMultiplier = 1.0,
   }) : super(
          position: position,
@@ -137,8 +139,34 @@ class BubbleComponent extends PositionComponent
 
     // Remove if it goes off screen
     if (y < -radius * 2) {
+      _spawnEscapePuff();
+      onEscape?.call(text);
       removeFromParent();
     }
+  }
+
+  void _spawnEscapePuff() {
+    parent?.add(
+      ParticleSystemComponent(
+        particle: Particle.generate(
+          count: 10,
+          lifespan: 0.45,
+          generator: (i) {
+            final angle = pi * _random.nextDouble(); // downward arc from top edge
+            final speed = _random.nextDouble() * 80 + 30;
+            return AcceleratedParticle(
+              acceleration: Vector2(0, 60),
+              speed: Vector2(cos(angle) * speed, sin(angle) * speed),
+              position: Vector2(x, 12),
+              child: CircleParticle(
+                radius: _random.nextDouble() * 4 + 2.5,
+                paint: Paint()..color = _baseColor.withValues(alpha: 0.75),
+              ),
+            );
+          },
+        ),
+      )..priority = 2,
+    );
   }
 
   @override

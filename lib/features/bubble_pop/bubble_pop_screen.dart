@@ -24,6 +24,8 @@ class _BubblePopScreenState extends ConsumerState<BubblePopScreen> {
   late final VoiceEngine _voice;
   late BubblePopGame _game;
   int _popSequenceId = 0;
+  String? _escapedLabel;
+  int _escapeToken = 0;
 
   @override
   void initState() {
@@ -37,6 +39,8 @@ class _BubblePopScreenState extends ConsumerState<BubblePopScreen> {
       showNumbers: settings.bubblePopShowNumbers,
       maxBubbles: settings.bubblePopMaxBubbles,
       speedMultiplier: settings.bubblePopSpeed,
+      inOrder: settings.bubblePopInOrder,
+      maxNumber: settings.bubblePopMaxNumber,
       onPop: (String value) async {
         ref.read(hapticServiceProvider).heavyImpact();
         ref.read(bubblePopScoreProvider.notifier).state++;
@@ -54,6 +58,17 @@ class _BubblePopScreenState extends ConsumerState<BubblePopScreen> {
       onJiggle: () {
         ref.read(hapticServiceProvider).lightImpact();
         _audio.playSound('assets/audio/balloon_pop/water_drop.mp3');
+      },
+      onEscape: (String value) {
+        if (!mounted) return;
+        _audio.playSound('assets/audio/balloon_pop/bubble_escape.wav');
+        final token = ++_escapeToken;
+        setState(() => _escapedLabel = '💨 $value escaped!');
+        Future.delayed(const Duration(milliseconds: 900), () {
+          if (mounted && token == _escapeToken) {
+            setState(() => _escapedLabel = null);
+          }
+        });
       },
     );
 
@@ -75,6 +90,18 @@ class _BubblePopScreenState extends ConsumerState<BubblePopScreen> {
   Widget build(BuildContext context) {
     final score = ref.watch(bubblePopScoreProvider);
 
+    ref.listen<int>(bubblePopSettingsVersionProvider, (_, __) {
+      final settings = ref.read(settingsServiceProvider);
+      _game.updateSettings(
+        showLetters: settings.bubblePopShowLetters,
+        showNumbers: settings.bubblePopShowNumbers,
+        maxBubbles: settings.bubblePopMaxBubbles,
+        speedMultiplier: settings.bubblePopSpeed,
+        inOrder: settings.bubblePopInOrder,
+        maxNumber: settings.bubblePopMaxNumber,
+      );
+    });
+
     return Scaffold(
       body: Stack(
         children: [
@@ -95,47 +122,83 @@ class _BubblePopScreenState extends ConsumerState<BubblePopScreen> {
                   top: 0,
                   left: 0,
                   right: 0,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 24.0,
-                      vertical: 16.0,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        IconButton(
-                          icon: const Icon(
-                            Icons.home_rounded,
-                            size: 40,
-                            color: AppColors.titleText,
-                          ),
-                          onPressed: () => context.pop(),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 24.0,
+                          vertical: 16.0,
                         ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 20,
-                            vertical: 8,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.2),
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.3),
-                              width: 1,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            IconButton(
+                              icon: const Icon(
+                                Icons.home_rounded,
+                                size: 40,
+                                color: AppColors.titleText,
+                              ),
+                              onPressed: () => context.pop(),
                             ),
-                          ),
-                          child: PremiumAnimatedText(
-                            text: 'Score: $score',
-                            style: const TextStyle(
-                              fontSize: 28,
-                              fontWeight: FontWeight.w900,
-                              color: AppColors.titleText,
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 20,
+                                vertical: 8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.2),
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(
+                                  color: Colors.white.withValues(alpha: 0.3),
+                                  width: 1,
+                                ),
+                              ),
+                              child: PremiumAnimatedText(
+                                text: 'Score: $score',
+                                style: const TextStyle(
+                                  fontSize: 28,
+                                  fontWeight: FontWeight.w900,
+                                  color: AppColors.titleText,
+                                ),
+                                animationType: AnimationType.bobbing,
+                              ),
                             ),
-                            animationType: AnimationType.bobbing,
-                          ),
+                          ],
                         ),
-                      ],
-                    ),
+                      ),
+                      AnimatedOpacity(
+                        opacity: _escapedLabel != null ? 1.0 : 0.0,
+                        duration: const Duration(milliseconds: 200),
+                        child: _escapedLabel == null
+                            ? const SizedBox.shrink()
+                            : Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 6,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.softCoral.withValues(alpha: 0.9),
+                                  borderRadius: BorderRadius.circular(20),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withValues(alpha: 0.12),
+                                      blurRadius: 8,
+                                      offset: const Offset(0, 3),
+                                    ),
+                                  ],
+                                ),
+                                child: Text(
+                                  _escapedLabel!,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                      ),
+                    ],
                   ),
                 ),
               ],

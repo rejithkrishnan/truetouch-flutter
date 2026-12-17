@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../bubble_pop/providers/bubble_pop_provider.dart';
 import '../widgets/settings_shared_widgets.dart';
 
 class BubblePopSettingsScreen extends ConsumerStatefulWidget {
@@ -59,6 +60,7 @@ class _BubblePopSettingsScreenState extends ConsumerState<BubblePopSettingsScree
                   return;
                 }
                 await settings.setBubblePopShowLetters(val);
+                ref.read(bubblePopSettingsVersionProvider.notifier).state++;
                 setState(() {});
               },
             ),
@@ -68,7 +70,7 @@ class _BubblePopSettingsScreenState extends ConsumerState<BubblePopSettingsScree
             icon: Icons.numbers_rounded,
             iconColor: AppColors.nurseryPalette[2],
             title: 'Show Numbers',
-            subtitle: '1-10 digits in bubbles',
+            subtitle: '1-${settings.bubblePopMaxNumber} numbers in bubbles',
             trailing: Switch(
               value: settings.bubblePopShowNumbers,
               activeColor: AppColors.nurseryPalette[2],
@@ -81,6 +83,55 @@ class _BubblePopSettingsScreenState extends ConsumerState<BubblePopSettingsScree
                   return;
                 }
                 await settings.setBubblePopShowNumbers(val);
+                ref.read(bubblePopSettingsVersionProvider.notifier).state++;
+                setState(() {});
+              },
+            ),
+          ),
+
+          if (settings.bubblePopShowNumbers)
+            SettingsTile(
+              icon: Icons.format_list_numbered_rounded,
+              iconColor: AppColors.nurseryPalette[2],
+              title: 'Max Number',
+              subtitle: 'Show numbers from 1 up to ${settings.bubblePopMaxNumber}',
+              trailing: DropdownButton<int>(
+                value: const [5, 10, 15, 20, 30, 50, 100].contains(settings.bubblePopMaxNumber)
+                    ? settings.bubblePopMaxNumber
+                    : 10,
+                underline: const SizedBox.shrink(),
+                items: const [
+                  DropdownMenuItem(value: 5, child: Text('Up to 5')),
+                  DropdownMenuItem(value: 10, child: Text('Up to 10')),
+                  DropdownMenuItem(value: 15, child: Text('Up to 15')),
+                  DropdownMenuItem(value: 20, child: Text('Up to 20')),
+                  DropdownMenuItem(value: 30, child: Text('Up to 30')),
+                  DropdownMenuItem(value: 50, child: Text('Up to 50')),
+                  DropdownMenuItem(value: 100, child: Text('Up to 100')),
+                ],
+                onChanged: (val) async {
+                  if (val != null) {
+                    await settings.setBubblePopMaxNumber(val);
+                    ref.read(bubblePopSettingsVersionProvider.notifier).state++;
+                    setState(() {});
+                  }
+                },
+              ),
+            ),
+
+          SettingsTile(
+            icon: Icons.sort_by_alpha_rounded,
+            iconColor: AppColors.nurseryPalette[0],
+            title: 'Spawn in Order',
+            subtitle: settings.bubblePopInOrder
+                ? 'Alphabetical (A–Z) & ascending (1–${settings.bubblePopMaxNumber})'
+                : 'Random order',
+            trailing: Switch(
+              value: settings.bubblePopInOrder,
+              activeThumbColor: AppColors.nurseryPalette[0],
+              onChanged: (val) async {
+                await settings.setBubblePopInOrder(val);
+                ref.read(bubblePopSettingsVersionProvider.notifier).state++;
                 setState(() {});
               },
             ),
@@ -104,6 +155,7 @@ class _BubblePopSettingsScreenState extends ConsumerState<BubblePopSettingsScree
               onChanged: (val) async {
                 if (val != null) {
                   await settings.setBubblePopMaxBubbles(val);
+                  ref.read(bubblePopSettingsVersionProvider.notifier).state++;
                   setState(() {});
                 }
               },
@@ -149,7 +201,10 @@ class _BubblePopSettingsScreenState extends ConsumerState<BubblePopSettingsScree
                       ? 'Slow' 
                       : (_speed == 1.0 ? 'Normal' : 'Fast'),
                   onChanged: (val) => setState(() => _speed = val),
-                  onChangeEnd: (val) => settings.setBubblePopSpeed(val),
+                  onChangeEnd: (val) async {
+                    await settings.setBubblePopSpeed(val);
+                    ref.read(bubblePopSettingsVersionProvider.notifier).state++;
+                  },
                 ),
               ],
             ),
