@@ -4,14 +4,15 @@ import 'settings_service.dart';
 import 'voice_engine.dart';
 
 /// Which screen's BGM should be playing
-enum BgmTrack { home, boardBook, soundMatch, bubblePop, none }
+enum BgmTrack { home, boardBook, soundMatch, bubblePop, starrySky, none }
 
 class AudioService {
   final SettingsService _settings;
   final VoiceEngine? _voiceEngine;
 
-  // Single BGM player — we stop/start between screens instead of cross-fading
+  // Single BGM player + optional ambient layer player
   final AudioPlayer _bgmPlayer = AudioPlayer();
+  final AudioPlayer _ambientPlayer = AudioPlayer();
 
   // SFX players
   final AudioPlayer _voicePlayer = AudioPlayer();
@@ -24,9 +25,16 @@ class AudioService {
   bool _pausedByLifecycle = false;
   int _fadeToken = 0;
 
-  // Fade parameters (Sound Match BGM is scaled to 10% so target sound cues stay clear)
-  double get _trackScale => _currentTrack == BgmTrack.soundMatch ? 0.1 : 1.0;
+  // Fade parameters (Sound Match BGM is scaled to 10%, Starry Sky to 40%)
+  double get _trackScale => switch (_currentTrack) {
+        BgmTrack.soundMatch => 0.1,
+        BgmTrack.starrySky => 0.4,
+        _ => 1.0,
+      };
   double get _maxBgmVolume => _settings.musicVolume * _trackScale;
+  double get _ambientScale =>
+      _trackAmbientAssets.containsKey(_currentTrack) ? 0.35 : 0.0;
+  double get _maxAmbientVolume => _settings.musicVolume * _ambientScale;
   static const Duration _fadeDuration = Duration(milliseconds: 800);
   static const int _fadeSteps = 20;
 
@@ -35,6 +43,11 @@ class AudioService {
     BgmTrack.boardBook: 'assets/audio/boardbook_bgm.mp3',
     BgmTrack.soundMatch: 'assets/audio/sound_match_bgm.mp3',
     BgmTrack.bubblePop: 'assets/audio/home_bgm.mp3', // Reusing home bgm if no specific bubble pop bgm is provided
+    BgmTrack.starrySky: 'assets/audio/starry_sky/night_ambience.mp3',
+  };
+
+  static const Map<BgmTrack, String> _trackAmbientAssets = {
+    BgmTrack.starrySky: 'assets/audio/starry_sky/night_ambient_sfx.mp3',
   };
 
   AudioService(this._settings, [this._voiceEngine]) {
@@ -46,6 +59,8 @@ class AudioService {
     await Future.delayed(const Duration(milliseconds: 400));
     await _bgmPlayer.setLoopMode(LoopMode.all);
     await _bgmPlayer.setVolume(0);
+    await _ambientPlayer.setLoopMode(LoopMode.all);
+    await _ambientPlayer.setVolume(0);
     _initialized = true;
   }
 
@@ -63,6 +78,7 @@ class AudioService {
     if (_isInBackground) {
       _fadeToken++;
       await _bgmPlayer.stop();
+      await _ambientPlayer.stop();
       _pausedByLifecycle = track != BgmTrack.none && _settings.isMusicEnabled;
       return;
     }
@@ -74,14 +90,22 @@ class AudioService {
     if (track == BgmTrack.none) return;
 
     final asset = _trackAssets[track]!;
+    final ambientAsset = _trackAmbientAssets[track];
     try {
       await _bgmPlayer.setAsset(asset);
+      if (ambientAsset != null) {
+        await _ambientPlayer.setAsset(ambientAsset);
+      }
       if (_isInBackground) {
         _pausedByLifecycle = _settings.isMusicEnabled;
         return;
       }
       await _bgmPlayer.seek(Duration.zero);
       _bgmPlayer.play(); // fire-and-forget loop
+      if (ambientAsset != null) {
+        await _ambientPlayer.seek(Duration.zero);
+        _ambientPlayer.play(); // fire-and-forget loop
+      }
       await _fadeIn();
     } catch (_) {
       // Asset missing — ignore silently
@@ -103,6 +127,7 @@ class AudioService {
       if (_isInBackground) {
         _fadeToken++;
         _bgmPlayer.stop();
+        _ambientPlayer.stop();
       } else {
         _fadeOut(); // graceful fade out
       }
@@ -121,6 +146,9 @@ class AudioService {
     if (_currentTrack != BgmTrack.none && _settings.isMusicEnabled) {
       _pausedByLifecycle = true;
       await _bgmPlayer.pause();
+      if (_ambientPlayer.playing) {
+        await _ambientPlayer.pause();
+      }
     }
   }
 
@@ -143,6 +171,11 @@ class AudioService {
 
     await _bgmPlayer.setVolume(0);
     _bgmPlayer.play(); // fire-and-forget loop
+    if (_trackAmbientAssets.containsKey(_currentTrack) &&
+        _ambientPlayer.processingState != ProcessingState.idle) {
+      await _ambientPlayer.setVolume(0);
+      _ambientPlayer.play();
+    }
     await _fadeIn();
   }
 
@@ -150,6 +183,9 @@ class AudioService {
   void updateBgmVolume(double volume) {
     if (_bgmPlayer.playing) {
       _bgmPlayer.setVolume((volume * _trackScale).clamp(0.0, 1.0));
+    }
+    if (_ambientPlayer.playing) {
+      _ambientPlayer.setVolume((volume * _ambientScale).clamp(0.0, 1.0));
     }
   }
 
@@ -228,8 +264,26 @@ class AudioService {
     }
   }
 
+  /// Plays a random soothing pentatonic chime for Starry Sky taps.
+  Future<void> playRandomChimeSound() async {
+    if (!_settings.isSoundEnabled) return;
+    try {
+      final int randIndex = DateTime.now().millisecondsSinceEpoch % 5 + 1;
+      final String assetPath = 'assets/audio/starry_sky/chime$randIndex.wav';
+      final vol = (_settings.voiceVolume * 0.75).clamp(0.0, 1.0);
+      await _soundPlayer.setVolume(vol);
+      await _soundPlayer.setAsset(assetPath);
+      await _soundPlayer.seek(Duration.zero);
+      await _soundPlayer.play();
+      try {
+        await _awaitPlayback(_soundPlayer);
+      } catch (_) {}
+    } catch (_) {}
+  }
+
   void dispose() {
     _bgmPlayer.dispose();
+    _ambientPlayer.dispose();
     _voicePlayer.dispose();
     _soundPlayer.dispose();
   }
@@ -239,8 +293,10 @@ class AudioService {
   Future<void> _fadeOut() async {
     final token = ++_fadeToken;
     final startVol = _bgmPlayer.volume;
-    if (startVol <= 0) {
+    final startAmbientVol = _ambientPlayer.volume;
+    if (startVol <= 0 && startAmbientVol <= 0) {
       await _bgmPlayer.stop();
+      await _ambientPlayer.stop();
       return;
     }
     final stepMs = _fadeDuration.inMilliseconds ~/ _fadeSteps;
@@ -248,19 +304,27 @@ class AudioService {
       await Future.delayed(Duration(milliseconds: stepMs));
       if (token != _fadeToken) return;
       await _bgmPlayer.setVolume((startVol * i / _fadeSteps).clamp(0, 1.0));
+      if (startAmbientVol > 0) {
+        await _ambientPlayer.setVolume((startAmbientVol * i / _fadeSteps).clamp(0, 1.0));
+      }
     }
     if (token != _fadeToken) return;
     await _bgmPlayer.stop();
+    await _ambientPlayer.stop();
   }
 
   Future<void> _fadeIn() async {
     final token = ++_fadeToken;
     final targetVol = _maxBgmVolume;
+    final targetAmbientVol = _maxAmbientVolume;
     final stepMs = _fadeDuration.inMilliseconds ~/ _fadeSteps;
     for (int i = 1; i <= _fadeSteps; i++) {
       await Future.delayed(Duration(milliseconds: stepMs));
       if (token != _fadeToken) return;
       await _bgmPlayer.setVolume((targetVol * i / _fadeSteps).clamp(0, 1.0));
+      if (targetAmbientVol > 0) {
+        await _ambientPlayer.setVolume((targetAmbientVol * i / _fadeSteps).clamp(0, 1.0));
+      }
     }
   }
 

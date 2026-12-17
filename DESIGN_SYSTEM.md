@@ -218,6 +218,12 @@ We follow a strict sequence to build sensory understanding:
         -   When enabled, flips cards across all enabled categories randomly (e.g. Dog -> Apple -> Drum -> Moon) rather than grouping cards category-by-category.
         -   When disabled, preserves traditional categorical progression.
 
+### **Starry Sky (Shapes & Colors)**
+-   **Continuous-Tap Flame Module (`lib/features/starry_sky/`)**: Endless scrolling 3-layer parallax fantasy farmland horizon (with silhouette barn, spinning windmill, glowing farmhouse windows, and rising Golden Sunbeam fireflies) beneath a deep twilight sky with a glowing Crescent Moon, twinkling starfield, and shooting stars.
+-   **2D Flame Physics**: Elastic shape-to-shape `CircleHitbox` collisions, radial tap shockwave ripples pushing nearby shapes, organic breeze/buoyancy/damping, dual-layer constellation starburst particles, and empty-sky stardust ripples.
+-   **Audio & 16-Language TTS**: 5 C-major pentatonic music-box chimes (`assets/audio/starry_sky/chime1.wav`–`chime5.wav`) paired with localized **Color + Shape** speech (`LocalizationService.shapeLabel`).
+-   **Settings (`StarrySkySettingsScreen`)**: Speak Color + Shape toggle, Spawn in Order vs Random toggle, Max Shapes (`3/5/8`), and Drift Speed (`0.5×–1.5×`).
+
 ### **Sound Match**
 -   **Core Gameplay**: A grid matching game where children identify objects based on their sounds.
 -   **Difficulty Scaling**:

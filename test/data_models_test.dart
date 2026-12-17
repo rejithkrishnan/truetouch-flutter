@@ -62,6 +62,10 @@ void main() {
       expect(loc.itemName('lion', 'Lion', 'zh'), '狮子');
       expect(loc.itemName('lion', 'Lion', 'ja'), 'ライオン');
       expect(loc.categoryName('wild_animals', 'Wild Animals', 'fr'), 'Animaux Sauvages');
+      expect(loc.shapeLabel('yellow', 'Yellow', 'star', 'Star', 'en'), 'Yellow Star');
+      expect(loc.shapeLabel('yellow', 'Yellow', 'star', 'Star', 'es'), 'Amarillo Estrella');
+      expect(loc.shapeLabel('blue', 'Blue', 'circle', 'Circle', 'hi'), 'नीला गोला');
+      expect(loc.shapeLabel('mint', 'Green', 'heart', 'Heart', 'ja', includeColor: false), 'ハート');
       expect(
         loc.phrase('congrats_learned', 'de', params: {'item': 'Löwe'}),
         'Herzlichen Glückwunsch! Du hast Löwe gelernt!',

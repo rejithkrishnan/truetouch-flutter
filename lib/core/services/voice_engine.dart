@@ -145,17 +145,26 @@ class VoiceEngine {
     }
   }
 
-  Future<void> speak(String text, {double? pitch, double? rate}) async {
+  Future<void> speak(
+    String text, {
+    double? pitch,
+    double? rate,
+    double? volume,
+  }) async {
     if (!_isInitialized) await _init();
     await _tts.stop();
 
-    if (pitch != null) await _tts.setPitch(pitch);
-    if (rate != null) await _tts.setSpeechRate(rate);
+    try {
+      if (volume != null) await _tts.setVolume(volume.clamp(0.0, 1.0));
+      if (pitch != null) await _tts.setPitch(pitch);
+      if (rate != null) await _tts.setSpeechRate(rate);
 
-    await _tts.speak(text);
-
-    if (pitch != null) await _tts.setPitch(1.0);
-    if (rate != null) await _tts.setSpeechRate(_defaultSpeechRate);
+      await _tts.speak(text);
+    } finally {
+      if (volume != null) await _tts.setVolume(1.0);
+      if (pitch != null) await _tts.setPitch(1.0);
+      if (rate != null) await _tts.setSpeechRate(_defaultSpeechRate);
+    }
   }
 
   Future<void> stop() async {

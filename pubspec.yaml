@@ -81,6 +81,9 @@ flutter:
     - assets/modules/bubble_pop/
     - assets/modules/bubble_pop/icon.png
     - assets/audio/balloon_pop/
+    - assets/modules/starry_sky/
+    - assets/modules/starry_sky/icon.png
+    - assets/audio/starry_sky/
 
   fonts:
     - family: Quicksand

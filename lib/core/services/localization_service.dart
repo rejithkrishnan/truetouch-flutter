@@ -44,6 +44,8 @@ class LocalizationService {
   Map<String, Map<String, String>> _items = {};
   Map<String, Map<String, String>> _categories = {};
   Map<String, Map<String, String>> _phrases = {};
+  Map<String, Map<String, String>> _shapes = {};
+  Map<String, Map<String, String>> _colors = {};
 
   /// Loads curated offline translations from `assets/data/translations.json`.
   Future<void> load() async {
@@ -61,6 +63,8 @@ class LocalizationService {
       _items = _parseSection(decoded['items']);
       _categories = _parseSection(decoded['categories']);
       _phrases = _parseSection(decoded['phrases']);
+      _shapes = _parseSection(decoded['shapes']);
+      _colors = _parseSection(decoded['colors']);
       _loaded = true;
     } catch (_) {
       // Falls back safely to default English labels (e.g. in minimal widget tests).
@@ -110,5 +114,30 @@ class LocalizationService {
       text = text.replaceAll('{$k}', v);
     });
     return text;
+  }
+
+  /// Returns a localized shape name, falling back to [fallback].
+  String shapeName(String shapeKey, String fallback, String langCode) {
+    return _shapes[shapeKey]?[langCode] ?? _shapes[shapeKey]?['en'] ?? fallback;
+  }
+
+  /// Returns a localized color name, falling back to [fallback].
+  String colorName(String colorKey, String fallback, String langCode) {
+    return _colors[colorKey]?[langCode] ?? _colors[colorKey]?['en'] ?? fallback;
+  }
+
+  /// Returns localized "Color Shape" (or just "Shape" if [includeColor] is false).
+  String shapeLabel(
+    String colorKey,
+    String colorFallback,
+    String shapeKey,
+    String shapeFallback,
+    String langCode, {
+    bool includeColor = true,
+  }) {
+    final shape = shapeName(shapeKey, shapeFallback, langCode);
+    if (!includeColor) return shape;
+    final color = colorName(colorKey, colorFallback, langCode);
+    return '$color $shape';
   }
 }

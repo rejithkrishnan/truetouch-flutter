@@ -10,7 +10,9 @@ import '../../features/parent_menu/parent_menu_screen.dart';
 import '../../features/parent_menu/screens/board_book_settings_screen.dart';
 import '../../features/parent_menu/screens/sound_match_settings_screen.dart';
 import '../../features/parent_menu/screens/bubble_pop_settings_screen.dart';
+import '../../features/parent_menu/screens/starry_sky_settings_screen.dart';
 import '../../features/bubble_pop/bubble_pop_screen.dart';
+import '../../features/starry_sky/starry_sky_screen.dart';
 import '../../shared/widgets/parental_gate.dart';
 
 // ---------- Route names -------------------------------------------------------
@@ -20,6 +22,7 @@ abstract final class AppRoutes {
   static const boardBook = '/board-book';
   static const soundMatch = '/sound-match';
   static const bubblePop = '/bubble-pop';
+  static const starrySky = '/starry-sky';
   // Parent menu is shown as a dialog/overlay, not a route
 }
 
@@ -51,6 +54,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 AppRoutes.boardBook => const BoardBookSettingsScreen(),
                 AppRoutes.soundMatch => const SoundMatchSettingsScreen(),
                 AppRoutes.bubblePop => const BubblePopSettingsScreen(),
+                AppRoutes.starrySky => const StarrySkySettingsScreen(),
                 _ => const ParentMenuDialog(),
               };
               Navigator.of(context).push(
@@ -97,6 +101,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             pageBuilder: (context, state) => _FadePage(
               key: state.pageKey,
               child: const BubblePopScreen(),
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.starrySky,
+            pageBuilder: (context, state) => _FadePage(
+              key: state.pageKey,
+              child: const StarrySkyScreen(),
             ),
           ),
         ],

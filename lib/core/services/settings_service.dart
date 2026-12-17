@@ -33,6 +33,12 @@ class SettingsService {
   static const _keyBubblePopInOrder = 'bubble_pop_in_order';
   static const _keyBubblePopMaxNumber = 'bubble_pop_max_number';
 
+  // -- Starry Sky Settings --
+  static const _keyStarrySkyMaxShapes = 'starry_sky_max_shapes';
+  static const _keyStarrySkySpeed = 'starry_sky_speed';
+  static const _keyStarrySkyInOrder = 'starry_sky_in_order';
+  static const _keyStarrySkySpeakColor = 'starry_sky_speak_color';
+
   bool get isSoundEnabled => _prefs.getBool(_keySound) ?? true;
   Future<bool> setSoundEnabled(bool value) => _prefs.setBool(_keySound, value);
 
@@ -97,6 +103,20 @@ class SettingsService {
 
   int get bubblePopMaxNumber => _prefs.getInt(_keyBubblePopMaxNumber) ?? 10;
   Future<bool> setBubblePopMaxNumber(int value) => _prefs.setInt(_keyBubblePopMaxNumber, value);
+
+  // -- Starry Sky Features --
+
+  int get starrySkyMaxShapes => _prefs.getInt(_keyStarrySkyMaxShapes) ?? 5;
+  Future<bool> setStarrySkyMaxShapes(int value) => _prefs.setInt(_keyStarrySkyMaxShapes, value);
+
+  double get starrySkySpeed => _prefs.getDouble(_keyStarrySkySpeed) ?? 1.0;
+  Future<bool> setStarrySkySpeed(double value) => _prefs.setDouble(_keyStarrySkySpeed, value);
+
+  bool get starrySkyInOrder => _prefs.getBool(_keyStarrySkyInOrder) ?? false;
+  Future<bool> setStarrySkyInOrder(bool value) => _prefs.setBool(_keyStarrySkyInOrder, value);
+
+  bool get starrySkySpeakColor => _prefs.getBool(_keyStarrySkySpeakColor) ?? true;
+  Future<bool> setStarrySkySpeakColor(bool value) => _prefs.setBool(_keyStarrySkySpeakColor, value);
 
   // -- Board Book Object Randomization --
 

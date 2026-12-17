@@ -23,6 +23,14 @@
       "route": "/bubble-pop",
       "dataPath": "",
       "enabled": true
+    },
+    {
+      "id": "starry_sky",
+      "name": "Starry Sky",
+      "icon": "assets/modules/starry_sky/icon.png",
+      "route": "/starry-sky",
+      "dataPath": "",
+      "enabled": true
     }
   ]
 }

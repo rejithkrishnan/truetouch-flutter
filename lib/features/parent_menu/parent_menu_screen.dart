@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 import 'screens/board_book_settings_screen.dart';
 import 'screens/bubble_pop_settings_screen.dart';
 import 'screens/sound_match_settings_screen.dart';
+import 'screens/starry_sky_settings_screen.dart';
 import 'screens/content_manager_screen.dart';
 import 'widgets/settings_shared_widgets.dart';
 
@@ -252,6 +253,18 @@ class _ParentMenuHubState extends ConsumerState<_ParentMenuHub> {
                 () => Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (_) => const BubblePopSettingsScreen(),
+                  ),
+                ),
+          ),
+          SettingsTile(
+            icon: Icons.auto_awesome_rounded,
+            iconColor: AppColors.softLavender,
+            title: 'Starry Sky Settings',
+            subtitle: 'Customize shapes, colors, and drift speed',
+            onTap:
+                () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const StarrySkySettingsScreen(),
                   ),
                 ),
           ),
