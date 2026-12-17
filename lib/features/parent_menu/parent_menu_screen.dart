@@ -9,6 +9,8 @@ import 'screens/board_book_settings_screen.dart';
 import 'screens/bubble_pop_settings_screen.dart';
 import 'screens/sound_match_settings_screen.dart';
 import 'screens/starry_sky_settings_screen.dart';
+import 'screens/musical_raindrops_settings_screen.dart';
+import 'screens/baby_piano_settings_screen.dart';
 import 'screens/content_manager_screen.dart';
 import 'widgets/settings_shared_widgets.dart';
 
@@ -265,6 +267,30 @@ class _ParentMenuHubState extends ConsumerState<_ParentMenuHub> {
                 () => Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (_) => const StarrySkySettingsScreen(),
+                  ),
+                ),
+          ),
+          SettingsTile(
+            icon: Icons.water_drop_rounded,
+            iconColor: AppColors.softSky,
+            title: 'Musical Raindrops Settings',
+            subtitle: 'Customize voice mode, density, and rain sound',
+            onTap:
+                () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const MusicalRaindropsSettingsScreen(),
+                  ),
+                ),
+          ),
+          SettingsTile(
+            icon: Icons.piano_rounded,
+            iconColor: AppColors.softCoral,
+            title: 'Baby Piano Settings',
+            subtitle: 'Customize scale, key labels, and instrument mode',
+            onTap:
+                () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const BabyPianoSettingsScreen(),
                   ),
                 ),
           ),

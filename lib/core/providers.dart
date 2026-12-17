@@ -6,6 +6,7 @@ import '../data/repositories/module_repository.dart';
 import '../data/repositories/content_repository.dart';
 import 'services/settings_service.dart';
 import 'services/audio_service.dart';
+import 'services/polyphonic_audio_pool.dart';
 import 'services/haptic_service.dart';
 import 'services/progress_service.dart';
 import 'services/screen_time_service.dart';
@@ -37,6 +38,13 @@ final audioServiceProvider = Provider<AudioService>((ref) {
   final service = AudioService(settings, voiceEngine);
   ref.onDispose(() => service.dispose());
   return service;
+});
+
+final polyphonicAudioPoolProvider = Provider<PolyphonicAudioPool>((ref) {
+  final settings = ref.watch(settingsServiceProvider);
+  final pool = PolyphonicAudioPool(settings);
+  ref.onDispose(() => pool.dispose());
+  return pool;
 });
 
 final hapticServiceProvider = Provider((ref) {

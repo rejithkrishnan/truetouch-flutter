@@ -84,6 +84,14 @@ flutter:
     - assets/modules/starry_sky/
     - assets/modules/starry_sky/icon.png
     - assets/audio/starry_sky/
+    - assets/modules/musical_raindrops/
+    - assets/modules/musical_raindrops/icon.png
+    - assets/audio/musical_raindrops/
+    - assets/modules/baby_piano/
+    - assets/modules/baby_piano/icon.png
+    - assets/audio/baby_piano/
+    - assets/audio/baby_piano/piano/
+    - assets/audio/baby_piano/xylophone/
 
   fonts:
     - family: Quicksand

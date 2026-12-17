@@ -4,7 +4,16 @@ import 'settings_service.dart';
 import 'voice_engine.dart';
 
 /// Which screen's BGM should be playing
-enum BgmTrack { home, boardBook, soundMatch, bubblePop, starrySky, none }
+enum BgmTrack {
+  home,
+  boardBook,
+  soundMatch,
+  bubblePop,
+  starrySky,
+  musicalRaindrops,
+  babyPiano,
+  none,
+}
 
 class AudioService {
   final SettingsService _settings;
@@ -29,11 +38,16 @@ class AudioService {
   double get _trackScale => switch (_currentTrack) {
         BgmTrack.soundMatch => 0.1,
         BgmTrack.starrySky => 0.4,
+        BgmTrack.musicalRaindrops => 0.65,
+        BgmTrack.babyPiano => 0.0,
         _ => 1.0,
       };
   double get _maxBgmVolume => _settings.musicVolume * _trackScale;
-  double get _ambientScale =>
-      _trackAmbientAssets.containsKey(_currentTrack) ? 0.85 : 0.0;
+  double get _ambientScale => switch (_currentTrack) {
+        BgmTrack.starrySky => 0.85,
+        BgmTrack.musicalRaindrops => 0.15,
+        _ => 0.0,
+      };
   double get _maxAmbientVolume => _settings.musicVolume * _ambientScale;
   static const Duration _fadeDuration = Duration(milliseconds: 800);
   static const int _fadeSteps = 20;
@@ -44,10 +58,12 @@ class AudioService {
     BgmTrack.soundMatch: 'assets/audio/sound_match_bgm.mp3',
     BgmTrack.bubblePop: 'assets/audio/home_bgm.mp3', // Reusing home bgm if no specific bubble pop bgm is provided
     BgmTrack.starrySky: 'assets/audio/starry_sky/night_ambience.mp3',
+    BgmTrack.musicalRaindrops: 'assets/audio/musical_raindrops/rain_piano_bgm.mp3',
   };
 
   static const Map<BgmTrack, String> _trackAmbientAssets = {
     BgmTrack.starrySky: 'assets/audio/starry_sky/night_ambient_sfx.mp3',
+    BgmTrack.musicalRaindrops: 'assets/audio/musical_raindrops/soft_rain_ambience.wav',
   };
 
   AudioService(this._settings, [this._voiceEngine]) {

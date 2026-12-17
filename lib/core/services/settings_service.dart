@@ -39,6 +39,18 @@ class SettingsService {
   static const _keyStarrySkyInOrder = 'starry_sky_in_order';
   static const _keyStarrySkySpeakColor = 'starry_sky_speak_color';
 
+  // -- Musical Raindrops Settings --
+  static const _keyRaindropsVoiceMode = 'raindrops_voice_mode'; // 'music' | 'color' | 'count'
+  static const _keyRaindropsMaxDrops = 'raindrops_max_drops';
+  static const _keyRaindropsSpeed = 'raindrops_speed';
+  static const _keyRaindropsAmbientRain = 'raindrops_ambient_rain';
+
+  // -- Baby Piano Settings --
+  static const _keyBabyPianoPentatonic = 'baby_piano_pentatonic';
+  static const _keyBabyPianoShowLabels = 'baby_piano_show_labels';
+  static const _keyBabyPianoSpeakAnimals = 'baby_piano_speak_animals';
+  static const _keyBabyPianoDefaultMode = 'baby_piano_default_mode'; // 'piano' | 'xylophone' | 'animals'
+
   bool get isSoundEnabled => _prefs.getBool(_keySound) ?? true;
   Future<bool> setSoundEnabled(bool value) => _prefs.setBool(_keySound, value);
 
@@ -117,6 +129,34 @@ class SettingsService {
 
   bool get starrySkySpeakColor => _prefs.getBool(_keyStarrySkySpeakColor) ?? false;
   Future<bool> setStarrySkySpeakColor(bool value) => _prefs.setBool(_keyStarrySkySpeakColor, value);
+
+  // -- Musical Raindrops Features --
+
+  String get raindropsVoiceMode => _prefs.getString(_keyRaindropsVoiceMode) ?? 'music';
+  Future<bool> setRaindropsVoiceMode(String value) => _prefs.setString(_keyRaindropsVoiceMode, value);
+
+  int get raindropsMaxDrops => _prefs.getInt(_keyRaindropsMaxDrops) ?? 6;
+  Future<bool> setRaindropsMaxDrops(int value) => _prefs.setInt(_keyRaindropsMaxDrops, value);
+
+  double get raindropsSpeed => _prefs.getDouble(_keyRaindropsSpeed) ?? 1.0;
+  Future<bool> setRaindropsSpeed(double value) => _prefs.setDouble(_keyRaindropsSpeed, value);
+
+  bool get raindropsAmbientRain => _prefs.getBool(_keyRaindropsAmbientRain) ?? true;
+  Future<bool> setRaindropsAmbientRain(bool value) => _prefs.setBool(_keyRaindropsAmbientRain, value);
+
+  // -- Baby Piano Features --
+
+  bool get babyPianoPentatonic => _prefs.getBool(_keyBabyPianoPentatonic) ?? true;
+  Future<bool> setBabyPianoPentatonic(bool value) => _prefs.setBool(_keyBabyPianoPentatonic, value);
+
+  bool get babyPianoShowLabels => _prefs.getBool(_keyBabyPianoShowLabels) ?? false;
+  Future<bool> setBabyPianoShowLabels(bool value) => _prefs.setBool(_keyBabyPianoShowLabels, value);
+
+  bool get babyPianoSpeakAnimals => _prefs.getBool(_keyBabyPianoSpeakAnimals) ?? true;
+  Future<bool> setBabyPianoSpeakAnimals(bool value) => _prefs.setBool(_keyBabyPianoSpeakAnimals, value);
+
+  String get babyPianoDefaultMode => _prefs.getString(_keyBabyPianoDefaultMode) ?? 'piano';
+  Future<bool> setBabyPianoDefaultMode(String value) => _prefs.setString(_keyBabyPianoDefaultMode, value);
 
   // -- Board Book Object Randomization --
 

@@ -78,6 +78,12 @@ All game providers (Sound Match, future modules) MUST use `AsyncNotifierProvider
 -   **Standard Radius**: `24px` for cards, `14px` for settings tiles.
 -   **Secondary Radius**: `32px` for large home sections.
 
+### Module Icon Theme Standard (Tactile Quiet-Book Series)
+All Home Hub module icons (`assets/modules/<module_id>/icon.{png,webp}`) MUST share a cohesive **hand-held knitted cloth quiet-book** aesthetic:
+-   **Fixed Structure & Framing**: Top-down photo of a hand on the bottom-left holding a puffy, slightly tilted square ribbed/knitted fabric baby book over a blurred chunky-knit pastel blue and peach nursery rug with soft wooden blocks in the background.
+-   **Cover Title**: Puffy, rounded stitched-felt lettering across the top of the cover.
+-   **Allowed Variations**: Each module customizes its **knitted cover color** (`Board Book`/`Sound Match`: warm cream; `Bubble Burst`: sage mint; `Starry Sky`: twilight indigo; `Musical Raindrops`: misty sky-blue; `Baby Piano`: pastel peach) and **sewn-on tactile charms** (plush, felt, wood, or glass/resin).
+
 ---
 
 ## ✨ 5. Standardized Interactive Atoms
@@ -223,6 +229,18 @@ We follow a strict sequence to build sensory understanding:
 -   **2D Flame Physics**: Elastic shape-to-shape `CircleHitbox` collisions, radial tap shockwave ripples pushing nearby shapes, organic breeze/buoyancy/damping, dual-layer constellation starburst particles, and empty-sky stardust ripples.
 -   **Audio & 16-Language TTS**: 5 C-major pentatonic music-box chimes (`assets/audio/starry_sky/chime1.wav`–`chime5.wav`) paired with localized **Color + Shape** speech (`LocalizationService.shapeLabel`).
 -   **Settings (`StarrySkySettingsScreen`)**: Speak Color + Shape toggle, Spawn in Order vs Random toggle, Max Shapes (`3/5/8`), and Drift Speed (`0.5×–1.5×`).
+
+### **Musical Raindrops (Pentatonic Rhythm) — TT-13**
+-   **Continuous-Tap Flame Module (`lib/features/musical_raindrops/`)**: Soothing rainy-day nursery window / pastel pond scene with 2-layer parallax clouds, gentle diagonal rain streaks, and a **1D Spring-Mass Wave Pond** (`SpringPondComponent`) with floating lily pads that tilt with local wave slopes.
+-   **2D Flame Physics & PBR Optics**: `HasCollisionDetection` with elastic drop-to-drop collisions, sinusoidal breeze sway, velocity squash-and-stretch, PBR-inspired Bezier teardrop rendering (radial subsurface gradient, Fresnel specular crescent, internal caustic glow), crown splash particles, and zero-failure pond plops.
+-   **Audio (`PolyphonicAudioPool`)**: 8-voice `just_audio` ring-buffer pool (`polyphonicAudioPoolProvider`) playing C-major pentatonic notes (`C4, D4, E4, G4, A4, C5`) mapped to Nursery Palette colors, plus optional `soft_rain_ambience.wav` BGM (`_trackScale: 0.25`) and debounced Color / Count TTS.
+-   **Settings (`MusicalRaindropsSettingsScreen`)**: Voice Feedback Mode (`Music Only` | `Speak Colors` | `Count 1–10`), Raindrop Density (`4 / 6 / 8`), Fall Speed (`0.5×–1.5×`), and Ambient Rain Sound toggle.
+
+### **Baby Piano / Sound Board — TT-7**
+-   **Multi-Touch Flame Module (`lib/features/baby_piano/`)**: Warm sunlit Splash Cream (`#F1D7C0`) stage with floating dust motes, an upper 2D physics performance stage (`BouncingCharacterComponent`), and an 8-key chunky Nursery Palette keyboard (`PianoKeyboardComponent`).
+-   **Spring-Damper Keys & PBR Shading**: Critically-damped spring press physics (`PianoKeyComponent`), 24px rounded corners, top beveled rim highlight, satin sheen (plus wood-grain & vibrating brass pins in Xylophone mode), compressing AO shadow, and additive emissive bloom (`BlendMode.plus`).
+-   **Multi-Touch & Glissando**: Per-pointer tracking (`Map<int, int>`) for simultaneous chords and finger-slide glissando across **Piano**, **Xylophone**, and **Animal Orchestra** modes (reusing Board Book animal sounds).
+-   **Settings (`BabyPianoSettingsScreen`)**: Scale Mode (`Pentatonic (Recommended)` vs `Full C-Major`), Show Note Labels toggle, Speak Animal Names toggle, and Default Instrument Mode.
 
 ### **Sound Match**
 -   **Core Gameplay**: A grid matching game where children identify objects based on their sounds.

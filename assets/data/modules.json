@@ -31,6 +31,22 @@
       "route": "/starry-sky",
       "dataPath": "",
       "enabled": true
+    },
+    {
+      "id": "musical_raindrops",
+      "name": "Musical Raindrops",
+      "icon": "assets/modules/musical_raindrops/icon.png",
+      "route": "/musical-raindrops",
+      "dataPath": "",
+      "enabled": true
+    },
+    {
+      "id": "baby_piano",
+      "name": "Baby Piano",
+      "icon": "assets/modules/baby_piano/icon.png",
+      "route": "/baby-piano",
+      "dataPath": "",
+      "enabled": true
     }
   ]
 }

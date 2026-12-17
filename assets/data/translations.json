@@ -223,6 +223,42 @@
       "ru": "Нажимай на фигурки!",
       "id": "Sentuh bentuk yang bersinar!",
       "ja": "きらきらのかたちにタッチ！"
+    },
+    "musical_raindrops_intro": {
+      "en": "Tap the raindrops to play music!",
+      "es": "¡Toca las gotas de lluvia para hacer música!",
+      "fr": "Touche les gouttes de pluie pour jouer de la musique !",
+      "de": "Tippe auf die Regentropfen für Musik!",
+      "hi": "संगीत बजाने के लिए बारिश की बूंदों को छुओ!",
+      "ml": "സംഗീതം കേൾക്കാൻ മഴത്തുള്ളികളിൽ തൊടൂ!",
+      "bn": "সুর বাজাতে বৃষ্টির ফোঁটায় ট্যাপ করো!",
+      "te": "సంగీతం కోసం వాన చినుకులను తాకండి!",
+      "mr": "संगीतासाठी पावसाच्या थेंबांवर टॅप करा!",
+      "ta": "இசை கேட்க மழைத்துளிகளைத் தட்டுங்கள்!",
+      "zh": "点一点小雨滴来奏出音乐！",
+      "ar": "اضغط على قطرات المطر لعزف الموسيقى!",
+      "pt": "Toque nas gotinhas de chuva para tocar música!",
+      "ru": "Нажимай на капельки, чтобы играть музыку!",
+      "id": "Sentuh tetes hujan untuk bermain musik!",
+      "ja": "あまつぶにタッチしておんがくをかなでよう！"
+    },
+    "baby_piano_intro": {
+      "en": "Tap the keys to play!",
+      "es": "¡Toca las teclas para jugar!",
+      "fr": "Touche les touches pour jouer !",
+      "de": "Tippe auf die Tasten zum Spielen!",
+      "hi": "बजाने के लिए कुंजियों को छुओ!",
+      "ml": "കളിക്കാൻ കീകളിൽ തൊടൂ!",
+      "bn": "বাজাতে চাবিগুলোতে ট্যাপ করো!",
+      "te": "వాయించడానికి కీలను తాకండి!",
+      "mr": "वाजवण्यासाठी बटणांवर टॅप करा!",
+      "ta": "இசைக்க விசைகளைத் தட்டுங்கள்!",
+      "zh": "点一点琴键来弹奏吧！",
+      "ar": "اضغط على المفاتيح للعزف!",
+      "pt": "Toque nas teclas para brincar!",
+      "ru": "Нажимай на клавиши и играй!",
+      "id": "Sentuh tutsnya untuk bermain!",
+      "ja": "けんばんにタッチしてあそぼう！"
     }
   },
   "categories": {

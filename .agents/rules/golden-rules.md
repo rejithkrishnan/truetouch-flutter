@@ -19,6 +19,10 @@ All code and UI changes must adhere to the following design philosophy to mainta
   - **Splash Background** (`0xFFF1D7C0`): Primary page/scaffold backgrounds.
 - **Calmness First**: UI should feel peaceful. Use soft gradients and rounded corners (minimum 14px, standard 24px).
 - **Night-Time / Bedtime Theme**: For calming night modules (such as **Starry Sky**), pair deep midnight-indigo gradients (`0xFF070B1E`–`0xFF1B1F4A`) with soft, translucent moonlit pastel accents (avoiding harsh neons), a subtle semi-transparent illustrated horizon/nebula backdrop, and live procedural starfield/parallax layers.
+- **Module Icon & Tactile Quiet-Book Aesthetic**: Every Home Hub module icon (`assets/modules/<module_id>/icon.png` or `.webp`) MUST follow the unified **hand-held knitted/ribbed cloth quiet-book** visual formula:
+  - **Composition & Framing**: Top-down photograph of a gentle hand (bottom-left) holding a square, puffy, soft knitted/ribbed cloth baby quiet-book tilted slightly over a softly blurred chunky-knit pastel blue & peach nursery rug with blurred wooden blocks in the background.
+  - **Typography**: Puffy, rounded stitched-felt title lettering at the top of the book cover.
+  - **Color & Theme Differentiation**: Only the knitted fabric cover color (e.g., cream, sage-mint, midnight-indigo, misty sky-blue, pastel-peach), stitched felt outline color, and sewn-on tactile charms (felt, plush, wood, or glass/resin accents) change to reflect the module's theme.
 
 ## ✨ 2. Micro-Interactions & Rewards
 - **Interactive Feedback**: Every user tap must provide tactile or visual feedback (confetti, scaling, or haptics).
