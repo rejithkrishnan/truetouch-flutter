@@ -61,6 +61,7 @@ All code and UI changes must adhere to the following design philosophy to mainta
 
 ## 🏆 7. Documentation & Continuity
 - **Memory Bank Integrity**: Always update the **`DESIGN_SYSTEM.md`** (Memory Bank) to track all architectural, design, or behavioral changes in the app. This ensures the sensory DNA and technical standards are preserved for all future development.
+- **Jira Tracking**: Always keep Jira (`TT` project) updated throughout development — create/move the ticket to **In Progress** when starting work, reference the `TT-<id>` key in branch names and commit messages, post a comment summarizing the implementation plan, key design/architecture decisions, and verification results, and transition the ticket to **Done** once merged.
 
 ## 🚫 8. No Graphify Tooling
 - **Strict Prohibition**: NEVER run, invoke, or configure Graphify (or the graphify skill/commands) in this repository.
