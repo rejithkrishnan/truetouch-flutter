@@ -26,6 +26,7 @@ class StarrySkyGame extends FlameGame with HasCollisionDetection, TapCallbacks {
   bool inOrder;
 
   late final NightSkyBackdropComponent _backdrop;
+  SpriteComponent? _illustratedBackdrop;
   late final StarfieldComponent _starfield;
   late final FarmlandParallaxComponent _farmland;
 
@@ -48,6 +49,23 @@ class StarrySkyGame extends FlameGame with HasCollisionDetection, TapCallbacks {
     _farmland = FarmlandParallaxComponent()..updateViewport(size);
 
     add(_backdrop);
+
+    try {
+      images.prefix = '';
+      final bgImage = await images.load(
+        'assets/modules/starry_sky/sky_backdrop.jpg',
+      );
+      _illustratedBackdrop = SpriteComponent(
+        sprite: Sprite(bgImage),
+        anchor: Anchor.center,
+        priority: 0,
+      )..opacity = 0.55;
+      _layoutIllustratedBackdrop(size);
+      add(_illustratedBackdrop!);
+    } catch (_) {
+      // Fallback gracefully to procedural-only backdrop if image fails to load
+    }
+
     add(_starfield);
     add(_farmland);
 
@@ -58,11 +76,23 @@ class StarrySkyGame extends FlameGame with HasCollisionDetection, TapCallbacks {
     }
   }
 
+  void _layoutIllustratedBackdrop(Vector2 viewport) {
+    final bg = _illustratedBackdrop;
+    if (bg == null || viewport.x <= 0 || viewport.y <= 0) return;
+    final src = bg.sprite?.srcSize;
+    if (src == null || src.x <= 0 || src.y <= 0) return;
+    final scale = max(viewport.x / src.x, viewport.y / src.y);
+    bg
+      ..size = Vector2(src.x * scale, src.y * scale)
+      ..position = Vector2(viewport.x / 2, viewport.y / 2);
+  }
+
   @override
   void onGameResize(Vector2 size) {
     super.onGameResize(size);
     if (isLoaded) {
       _backdrop.updateViewport(size);
+      _layoutIllustratedBackdrop(size);
       _starfield.updateViewport(size);
       _farmland.updateViewport(size);
     }

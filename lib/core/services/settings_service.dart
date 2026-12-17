@@ -115,7 +115,7 @@ class SettingsService {
   bool get starrySkyInOrder => _prefs.getBool(_keyStarrySkyInOrder) ?? false;
   Future<bool> setStarrySkyInOrder(bool value) => _prefs.setBool(_keyStarrySkyInOrder, value);
 
-  bool get starrySkySpeakColor => _prefs.getBool(_keyStarrySkySpeakColor) ?? true;
+  bool get starrySkySpeakColor => _prefs.getBool(_keyStarrySkySpeakColor) ?? false;
   Future<bool> setStarrySkySpeakColor(bool value) => _prefs.setBool(_keyStarrySkySpeakColor, value);
 
   // -- Board Book Object Randomization --

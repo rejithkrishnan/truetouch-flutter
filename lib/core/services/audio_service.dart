@@ -33,7 +33,7 @@ class AudioService {
       };
   double get _maxBgmVolume => _settings.musicVolume * _trackScale;
   double get _ambientScale =>
-      _trackAmbientAssets.containsKey(_currentTrack) ? 0.35 : 0.0;
+      _trackAmbientAssets.containsKey(_currentTrack) ? 0.85 : 0.0;
   double get _maxAmbientVolume => _settings.musicVolume * _ambientScale;
   static const Duration _fadeDuration = Duration(milliseconds: 800);
   static const int _fadeSteps = 20;
@@ -270,7 +270,7 @@ class AudioService {
     try {
       final int randIndex = DateTime.now().millisecondsSinceEpoch % 5 + 1;
       final String assetPath = 'assets/audio/starry_sky/chime$randIndex.wav';
-      final vol = (_settings.voiceVolume * 0.75).clamp(0.0, 1.0);
+      final vol = _settings.voiceVolume.clamp(0.0, 1.0);
       await _soundPlayer.setVolume(vol);
       await _soundPlayer.setAsset(assetPath);
       await _soundPlayer.seek(Duration.zero);
