@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers.dart';
+import '../../../core/services/settings_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../starry_sky/providers/starry_sky_provider.dart';
 import '../widgets/settings_shared_widgets.dart';
@@ -50,19 +51,43 @@ class _StarrySkySettingsScreenState
         children: [
           const SectionHeader(label: 'Learning Options'),
           SettingsTile(
-            icon: Icons.palette_rounded,
+            icon: Icons.record_voice_over_rounded,
             iconColor: AppColors.goldenSunbeam,
-            title: 'Speak Color + Shape',
-            subtitle: settings.starrySkySpeakColor
-                ? 'Says both color & shape (e.g. "Yellow Star")'
-                : 'Says shape name only (e.g. "Star")',
-            trailing: Switch(
-              value: settings.starrySkySpeakColor,
-              activeThumbColor: AppColors.goldenSunbeam,
+            title: 'Voice Announcement',
+            subtitle: switch (settings.starrySkySpeakMode) {
+              StarrySkySpeakMode.color => 'Says color name only (e.g. "Yellow")',
+              StarrySkySpeakMode.shape => 'Says shape name only (e.g. "Star")',
+              StarrySkySpeakMode.both =>
+                'Says both color & shape (e.g. "Yellow Star")',
+              StarrySkySpeakMode.none => 'Chimes & sparkles only, no voice',
+            },
+            trailing: DropdownButton<StarrySkySpeakMode>(
+              value: settings.starrySkySpeakMode,
+              underline: const SizedBox.shrink(),
+              items: const [
+                DropdownMenuItem(
+                  value: StarrySkySpeakMode.color,
+                  child: Text('Color'),
+                ),
+                DropdownMenuItem(
+                  value: StarrySkySpeakMode.shape,
+                  child: Text('Shape'),
+                ),
+                DropdownMenuItem(
+                  value: StarrySkySpeakMode.both,
+                  child: Text('Both'),
+                ),
+                DropdownMenuItem(
+                  value: StarrySkySpeakMode.none,
+                  child: Text('None'),
+                ),
+              ],
               onChanged: (val) async {
-                await settings.setStarrySkySpeakColor(val);
-                ref.read(starrySkySettingsVersionProvider.notifier).state++;
-                setState(() {});
+                if (val != null) {
+                  await settings.setStarrySkySpeakMode(val);
+                  ref.read(starrySkySettingsVersionProvider.notifier).state++;
+                  setState(() {});
+                }
               },
             ),
           ),

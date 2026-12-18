@@ -1,6 +1,9 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// What Starry Sky announces via TTS when a glowing shape is tapped.
+enum StarrySkySpeakMode { color, shape, both, none }
+
 class SettingsService {
   final SharedPreferences _prefs;
 
@@ -38,6 +41,7 @@ class SettingsService {
   static const _keyStarrySkySpeed = 'starry_sky_speed';
   static const _keyStarrySkyInOrder = 'starry_sky_in_order';
   static const _keyStarrySkySpeakColor = 'starry_sky_speak_color';
+  static const _keyStarrySkySpeakMode = 'starry_sky_speak_mode';
 
   // -- Musical Raindrops Settings --
   static const _keyRaindropsVoiceMode = 'raindrops_voice_mode'; // 'music' | 'color' | 'count'
@@ -127,8 +131,22 @@ class SettingsService {
   bool get starrySkyInOrder => _prefs.getBool(_keyStarrySkyInOrder) ?? false;
   Future<bool> setStarrySkyInOrder(bool value) => _prefs.setBool(_keyStarrySkyInOrder, value);
 
-  bool get starrySkySpeakColor => _prefs.getBool(_keyStarrySkySpeakColor) ?? false;
-  Future<bool> setStarrySkySpeakColor(bool value) => _prefs.setBool(_keyStarrySkySpeakColor, value);
+  StarrySkySpeakMode get starrySkySpeakMode {
+    final stored = _prefs.getString(_keyStarrySkySpeakMode);
+    if (stored != null) {
+      return StarrySkySpeakMode.values.firstWhere(
+        (m) => m.name == stored,
+        orElse: () => StarrySkySpeakMode.shape,
+      );
+    }
+    if (_prefs.getBool(_keyStarrySkySpeakColor) == true) {
+      return StarrySkySpeakMode.both;
+    }
+    return StarrySkySpeakMode.shape;
+  }
+
+  Future<bool> setStarrySkySpeakMode(StarrySkySpeakMode mode) =>
+      _prefs.setString(_keyStarrySkySpeakMode, mode.name);
 
   // -- Musical Raindrops Features --
 

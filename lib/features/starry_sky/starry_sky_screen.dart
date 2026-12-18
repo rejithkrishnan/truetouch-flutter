@@ -1,13 +1,14 @@
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
 import '../../core/services/audio_service.dart';
 import '../../core/services/localization_service.dart';
+import '../../core/services/settings_service.dart';
 import '../../core/services/voice_engine.dart';
 import '../../core/theme/app_theme.dart';
+import '../../shared/widgets/hold_to_home_button.dart';
 import '../../shared/widgets/premium_animated_text.dart';
 import 'game/starry_sky_game.dart';
 import 'models/sky_shape.dart';
@@ -49,15 +50,28 @@ class _StarrySkyScreenState extends ConsumerState<StarrySkyScreen> {
         ref.read(starrySkyScoreProvider.notifier).state++;
 
         final langCode = ref.read(appLanguageProvider);
-        final includeColor = ref.read(settingsServiceProvider).starrySkySpeakColor;
-        final label = LocalizationService.instance.shapeLabel(
-          spec.colorToken.key,
-          spec.colorToken.fallbackName,
-          spec.shape.key,
-          spec.shape.fallbackName,
-          langCode,
-          includeColor: includeColor,
-        );
+        final speakMode = ref.read(settingsServiceProvider).starrySkySpeakMode;
+        final String? label = switch (speakMode) {
+          StarrySkySpeakMode.color => LocalizationService.instance.colorName(
+              spec.colorToken.key,
+              spec.colorToken.fallbackName,
+              langCode,
+            ),
+          StarrySkySpeakMode.shape => LocalizationService.instance.shapeName(
+              spec.shape.key,
+              spec.shape.fallbackName,
+              langCode,
+            ),
+          StarrySkySpeakMode.both => LocalizationService.instance.shapeLabel(
+              spec.colorToken.key,
+              spec.colorToken.fallbackName,
+              spec.shape.key,
+              spec.shape.fallbackName,
+              langCode,
+              includeColor: true,
+            ),
+          StarrySkySpeakMode.none => null,
+        };
 
         final currentSeq = ++_tapSequenceId;
         if (mounted) {
@@ -70,7 +84,7 @@ class _StarrySkyScreenState extends ConsumerState<StarrySkyScreen> {
         _voice.stop();
         await _audio.playRandomChimeSound();
 
-        if (currentSeq == _tapSequenceId && mounted) {
+        if (label != null && currentSeq == _tapSequenceId && mounted) {
           await _voice.speak(
             label,
             volume: 0.62,
@@ -89,6 +103,10 @@ class _StarrySkyScreenState extends ConsumerState<StarrySkyScreen> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _audio.switchTrack(BgmTrack.starrySky);
+      if (ref.read(settingsServiceProvider).starrySkySpeakMode ==
+          StarrySkySpeakMode.none) {
+        return;
+      }
       final langCode = ref.read(appLanguageProvider);
       final intro = LocalizationService.instance.phrase(
         'starry_sky_intro',
@@ -149,13 +167,10 @@ class _StarrySkyScreenState extends ConsumerState<StarrySkyScreen> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            IconButton(
-                              icon: const Icon(
-                                Icons.home_rounded,
-                                size: 40,
-                                color: AppColors.goldenSunbeam,
-                              ),
-                              onPressed: () => context.pop(),
+                            const HoldToHomeButton(
+                              iconColor: AppColors.goldenSunbeam,
+                              iconSize: 38,
+                              glassmorphic: true,
                             ),
                             Container(
                               padding: const EdgeInsets.symmetric(
