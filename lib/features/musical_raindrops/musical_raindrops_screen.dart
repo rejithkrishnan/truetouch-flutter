@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
 import '../../core/services/audio_service.dart';
@@ -11,6 +10,7 @@ import '../../core/services/localization_service.dart';
 import '../../core/services/polyphonic_audio_pool.dart';
 import '../../core/services/voice_engine.dart';
 import '../../core/theme/app_theme.dart';
+import '../../shared/widgets/hold_to_home_button.dart';
 import '../../shared/widgets/premium_animated_text.dart';
 import 'game/musical_raindrops_game.dart';
 import 'models/raindrop_note.dart';
@@ -54,6 +54,11 @@ class _MusicalRaindropsScreenState
       onEmptySkyTap: () {
         if (!mounted) return;
         _haptics.lightImpact();
+      },
+      onDropMerge: (RaindropNote note) {
+        if (!mounted) return;
+        _haptics.mediumImpact();
+        _pool.playAsset(note.assetPath, volumeMultiplier: 0.78);
       },
       onPondHit: (_) {
         if (!mounted) return;
@@ -189,23 +194,10 @@ class _MusicalRaindropsScreenState
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Container(
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.14),
-                                borderRadius: BorderRadius.circular(20),
-                                border: Border.all(
-                                  color: Colors.white.withValues(alpha: 0.25),
-                                  width: 1,
-                                ),
-                              ),
-                              child: IconButton(
-                                icon: const Icon(
-                                  Icons.home_rounded,
-                                  size: 34,
-                                  color: AppColors.goldenSunbeam,
-                                ),
-                                onPressed: () => context.pop(),
-                              ),
+                            const HoldToHomeButton(
+                              iconColor: AppColors.goldenSunbeam,
+                              iconSize: 34,
+                              glassmorphic: true,
                             ),
                             Container(
                               padding: const EdgeInsets.symmetric(

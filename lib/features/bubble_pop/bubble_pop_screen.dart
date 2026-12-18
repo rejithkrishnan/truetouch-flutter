@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flame/game.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/providers.dart';
 import '../../core/services/audio_service.dart';
 import '../../core/services/voice_engine.dart';
 import '../../shared/widgets/animated_background.dart';
+import '../../shared/widgets/hold_to_home_button.dart';
 import '../../shared/widgets/premium_animated_text.dart';
 import 'game/bubble_pop_game.dart';
 import 'providers/bubble_pop_provider.dart';
@@ -133,13 +133,9 @@ class _BubblePopScreenState extends ConsumerState<BubblePopScreen> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            IconButton(
-                              icon: const Icon(
-                                Icons.home_rounded,
-                                size: 40,
-                                color: AppColors.titleText,
-                              ),
-                              onPressed: () => context.pop(),
+                            const HoldToHomeButton(
+                              iconColor: AppColors.titleText,
+                              iconSize: 38,
                             ),
                             Container(
                               padding: const EdgeInsets.symmetric(

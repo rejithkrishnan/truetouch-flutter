@@ -15,6 +15,7 @@ import 'components/spring_pond_component.dart';
 class MusicalRaindropsGame extends FlameGame
     with HasCollisionDetection, TapCallbacks {
   final void Function(RaindropNote note) onDropTap;
+  final void Function(RaindropNote note)? onDropMerge;
   final void Function(double x) onPondHit;
   final void Function()? onEmptySkyTap;
 
@@ -38,6 +39,7 @@ class MusicalRaindropsGame extends FlameGame
   MusicalRaindropsGame({
     required this.onDropTap,
     required this.onPondHit,
+    this.onDropMerge,
     this.onEmptySkyTap,
     this.maxDrops = 6,
     this.speedMultiplier = 1.0,
@@ -108,6 +110,7 @@ class MusicalRaindropsGame extends FlameGame
       drop.updateBounds(
         screenWidth: size.x,
         pondTopY: _pond.pondTopY,
+        pondBottomY: max(_pond.pondTopY + 24.0, size.y - 16.0),
         speedMultiplier: speedMultiplier,
       );
     }
@@ -125,6 +128,7 @@ class MusicalRaindropsGame extends FlameGame
       drop.updateBounds(
         screenWidth: size.x,
         pondTopY: _pond.pondTopY,
+        pondBottomY: max(_pond.pondTopY + 24.0, size.y - 16.0),
         speedMultiplier: speedMultiplier,
       );
     }
@@ -161,9 +165,9 @@ class MusicalRaindropsGame extends FlameGame
     if (event.handled) return;
 
     final tapPos = event.localPosition;
-    // If tapped inside the pond, create a gentle playful water ripple too!
+    // If tapped anywhere inside the 2.5D pond area, ripple at the exact tap coordinates!
     if (tapPos.y >= _pond.pondTopY) {
-      _pond.splashAt(tapPos.x, 75.0);
+      _pond.splashAt(tapPos.x, 75.0, y: tapPos.y);
       onPondHit(tapPos.x);
       return;
     }
@@ -194,7 +198,11 @@ class MusicalRaindropsGame extends FlameGame
   void _spawnRaindrop({double? initialY, bool startCondensing = true}) {
     if (size.x <= 0 || size.y <= 0) return;
 
-    final radius = 24.0 + _random.nextDouble() * 7.0; // 24–31 logical px (realistic yet toddler-tappable)
+    // 2.5D depth plane: far drops (0.08) are slightly smaller and land near the top edge,
+    // while near drops (0.88) are slightly larger and land in the foreground pond.
+    final pondDepth = 0.08 + _random.nextDouble() * 0.80;
+    final depthScale = 0.82 + pondDepth * 0.34;
+    final radius = (23.0 + _random.nextDouble() * 6.0) * depthScale;
     final minX = 18.0 + radius;
     final maxX = max(minX + 1.0, size.x - 18.0 - radius);
     final x = minX + _random.nextDouble() * (maxX - minX);
@@ -207,12 +215,15 @@ class MusicalRaindropsGame extends FlameGame
       position: Vector2(x, y),
       screenWidth: size.x,
       pondTopY: _pond.pondTopY,
+      pondBottomY: max(_pond.pondTopY + 24.0, size.y - 16.0),
+      pondDepth: pondDepth,
       speedMultiplier: speedMultiplier,
       getWindX: () => currentWindX,
       startCondensing: startCondensing,
       onDropTap: (d) => onDropTap(d.note),
-      onPondHit: (_, hitX, impulse) {
-        _pond.splashAt(hitX, impulse);
+      onDropMerge: (d) => onDropMerge?.call(d.note),
+      onPondHit: (_, hitX, hitY, impulse) {
+        _pond.splashAt(hitX, impulse, y: hitY);
         onPondHit(hitX);
       },
     );

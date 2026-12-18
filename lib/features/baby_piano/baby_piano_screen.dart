@@ -1,7 +1,6 @@
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
 import '../../core/services/audio_service.dart';
@@ -10,6 +9,7 @@ import '../../core/services/localization_service.dart';
 import '../../core/services/polyphonic_audio_pool.dart';
 import '../../core/services/voice_engine.dart';
 import '../../core/theme/app_theme.dart';
+import '../../shared/widgets/hold_to_home_button.dart';
 import '../../shared/widgets/premium_animated_text.dart';
 import 'game/baby_piano_game.dart';
 import 'models/piano_mode.dart';
@@ -159,7 +159,11 @@ class _BabyPianoScreenState extends ConsumerState<BabyPianoScreen> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        _GlassBackButton(onPressed: () => context.pop()),
+                        const HoldToHomeButton(
+                          iconColor: AppColors.titleText,
+                          iconSize: 32,
+                          glassmorphic: true,
+                        ),
                         _GlassModeSelector(
                           activeMode: activeMode,
                           onSelect: _selectMode,
@@ -204,46 +208,6 @@ class _BabyPianoScreenState extends ConsumerState<BabyPianoScreen> {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _GlassBackButton extends StatelessWidget {
-  final VoidCallback onPressed;
-
-  const _GlassBackButton({required this.onPressed});
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(24),
-        onTap: onPressed,
-        child: Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.25),
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(
-              color: Colors.white.withValues(alpha: 0.45),
-              width: 1.5,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.12),
-                blurRadius: 12,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: const Icon(
-            Icons.home_rounded,
-            size: 32,
-            color: AppColors.titleText,
-          ),
-        ),
       ),
     );
   }

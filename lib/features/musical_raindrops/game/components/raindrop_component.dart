@@ -11,26 +11,30 @@ import '../../models/raindrop_note.dart';
 /// Physically-simulated translucent liquid raindrop with:
 /// - Cloud condensation & surface-tension detachment
 /// - True gravity + quadratic aerodynamic drag (mass-dependent terminal velocity)
-/// - Capillary surface-tension wobble (Rayleigh oscillation) deforming Bezier curves
-/// - Translucent Fresnel glass/water optics, internal bottom caustic lens glow,
-///   crisp specular highlights, and a delicate falling vapor trail
-/// - Realistic liquid crown splash & Worthington pond-impact jet
+/// - Tap-to-splash pentatonic note OR hold/drag & two-finger pinch/stretch
+/// - Spring-coupled liquid drag with internal water slosh, directional deformation,
+///   and trailing micro-droplet wake beads
+/// - Capillary surface-tension wobble (Rayleigh oscillation)
+/// - Translucent Fresnel glass/water optics & internal bottom caustic lens glow
 class RaindropComponent extends PositionComponent
-    with CollisionCallbacks, TapCallbacks {
+    with CollisionCallbacks, TapCallbacks, DragCallbacks {
   final RaindropNote note;
   final double radius;
   double screenWidth;
   double pondTopY;
+  double pondBottomY;
+  final double pondDepth; // 0.08 (far pond edge) .. 0.88 (near foreground)
   double speedMultiplier;
   final double Function() getWindX;
   final void Function(RaindropComponent drop) onDropTap;
-  final void Function(RaindropComponent drop, double x, double impulse) onPondHit;
+  final void Function(RaindropComponent drop, double x, double y, double impulse) onPondHit;
+  final void Function(RaindropComponent drop)? onDropMerge;
 
   final Random _random = Random();
   late Vector2 velocity;
 
-  // Mass proxy (normalized around radius = 38px)
-  late final double _mass;
+  // Mass proxy (normalized around radius = 28px)
+  late double _mass;
 
   // Cloud condensation phase (swells on cloud edge before detaching)
   bool _isCondensing;
@@ -40,7 +44,21 @@ class RaindropComponent extends PositionComponent
   // Capillary surface-tension oscillator (Rayleigh n=2 mode)
   double _wobble = 0.0;
   double _wobbleVel = 0.0;
-  late final double _wobbleFreq;
+  late double _wobbleFreq;
+
+  // Touch / Drag / Pinch state
+  bool _isTouching = false;
+  final Map<int, Vector2> _dragPointers = {};
+  Vector2? _dragAnchorWorld;
+  double? _prevPinchDist;
+  double _pinchScale = 1.0; // 0.65..1.75
+  double _pinchStretchAngle = 0.0;
+  double _pinchStretchAmount = 0.0;
+
+  // Internal water slosh (shifts caustic + deforms Bezier contour when dragged)
+  Vector2 _sloshOffset = Vector2.zero();
+  Vector2 _sloshVel = Vector2.zero();
+  double _dragWakeTimer = 0.0;
 
   // Delicate falling vapor trail positions (in world coordinates)
   final List<Vector2> _trail = [];
@@ -50,6 +68,7 @@ class RaindropComponent extends PositionComponent
   final double _phaseOffset;
   bool _isTapped = false;
   bool _reachedPond = false;
+  bool _isMerged = false;
 
   RaindropComponent({
     required this.note,
@@ -57,12 +76,15 @@ class RaindropComponent extends PositionComponent
     required Vector2 position,
     required this.screenWidth,
     required this.pondTopY,
+    required this.pondBottomY,
+    required this.pondDepth,
     required this.getWindX,
     required this.onDropTap,
     required this.onPondHit,
+    this.onDropMerge,
     this.speedMultiplier = 1.0,
     bool startCondensing = true,
-    super.priority = 5,
+    int? priority,
   })  : _phaseOffset = Random().nextDouble() * pi * 2,
         _isCondensing = startCondensing,
         _condenseProgress = startCondensing ? 0.0 : 1.0,
@@ -70,28 +92,31 @@ class RaindropComponent extends PositionComponent
           position: position,
           size: Vector2(radius * 2.2, radius * 2.7),
           anchor: Anchor.center,
+          priority: priority ?? (5 + (pondDepth * 4).round()),
         ) {
-    _mass = pow(radius / 38.0, 2).toDouble().clamp(0.7, 1.5);
+    _mass = pow(radius / 28.0, 2).toDouble().clamp(0.7, 1.6);
     // Smaller drops oscillate faster due to higher surface-tension-to-mass ratio
-    _wobbleFreq = 11.5 / sqrt(_mass);
+    _wobbleFreq = 12.0 / sqrt(_mass);
 
     if (startCondensing) {
       velocity = Vector2.zero();
       scale.setAll(0.18);
     } else {
-      // Initial staggered drops start already falling near gentle terminal velocity
-      final initVy = (78.0 + _random.nextDouble() * 24.0) * speedMultiplier;
+      final initVy = (76.0 + _random.nextDouble() * 24.0) * speedMultiplier;
       velocity = Vector2((_random.nextDouble() - 0.5) * 14.0, initVy);
       scale.setAll(1.0);
     }
   }
 
   @override
+  bool get isDragged => _dragPointers.isNotEmpty;
+
+  @override
   Future<void> onLoad() async {
     await super.onLoad();
     add(
       CircleHitbox(
-        radius: radius * 1.25, // Generous toddler tap target for smaller drops
+        radius: radius * 1.25, // Generous toddler tap & grab target
         anchor: Anchor.center,
         position: Vector2(size.x * 0.5, size.y * 0.56),
       ),
@@ -101,96 +126,148 @@ class RaindropComponent extends PositionComponent
   void updateBounds({
     required double screenWidth,
     required double pondTopY,
+    required double pondBottomY,
     required double speedMultiplier,
   }) {
     this.screenWidth = screenWidth;
     this.pondTopY = pondTopY;
+    this.pondBottomY = pondBottomY;
     this.speedMultiplier = speedMultiplier;
+  }
+
+  /// Target 2.5D landing Y inside the pond plane based on [pondDepth].
+  double get _targetLandingY {
+    final span = max(20.0, pondBottomY - pondTopY);
+    return pondTopY + pondDepth.clamp(0.05, 0.92) * span;
   }
 
   /// Applies an external wind/breeze impulse and excites liquid surface wobble.
   void applyImpulse(Vector2 impulse) {
-    if (_isTapped || _reachedPond) return;
+    if (_isTapped || _reachedPond || isDragged) return;
     if (_isCondensing) {
-      // Breeze shakes the condensing drop loose immediately
       _isCondensing = false;
       _condenseProgress = 1.0;
       scale.setAll(1.0);
     }
     velocity += impulse / _mass;
-    _exciteWobble((impulse.length / 180.0).clamp(0.08, 0.35));
+    _exciteWobble((impulse.length / 160.0).clamp(0.08, 0.35));
   }
 
   void _exciteWobble(double amount) {
-    _wobbleVel = (_wobbleVel + amount * _wobbleFreq).clamp(-6.0, 6.0);
+    _wobbleVel = (_wobbleVel + amount * _wobbleFreq).clamp(-6.5, 6.5);
   }
 
   @override
   void update(double dt) {
     super.update(dt);
-    if (_isTapped || _reachedPond) return;
+    if (_isTapped || _reachedPond || _isMerged) return;
 
     final safeDt = dt.clamp(0.0, 0.04);
     _time += safeDt;
 
     // 1. Condensation phase: swell gently on the cloud bottom before detaching
-    if (_isCondensing) {
+    if (_isCondensing && !isDragged) {
       _condenseProgress += safeDt / _condenseDuration;
       final t = _condenseProgress.clamp(0.0, 1.0);
       final eased = Curves.easeOutCubic.transform(t);
-      // Slightly elongated vertically as gravity pulls the hanging droplet
       scale.setValues(0.18 + 0.78 * eased, 0.22 + 0.86 * eased);
       position.y += 10.0 * safeDt * eased;
 
       if (_condenseProgress >= 1.0) {
         _isCondensing = false;
         scale.setAll(1.0);
-        // Surface tension snap imparts an initial vertical stretch wobble
         velocity.y = 26.0 * speedMultiplier;
         _exciteWobble(0.28);
       }
       return;
     }
 
-    // 2. True Gravity + Quadratic Aerodynamic Drag
-    // Tuned for realistic acceleration while capping terminal velocity in a
-    // soothing, toddler-tappable range (~95-140 px/s * speedMultiplier).
-    final gravity = 210.0 * speedMultiplier * speedMultiplier;
-    final terminalVy = (102.0 + (_mass - 1.0) * 32.0) * speedMultiplier;
-    // At terminalVy: gravity == dragCoeff * terminalVy^2 / mass
-    final dragCoeffY = (gravity * _mass) / max(1.0, terminalVy * terminalVy);
+    final prevVel = velocity.clone();
 
-    final ay = gravity - (dragCoeffY * velocity.y * velocity.y.abs()) / _mass;
+    if (isDragged && _dragAnchorWorld != null) {
+      // 2a. Spring-coupled liquid drag physics (surface-tension tether to finger)
+      final displacement = _dragAnchorWorld! - position;
+      const dragStiffness = 220.0;
+      const dragDamping = 21.0;
+      final accel = (displacement * dragStiffness - velocity * dragDamping) / _mass;
+      velocity += accel * safeDt;
+      velocity.x = velocity.x.clamp(-620.0, 620.0);
+      velocity.y = velocity.y.clamp(-620.0, 620.0);
+      position += velocity * safeDt;
 
-    // Coherent ambient wind + delicate local turbulence
-    final windX = (getWindX() + sin(_time * 1.9 + _phaseOffset) * 14.0) *
-        speedMultiplier;
-    final relVx = windX - velocity.x;
-    final ax = (relVx * 2.2) / _mass;
+      // Shed tiny translucent water beads when dragged briskly
+      final speed = velocity.length;
+      if (speed > 170.0) {
+        _dragWakeTimer += safeDt;
+        if (_dragWakeTimer >= 0.045) {
+          _dragWakeTimer = 0.0;
+          _spawnDragWakeBead();
+        }
+      }
+    } else {
+      // 2b. True Gravity + Quadratic Aerodynamic Drag
+      final gravity = 210.0 * speedMultiplier * speedMultiplier;
+      final terminalVy = (102.0 + (_mass - 1.0) * 32.0) * speedMultiplier;
+      final dragCoeffY = (gravity * _mass) / max(1.0, terminalVy * terminalVy);
 
-    velocity.x += ax * safeDt;
-    velocity.y += ay * safeDt;
+      final ay = gravity - (dragCoeffY * velocity.y * velocity.y.abs()) / _mass;
 
-    // Clamp extreme spikes so toddler taps always feel calm
-    velocity.x = velocity.x.clamp(-180.0, 180.0);
-    velocity.y = velocity.y.clamp(-140.0, terminalVy * 1.85);
+      final windX = (getWindX() + sin(_time * 1.9 + _phaseOffset) * 14.0) *
+          speedMultiplier;
+      final relVx = windX - velocity.x;
+      final ax = (relVx * 2.2) / _mass;
 
-    position += velocity * safeDt;
+      velocity.x += ax * safeDt;
+      velocity.y += ay * safeDt;
 
-    // 3. Capillary surface-tension harmonic oscillator (liquid wobble)
-    // Natural continuous micro-shimmer + damped oscillations from impacts
+      velocity.x = velocity.x.clamp(-420.0, 420.0);
+      velocity.y = velocity.y.clamp(-420.0, terminalVy * 2.2);
+
+      position += velocity * safeDt;
+    }
+
+    // 3. Internal water slosh spring-damper driven by acceleration (-dv/dt)
+    final dv = (velocity - prevVel) / max(0.004, safeDt);
+    const sloshStiffness = 140.0;
+    const sloshDamping = 10.5;
+    final sloshAcc =
+        (-dv * 0.028) - (_sloshOffset * sloshStiffness) - (_sloshVel * sloshDamping);
+    _sloshVel += sloshAcc * safeDt;
+    _sloshOffset += _sloshVel * safeDt;
+    if (_sloshOffset.length > 0.45) {
+      _sloshOffset = _sloshOffset.normalized() * 0.45;
+    }
+
+    // Gently relax pinch stretch when single-finger or released
+    if (_dragPointers.length < 2) {
+      _pinchStretchAmount += (0.0 - _pinchStretchAmount) * (8.0 * safeDt).clamp(0.0, 1.0);
+    }
+
+    // 4. Capillary surface-tension harmonic oscillator (liquid wobble)
     final microDrive = sin(_time * _wobbleFreq * 0.55 + _phaseOffset) * 0.012;
     final wobbleAcc =
         -(_wobbleFreq * _wobbleFreq) * (_wobble - microDrive) -
         3.6 * _wobbleVel;
     _wobbleVel += wobbleAcc * safeDt;
-    _wobble = (_wobble + _wobbleVel * safeDt).clamp(-0.24, 0.24);
+    _wobble = (_wobble + _wobbleVel * safeDt).clamp(-0.26, 0.26);
 
-    // 4. Velocity-aligned aerodynamic tilt (points tail along incoming airflow)
-    final targetAngle = atan2(-velocity.x, max(45.0, velocity.y)).clamp(-0.42, 0.42);
-    angle += (targetAngle - angle) * (8.0 * safeDt).clamp(0.0, 1.0);
+    // 5. Velocity-aligned tilt (or pinch stretch angle when pinching with 2 fingers)
+    final double targetAngle;
+    if (_dragPointers.length >= 2 && _pinchStretchAmount > 0.02) {
+      targetAngle = _pinchStretchAngle.clamp(-0.6, 0.6);
+    } else if (isDragged) {
+      targetAngle = (-velocity.x * 0.0011).clamp(-0.45, 0.45);
+    } else {
+      targetAngle = atan2(-velocity.x, max(45.0, velocity.y)).clamp(-0.42, 0.42);
+    }
+    angle += (targetAngle - angle) * (10.0 * safeDt).clamp(0.0, 1.0);
 
-    // 5. Sample faint falling vapor trail
+    // Smoothly apply pinch scale to component scale
+    final targetScale = _pinchScale * (_isTouching ? 1.07 : 1.0);
+    final currScale = scale.x + (targetScale - scale.x) * (14.0 * safeDt).clamp(0.0, 1.0);
+    scale.setAll(currScale);
+
+    // 6. Sample faint falling vapor trail
     _trailSampleTimer += safeDt;
     if (_trailSampleTimer >= 0.045) {
       _trailSampleTimer = 0.0;
@@ -200,36 +277,67 @@ class RaindropComponent extends PositionComponent
       }
     }
 
-    // 6. Soft bounce off left/right screen margins with liquid wobble
-    if (position.x - radius < 10) {
-      position.x = 10 + radius;
+    // 7. Soft bounce off left/right screen margins with liquid wobble
+    final effRadius = radius * _pinchScale;
+    if (position.x - effRadius < 10) {
+      position.x = 10 + effRadius;
       velocity.x = velocity.x.abs() * 0.45;
-      _exciteWobble(0.18);
-    } else if (position.x + radius > screenWidth - 10) {
-      position.x = screenWidth - 10 - radius;
+      _exciteWobble(0.20);
+    } else if (position.x + effRadius > screenWidth - 10) {
+      position.x = screenWidth - 10 - effRadius;
       velocity.x = -velocity.x.abs() * 0.45;
-      _exciteWobble(0.18);
+      _exciteWobble(0.20);
     }
 
-    // 7. Reached the spring pond surface
-    if (position.y + radius * 0.65 >= pondTopY) {
-      _reachedPond = true;
-      final impulse = (velocity.y * 1.15 * _mass).clamp(55.0, 185.0);
-      _spawnPondImpactSplash();
-      onPondHit(this, position.x, impulse);
-      removeFromParent();
+    // Prevent dragging above the top sky
+    if (position.y - effRadius < 24) {
+      position.y = 24 + effRadius;
+      if (velocity.y < 0) velocity.y *= -0.3;
     }
+
+    // 8. Reached the 2.5D pond landing plane (skip auto-splash while held by finger
+    // so toddlers can drag/dunk a drop anywhere inside the 2.5D pond surface)
+    final landingY = isDragged ? pondBottomY + 8.0 : _targetLandingY;
+    if (position.y + effRadius * 0.55 >= landingY) {
+      _splashIntoPondAt(position.y.clamp(pondTopY + 4.0, pondBottomY));
+    }
+  }
+
+  void _splashIntoPondAt(double impactY) {
+    _reachedPond = true;
+    _dragPointers.clear();
+    final impulse = (velocity.y.abs() * 1.15 * _mass * _pinchScale).clamp(55.0, 210.0);
+    _spawnPondImpactSplash(impactY);
+    onPondHit(this, position.x, impactY, impulse);
+    removeFromParent();
   }
 
   @override
   void onCollision(Set<Vector2> intersectionPoints, PositionComponent other) {
     super.onCollision(intersectionPoints, other);
-    if (_isTapped || _reachedPond || _isCondensing) return;
+    if (_isTapped || _reachedPond || _isMerged || _isCondensing) return;
     if (other is! RaindropComponent ||
         other._isTapped ||
         other._reachedPond ||
+        other._isMerged ||
         other._isCondensing) {
       return;
+    }
+
+    // Coalescence: when a dragged drop touches another drop, merge into a bigger drop!
+    if (isDragged || other.isDragged) {
+      // Let the dragged drop (or larger drop if both dragged) absorb the other
+      final shouldAbsorbOther =
+          (isDragged && !other.isDragged) ||
+          (isDragged == other.isDragged &&
+              (radius * _pinchScale) >= (other.radius * other._pinchScale));
+      if (shouldAbsorbOther && _pinchScale < 2.15) {
+        _coalesceWith(other);
+        return;
+      }
+      if (!shouldAbsorbOther && other._pinchScale < 2.15) {
+        return; // Let the other drop handle absorption cleanly
+      }
     }
 
     final delta = position - other.position;
@@ -237,24 +345,23 @@ class RaindropComponent extends PositionComponent
     if (dist <= 0.001) return;
 
     final normal = delta / dist;
-    final minDist = radius * 0.92 + other.radius * 0.92;
+    final minDist = (radius * _pinchScale) * 0.92 + (other.radius * other._pinchScale) * 0.92;
     final overlap = minDist - dist;
     if (overlap > 0) {
       final totalMass = _mass + other._mass;
       position += normal * (overlap * (other._mass / totalMass));
     }
 
-    // Soft-body liquid collision: low restitution + visible surface wobble + mist beads
     final relVel = velocity - other.velocity;
     final velAlongNormal = relVel.dot(normal);
     if (velAlongNormal < 0) {
-      const restitution = 0.36; // Water droplets deform rather than bounce like billiard balls
+      const restitution = 0.36;
       final invMassSum = (1.0 / _mass) + (1.0 / other._mass);
       final j = -(1.0 + restitution) * velAlongNormal / invMassSum;
       velocity += normal * (j / _mass);
       other.velocity -= normal * (j / other._mass);
 
-      final wobbleKick = (-velAlongNormal / 140.0).clamp(0.08, 0.28);
+      final wobbleKick = (-velAlongNormal / 140.0).clamp(0.08, 0.30);
       _exciteWobble(wobbleKick);
       other._exciteWobble(wobbleKick);
 
@@ -264,17 +371,203 @@ class RaindropComponent extends PositionComponent
     }
   }
 
+  // ── Tap Callbacks (Tap-to-Pop) ────────────────────────────────────────────
+
   @override
   void onTapDown(TapDownEvent event) {
-    if (_isTapped || _reachedPond) return;
-    _isTapped = true;
+    if (_isTapped || _reachedPond || _isMerged) return;
     event.handled = true;
+    _isTouching = true;
+    _exciteWobble(0.14);
+  }
 
+  void _coalesceWith(RaindropComponent other) {
+    other._isMerged = true;
+    other._dragPointers.clear();
+
+    final r1 = radius * _pinchScale;
+    final r2 = other.radius * other._pinchScale;
+    // Area-conserving 2D droplet coalescence: R_new = sqrt(R1^2 + R2^2)
+    final mergedRadius = sqrt(r1 * r1 + r2 * r2);
+    _pinchScale = (mergedRadius / radius).clamp(0.65, 2.2);
+
+    // Update mass & slower heavy capillary oscillation frequency
+    _mass = pow((radius * _pinchScale) / 28.0, 2).toDouble().clamp(0.7, 3.8);
+    _wobbleFreq = 12.0 / sqrt(_mass);
+
+    // Strong Rayleigh surface-tension jiggle + internal slosh kick
+    _exciteWobble(0.45);
+    final contactDir = (other.position - position);
+    if (contactDir.length2 > 1.0) {
+      _sloshVel += contactDir.normalized() * 1.8;
+    }
+
+    final midPoint = (position + other.position) * 0.5;
+    _spawnCollisionMist(midPoint);
+    parent?.add(
+      _TapShockwaveRing(
+        position: midPoint,
+        color: note.color,
+        maxRadius: radius * _pinchScale * 1.45,
+      ),
+    );
+
+    other.removeFromParent();
+    onDropMerge?.call(this);
+  }
+
+  @override
+  void onTapUp(TapUpEvent event) {
+    _isTouching = false;
+    if (_isTapped || _reachedPond || isDragged) return;
+    event.handled = true;
+    _triggerPop();
+  }
+
+  @override
+  void onTapCancel(TapCancelEvent event) {
+    _isTouching = false;
+  }
+
+  // ── Drag & Multi-Touch Pinch Callbacks ────────────────────────────────────
+
+  @override
+  void onDragStart(DragStartEvent event) {
+    super.onDragStart(event);
+    if (_isTapped || _reachedPond) return;
+    event.handled = true;
+    _isTouching = false;
+    _isCondensing = false;
+    _condenseProgress = 1.0;
+
+    // Store pointer in parent (game world) coordinates
+    final worldPt = position + (event.localPosition - size / 2);
+    _dragPointers[event.pointerId] = worldPt;
+    _updateDragAnchorAndPinch();
+    _exciteWobble(0.20);
+  }
+
+  @override
+  void onDragUpdate(DragUpdateEvent event) {
+    super.onDragUpdate(event);
+    if (_isTapped || _reachedPond) return;
+    final ptr = _dragPointers[event.pointerId];
+    if (ptr == null) return;
+    ptr.add(event.localDelta);
+    _updateDragAnchorAndPinch();
+  }
+
+  @override
+  void onDragEnd(DragEndEvent event) {
+    super.onDragEnd(event);
+    _dragPointers.remove(event.pointerId);
+    _prevPinchDist = null;
+    if (_dragPointers.isNotEmpty) {
+      _updateDragAnchorAndPinch();
+    } else {
+      _dragAnchorWorld = null;
+      // If released while inside the 2.5D pond area, splash right where it was dropped!
+      if (position.y >= pondTopY + 4.0 && !_isTapped && !_reachedPond && !_isMerged) {
+        _splashIntoPondAt(position.y.clamp(pondTopY + 4.0, pondBottomY));
+        return;
+      }
+      _exciteWobble(0.26);
+    }
+  }
+
+  @override
+  void onDragCancel(DragCancelEvent event) {
+    super.onDragCancel(event);
+    _dragPointers.remove(event.pointerId);
+    _prevPinchDist = null;
+    if (_dragPointers.isNotEmpty) {
+      _updateDragAnchorAndPinch();
+    } else {
+      _dragAnchorWorld = null;
+    }
+  }
+
+  void _updateDragAnchorAndPinch() {
+    if (_dragPointers.isEmpty) return;
+    final pts = _dragPointers.values.toList();
+    if (pts.length == 1) {
+      _dragAnchorWorld = pts.first.clone();
+      _prevPinchDist = null;
+      return;
+    }
+
+    // Two or more fingers: pinch/stretch & midpoint anchor
+    final p0 = pts[0];
+    final p1 = pts[1];
+    _dragAnchorWorld = (p0 + p1) * 0.5;
+
+    final delta = p1 - p0;
+    final dist = max(12.0, delta.length);
+    if (_prevPinchDist != null && _prevPinchDist! > 1.0) {
+      final ratio = dist / _prevPinchDist!;
+      final nextScale = (_pinchScale * ratio).clamp(0.65, 1.75);
+      final scaleDelta = (nextScale - _pinchScale).abs();
+      _pinchScale = nextScale;
+      if (scaleDelta > 0.005) {
+        _exciteWobble((scaleDelta * 3.5).clamp(0.05, 0.25));
+      }
+      _pinchStretchAmount = ((ratio - 1.0).abs() * 4.5).clamp(0.0, 0.25);
+      _pinchStretchAngle = atan2(delta.y, delta.x) * 0.35;
+    }
+    _prevPinchDist = dist;
+  }
+
+  void _triggerPop() {
+    _isTapped = true;
+    _dragPointers.clear();
     _spawnTapLiquidBurst();
     _spawnShockwave();
     _spawnRisingNoteGlyph();
     onDropTap(this);
     removeFromParent();
+  }
+
+  void _spawnDragWakeBead() {
+    final parentComp = parent;
+    if (parentComp == null) return;
+    final behindDir = velocity.length2 > 1.0 ? -velocity.normalized() : Vector2(0, -1);
+    final spawnPos = position + behindDir * (radius * 0.7 * _pinchScale);
+    parentComp.add(
+      ParticleSystemComponent(
+        position: spawnPos,
+        priority: 4,
+        particle: Particle.generate(
+          count: 2,
+          lifespan: 0.42,
+          generator: (i) {
+            final jitter = Vector2(
+              (_random.nextDouble() - 0.5) * 32,
+              (_random.nextDouble() - 0.5) * 32,
+            );
+            final r = 1.8 + _random.nextDouble() * 2.0;
+            return AcceleratedParticle(
+              acceleration: Vector2(0, 260),
+              speed: behindDir * (18 + _random.nextDouble() * 24) + jitter,
+              child: ComputedParticle(
+                renderer: (canvas, particle) {
+                  final alpha = (1.0 - particle.progress).clamp(0.0, 1.0);
+                  canvas.drawCircle(
+                    Offset.zero,
+                    r * (1.0 - particle.progress * 0.4),
+                    Paint()..color = note.color.withValues(alpha: alpha * 0.55),
+                  );
+                  canvas.drawCircle(
+                    Offset(-r * 0.25, -r * 0.25),
+                    r * 0.3,
+                    Paint()..color = Colors.white.withValues(alpha: alpha * 0.85),
+                  );
+                },
+              ),
+            );
+          },
+        ),
+      ),
+    );
   }
 
   void _spawnCollisionMist(Vector2 midPoint) {
@@ -308,7 +601,6 @@ class RaindropComponent extends PositionComponent
     final parentComp = parent;
     if (parentComp == null) return;
 
-    // Realistic translucent water droplets spraying outward under gravity
     parentComp.add(
       ParticleSystemComponent(
         position: position.clone(),
@@ -319,7 +611,7 @@ class RaindropComponent extends PositionComponent
           generator: (i) {
             final theta = (i / 18) * pi * 2 + (_random.nextDouble() - 0.5) * 0.28;
             final speed = 65 + _random.nextDouble() * 135;
-            final r = 2.0 + _random.nextDouble() * 3.8;
+            final r = (2.0 + _random.nextDouble() * 3.8) * _pinchScale.clamp(0.8, 1.3);
             final tint = i % 3 == 0 ? Colors.white : note.color;
             return AcceleratedParticle(
               acceleration: Vector2(0, 340),
@@ -328,7 +620,6 @@ class RaindropComponent extends PositionComponent
                 renderer: (canvas, particle) {
                   final alpha = (1.0 - particle.progress).clamp(0.0, 1.0);
                   final currR = r * (1.0 - particle.progress * 0.45);
-                  // Translucent bead with tiny white specular dot
                   canvas.drawCircle(
                     Offset.zero,
                     currR,
@@ -356,20 +647,19 @@ class RaindropComponent extends PositionComponent
     );
   }
 
-  void _spawnPondImpactSplash() {
+  void _spawnPondImpactSplash(double impactY) {
     final parentComp = parent;
     if (parentComp == null) return;
 
-    // 1. Crown splash: symmetrical arc of water beads rising from the surface
     parentComp.add(
       ParticleSystemComponent(
-        position: Vector2(position.x, pondTopY),
-        priority: 7,
+        position: Vector2(position.x, impactY),
+        priority: 9,
         particle: Particle.generate(
           count: 10,
           lifespan: 0.48,
           generator: (i) {
-            final t = i / 9.0; // 0..1 across crown arc
+            final t = i / 9.0;
             final theta = -pi * 0.84 + t * (pi * 0.68);
             final speed = 65 + _random.nextDouble() * 55;
             final r = 1.8 + _random.nextDouble() * 2.2;
@@ -392,11 +682,10 @@ class RaindropComponent extends PositionComponent
       ),
     );
 
-    // 2. Worthington central jet: vertical water column popping straight up
     parentComp.add(
       ParticleSystemComponent(
-        position: Vector2(position.x, pondTopY + 2),
-        priority: 7,
+        position: Vector2(position.x, impactY + 2),
+        priority: 9,
         particle: Particle.generate(
           count: 3,
           lifespan: 0.56,
@@ -437,7 +726,7 @@ class RaindropComponent extends PositionComponent
       _TapShockwaveRing(
         position: position.clone(),
         color: note.color,
-        maxRadius: radius * 2.5,
+        maxRadius: radius * 2.5 * _pinchScale,
       ),
     );
   }
@@ -456,7 +745,7 @@ class RaindropComponent extends PositionComponent
 
   @override
   void render(Canvas canvas) {
-    // Render delicate falling vapor wake behind the droplet (in local coords)
+    // Render delicate falling vapor wake behind the droplet
     if (!_isCondensing && _trail.length >= 2) {
       canvas.save();
       canvas.translate(size.x * 0.5, size.y * 0.5);
@@ -464,7 +753,7 @@ class RaindropComponent extends PositionComponent
       for (var i = 0; i < _trail.length; i++) {
         final offset = _trail[i] - position;
         final frac = 1.0 - (i / _trail.length);
-        final beadR = (2.2 + radius * 0.04) * frac;
+        final beadR = (2.0 + radius * 0.04) * frac;
         canvas.drawCircle(
           Offset(offset.x, offset.y - radius * 0.55),
           beadR,
@@ -477,65 +766,81 @@ class RaindropComponent extends PositionComponent
     final cx = size.x * 0.5;
     final cy = size.y * 0.56;
 
-    // Aerodynamic flattening at higher speeds + capillary Rayleigh wobble
+    // Aerodynamic flattening + capillary wobble + drag/pinch liquid stretch
     final speedFlatten = ((velocity.y - 70.0) / 260.0).clamp(-0.06, 0.12);
-    final rx = radius * (1.0 + _wobble * 0.52 + speedFlatten * 0.35);
-    final ry = radius * (1.0 - _wobble * 0.42 - speedFlatten * 0.25);
+    final dragStretch = isDragged ? (velocity.length / 700.0).clamp(0.0, 0.22) : 0.0;
+    final rx = radius *
+        (1.0 + _wobble * 0.52 + speedFlatten * 0.35 - dragStretch * 0.35 + _pinchStretchAmount * 0.45);
+    final ry = radius *
+        (1.0 - _wobble * 0.42 - speedFlatten * 0.25 + dragStretch * 0.55 - _pinchStretchAmount * 0.25);
+
+    // Internal slosh shifts the bottom belly & caustic slightly with inertia
+    final sloshX = _sloshOffset.x * radius * 0.48;
+    final sloshY = _sloshOffset.y * radius * 0.32;
 
     // Organic liquid teardrop: tapered tail at top, fuller heavy bottom belly
-    final tipY = cy - ry * 1.32;
-    final bottomY = cy + ry * 0.90;
+    final tipY = cy - ry * 1.32 - sloshY * 0.3;
+    final bottomY = cy + ry * 0.90 + sloshY * 0.45;
     final dropPath = Path()
-      ..moveTo(cx, tipY)
+      ..moveTo(cx - sloshX * 0.35, tipY)
       ..cubicTo(
-        cx + rx * 0.28,
+        cx + rx * 0.28 + sloshX * 0.2,
         cy - ry * 0.70,
-        cx + rx * 1.06,
-        cy - ry * 0.04,
-        cx + rx * 0.98,
-        cy + ry * 0.40,
+        cx + rx * 1.06 + sloshX * 0.5,
+        cy - ry * 0.04 + sloshY * 0.2,
+        cx + rx * 0.98 + sloshX * 0.65,
+        cy + ry * 0.40 + sloshY * 0.3,
       )
       ..cubicTo(
-        cx + rx * 0.92,
-        cy + ry * 0.78,
-        cx + rx * 0.50,
+        cx + rx * 0.92 + sloshX * 0.55,
+        cy + ry * 0.78 + sloshY * 0.4,
+        cx + rx * 0.50 + sloshX * 0.35,
         bottomY,
-        cx,
+        cx + sloshX * 0.25,
         bottomY,
       )
       ..cubicTo(
-        cx - rx * 0.50,
+        cx - rx * 0.50 + sloshX * 0.35,
         bottomY,
-        cx - rx * 0.92,
-        cy + ry * 0.78,
-        cx - rx * 0.98,
-        cy + ry * 0.40,
+        cx - rx * 0.92 + sloshX * 0.55,
+        cy + ry * 0.78 + sloshY * 0.4,
+        cx - rx * 0.98 + sloshX * 0.65,
+        cy + ry * 0.40 + sloshY * 0.3,
       )
       ..cubicTo(
-        cx - rx * 1.06,
-        cy - ry * 0.04,
-        cx - rx * 0.28,
+        cx - rx * 1.06 + sloshX * 0.5,
+        cy - ry * 0.04 + sloshY * 0.2,
+        cx - rx * 0.28 + sloshX * 0.2,
         cy - ry * 0.70,
-        cx,
+        cx - sloshX * 0.35,
         tipY,
       )
       ..close();
 
-    // 1. Soft atmospheric halo / subtle drop shadow so translucent water reads cleanly
-    canvas.save();
-    canvas.translate(0, 5);
-    canvas.drawPath(
-      dropPath,
-      Paint()
-        ..color = const Color(0xFF0A1428).withValues(alpha: 0.20)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 7),
-    );
-    canvas.restore();
+    // 1. Soft atmospheric halo / drop shadow (brighter when held/dragged)
+    if (isDragged || _isTouching) {
+      canvas.drawPath(
+        dropPath,
+        Paint()
+          ..color = note.color.withValues(alpha: 0.38)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12),
+      );
+    } else {
+      canvas.save();
+      canvas.translate(0, 5);
+      canvas.drawPath(
+        dropPath,
+        Paint()
+          ..color = const Color(0xFF0A1428).withValues(alpha: 0.20)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 7),
+      );
+      canvas.restore();
+    }
 
-    // 2. Translucent dielectric water body (clearer center, richer tinted rim)
+    // 2. Translucent dielectric water body
     final bodyPaint = Paint()
       ..shader = ui.Gradient.radial(
-        Offset(cx - rx * 0.10, cy - ry * 0.10),
+        Offset(cx - rx * 0.10 + sloshX * 0.3, cy - ry * 0.10 + sloshY * 0.3),
         max(rx, ry) * 1.15,
         [
           Colors.white.withValues(alpha: 0.14),
@@ -548,11 +853,11 @@ class RaindropComponent extends PositionComponent
       );
     canvas.drawPath(dropPath, bodyPaint);
 
-    // 3. Refracted bottom-belly caustic lens glow (light focusing through water!)
+    // 3. Refracted bottom-belly caustic lens glow (shifts with liquid slosh!)
     canvas.save();
     canvas.clipPath(dropPath);
 
-    final causticCenter = Offset(cx + rx * 0.10, cy + ry * 0.48);
+    final causticCenter = Offset(cx + rx * 0.10 + sloshX * 0.8, cy + ry * 0.48 + sloshY * 0.6);
     final causticPaint = Paint()
       ..blendMode = BlendMode.plus
       ..shader = ui.Gradient.radial(
@@ -574,7 +879,6 @@ class RaindropComponent extends PositionComponent
       causticPaint,
     );
 
-    // Subtle dark upper-right internal shadow arc (realistic water refraction contrast)
     final internalShadowPaint = Paint()
       ..color = const Color(0xFF0B1830).withValues(alpha: 0.18)
       ..style = PaintingStyle.stroke
@@ -582,7 +886,7 @@ class RaindropComponent extends PositionComponent
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5);
     canvas.drawArc(
       Rect.fromCenter(
-        center: Offset(cx, cy + ry * 0.08),
+        center: Offset(cx + sloshX * 0.2, cy + ry * 0.08 + sloshY * 0.2),
         width: rx * 1.65,
         height: ry * 1.55,
       ),
@@ -592,7 +896,7 @@ class RaindropComponent extends PositionComponent
       internalShadowPaint,
     );
 
-    // 4. Crisp upper-left glossy Fresnel specular crescent (primary light reflection)
+    // 4. Crisp upper-left glossy Fresnel specular crescent
     final specPath = Path()
       ..moveTo(cx - rx * 0.20, cy - ry * 0.66)
       ..quadraticBezierTo(
@@ -624,7 +928,6 @@ class RaindropComponent extends PositionComponent
         ),
     );
 
-    // Secondary crisp specular pin-dot near top-left shoulder
     canvas.drawOval(
       Rect.fromCenter(
         center: Offset(cx - rx * 0.30, cy - ry * 0.34),
@@ -634,9 +937,8 @@ class RaindropComponent extends PositionComponent
       Paint()..color = Colors.white.withValues(alpha: 0.88),
     );
 
-    // Tiny lower-right exit sparkle
     canvas.drawCircle(
-      Offset(cx + rx * 0.34, cy + ry * 0.44),
+      Offset(cx + rx * 0.34 + sloshX * 0.4, cy + ry * 0.44 + sloshY * 0.4),
       rx * 0.09,
       Paint()
         ..color = Colors.white.withValues(alpha: 0.78)
@@ -645,7 +947,7 @@ class RaindropComponent extends PositionComponent
 
     canvas.restore();
 
-    // 5. Sharp glass/water Fresnel outer rim (grazing-angle reflection)
+    // 5. Sharp glass/water Fresnel outer rim
     canvas.drawPath(
       dropPath,
       Paint()
@@ -693,7 +995,6 @@ class _TapShockwaveRing extends PositionComponent {
     final currentRadius = 10.0 + (maxRadius - 10.0) * eased;
     final alpha = (1.0 - t) * 0.72;
 
-    // Outer pastel tint ring
     canvas.drawCircle(
       Offset.zero,
       currentRadius,
@@ -702,7 +1003,6 @@ class _TapShockwaveRing extends PositionComponent {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 3.2 * (1.0 - t * 0.6),
     );
-    // Inner crisp white water highlight ring
     canvas.drawCircle(
       Offset.zero,
       currentRadius * 0.86,

@@ -25,9 +25,9 @@ class SpringPondComponent extends Component {
   double _time = 0;
 
   final List<_LilyPadSpec> _lilyPads = const [
-    _LilyPadSpec(xRatio: 0.20, radius: 26, flowerColor: AppColors.softCoral),
-    _LilyPadSpec(xRatio: 0.52, radius: 30, flowerColor: AppColors.goldenSunbeam),
-    _LilyPadSpec(xRatio: 0.80, radius: 24, flowerColor: AppColors.softLavender),
+    _LilyPadSpec(xRatio: 0.20, depth: 0.28, radius: 22, flowerColor: AppColors.softCoral),
+    _LilyPadSpec(xRatio: 0.54, depth: 0.58, radius: 28, flowerColor: AppColors.goldenSunbeam),
+    _LilyPadSpec(xRatio: 0.80, depth: 0.76, radius: 30, flowerColor: AppColors.softLavender),
   ];
 
   SpringPondComponent({super.priority = 3});
@@ -35,8 +35,24 @@ class SpringPondComponent extends Component {
   /// Read-only view of the 50 spring column wave heights.
   List<double> get waveHeights => List<double>.unmodifiable(_heights);
 
-  /// Y coordinate of the resting water surface (top of the bottom 22% pond).
+  /// Y coordinate of the far resting water horizon (top of the bottom 22% pond).
   double get pondTopY => (_viewportSize.y > 0 ? _viewportSize.y : 800.0) * 0.78;
+
+  /// Converts a normalized 2.5D depth `[0.0 = far edge, 1.0 = near bottom]` to screen Y.
+  double yForDepth(double depth) {
+    final h = _viewportSize.y > 0 ? _viewportSize.y : 800.0;
+    final top = pondTopY;
+    final span = max(20.0, h - top - 16.0);
+    return top + depth.clamp(0.0, 1.0) * span;
+  }
+
+  /// Normalized 2.5D depth `[0.0..1.0]` for a screen Y inside the pond.
+  double depthForY(double y) {
+    final h = _viewportSize.y > 0 ? _viewportSize.y : 800.0;
+    final top = pondTopY;
+    final span = max(20.0, h - top - 16.0);
+    return ((y - top) / span).clamp(0.0, 1.0);
+  }
 
   void updateViewport(Vector2 size) {
     if (size.x > 0 && size.y > 0) {
@@ -44,8 +60,8 @@ class SpringPondComponent extends Component {
     }
   }
 
-  /// Applies a vertical water impulse at horizontal screen coordinate [x].
-  void splashAt(double x, double impulse) {
+  /// Applies a vertical water impulse at horizontal [x] and optional 2.5D pond [y].
+  void splashAt(double x, double impulse, {double? y}) {
     if (impulse.isNaN || impulse.isInfinite) return;
     final width = _viewportSize.x > 0 ? _viewportSize.x : 400.0;
     final clampedX = x.clamp(0.0, width);
@@ -62,9 +78,18 @@ class SpringPondComponent extends Component {
           (_velocities[idx + 1] + safeImpulse * 0.45).clamp(-_maxVelocity, _maxVelocity);
     }
 
-    // Spawn expanding concentric elliptical surface ripples at impact point
-    if (_surfaceRipples.length < 16) {
-      _surfaceRipples.add(_SurfaceRipple(x: clampedX, maxRadius: 48.0 + safeImpulse.abs() * 0.35));
+    // Spawn expanding concentric elliptical surface ripples at the exact 2.5D impact point
+    final impactY = y != null ? max(pondTopY + 4.0, y) : (pondTopY + 12.0);
+    final depth = depthForY(impactY);
+    if (_surfaceRipples.length < 20) {
+      _surfaceRipples.add(
+        _SurfaceRipple(
+          x: clampedX,
+          y: impactY,
+          depth: depth,
+          maxRadius: (42.0 + safeImpulse.abs() * 0.32) * (0.72 + 0.55 * depth),
+        ),
+      );
     }
   }
 
@@ -200,42 +225,47 @@ class SpringPondComponent extends Component {
         ..strokeCap = StrokeCap.round,
     );
 
-    // Expanding concentric elliptical water ripples on the pond surface
+    // Expanding concentric elliptical water ripples across the 2.5D pond plane
     for (final ripple in _surfaceRipples) {
       final t = (ripple.elapsed / ripple.duration).clamp(0.0, 1.0);
       final eased = Curves.easeOutCubic.transform(t);
       final rx = 8.0 + (ripple.maxRadius - 8.0) * eased;
-      final ry = rx * 0.24;
-      final alpha = (1.0 - t) * 0.65;
-      final ryCenter = baseY + _sampleWaveHeight(ripple.x) + 6.0;
+      // Perspective foreshortening: flatter near horizon, rounder in foreground
+      final perspectiveAspect = 0.18 + 0.18 * ripple.depth;
+      final ry = rx * perspectiveAspect;
+      final alpha = (1.0 - t) * (0.52 + 0.25 * ripple.depth);
+      final waveLift = _sampleWaveHeight(ripple.x) * (1.0 - ripple.depth * 0.55);
+      final ryCenter = ripple.y + waveLift;
 
       canvas.drawOval(
         Rect.fromCenter(center: Offset(ripple.x, ryCenter), width: rx * 2, height: ry * 2),
         Paint()
           ..color = Colors.white.withValues(alpha: alpha)
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.0 * (1.0 - t * 0.5),
+          ..strokeWidth = (1.6 + 0.8 * ripple.depth) * (1.0 - t * 0.5),
       );
       if (t > 0.14) {
         final rx2 = rx * 0.62;
-        final ry2 = rx2 * 0.24;
+        final ry2 = rx2 * perspectiveAspect;
         canvas.drawOval(
           Rect.fromCenter(center: Offset(ripple.x, ryCenter), width: rx2 * 2, height: ry2 * 2),
           Paint()
             ..color = Colors.white.withValues(alpha: alpha * 0.6)
             ..style = PaintingStyle.stroke
-            ..strokeWidth = 1.3,
+            ..strokeWidth = 1.2 + 0.4 * ripple.depth,
         );
       }
     }
 
-    // Floating pastel lily pads that bob & tilt with local wave slope
+    // Floating pastel lily pads distributed across the 2.5D pond depth
     for (var i = 0; i < _lilyPads.length; i++) {
       final pad = _lilyPads[i];
       final px = pad.xRatio * w;
       final idleBob = sin(_time * 1.4 + i * 2.1) * 2.0;
-      final py = baseY + _sampleWaveHeight(px) + idleBob + 4.0;
-      final slopeAngle = _sampleWaveSlope(px);
+      final py = yForDepth(pad.depth) +
+          _sampleWaveHeight(px) * (1.0 - pad.depth * 0.5) +
+          idleBob;
+      final slopeAngle = _sampleWaveSlope(px) * (1.0 - pad.depth * 0.4);
 
       _drawLilyPad(canvas, Offset(px, py), pad.radius, slopeAngle, pad.flowerColor);
     }
@@ -312,11 +342,13 @@ class SpringPondComponent extends Component {
 
 class _LilyPadSpec {
   final double xRatio;
+  final double depth;
   final double radius;
   final Color flowerColor;
 
   const _LilyPadSpec({
     required this.xRatio,
+    required this.depth,
     required this.radius,
     required this.flowerColor,
   });
@@ -324,12 +356,16 @@ class _LilyPadSpec {
 
 class _SurfaceRipple {
   final double x;
+  final double y;
+  final double depth;
   final double maxRadius;
   final double duration = 0.95;
   double elapsed = 0.0;
 
   _SurfaceRipple({
     required this.x,
+    required this.y,
+    required this.depth,
     required this.maxRadius,
   });
 }

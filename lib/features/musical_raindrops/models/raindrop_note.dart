@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 
 /// Asset path for the soft water plop when a raindrop reaches the pond.
-const String kPondPlopAsset = 'assets/audio/musical_raindrops/pond_plop.wav';
+const String kPondPlopAsset = 'assets/audio/musical_raindrops/pond_plop.mp3';
 
 /// C-major pentatonic notes mapped to approved Nursery Palette colors.
 enum RaindropNote {

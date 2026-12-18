@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/providers.dart';
@@ -13,6 +12,7 @@ import 'providers/board_book_providers.dart';
 import 'widgets/content_card.dart';
 import '../../../shared/widgets/premium_animated_text.dart';
 import '../../../shared/widgets/category_celebration_overlay.dart';
+import '../../../shared/widgets/hold_to_home_button.dart';
 
 class _PageData {
   final Category category;
@@ -194,13 +194,9 @@ class _BoardBookScreenState extends ConsumerState<BoardBookScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          IconButton(
-                            icon: const Icon(
-                              Icons.home_rounded,
-                              size: 40,
-                              color: AppColors.titleText,
-                            ),
-                            onPressed: () => context.pop(),
+                          const HoldToHomeButton(
+                            iconColor: AppColors.titleText,
+                            iconSize: 38,
                           ),
                           // We use AnimatedBuilder to update category title dynamically as user scrolls
                           AnimatedBuilder(

@@ -73,7 +73,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 ),
               );
             },
-            child: child,
+            child: PopScope(
+              canPop: currentPath == AppRoutes.splash,
+              child: child,
+            ),
           );
         },
         routes: [
